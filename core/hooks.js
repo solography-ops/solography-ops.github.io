@@ -1,0 +1,2 @@
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：葛立康 ｜ 勇者原畫：葛大路 ｜ © 2026 葛立康 版權所有 ｜ CC BY-NC-ND 4.0 */
+const CQ=window.CQ=window.CQ||{};CQ.hooks={},CQ.on=(n,o)=>{(CQ.hooks[n]||=[]).push(o)},CQ.emit=(n,o={})=>{for(const r of CQ.hooks[n]||[])try{r(o)}catch(t){console.error("hook "+n,t)}return o},CQ.custom=async(n,o={})=>{o.type=n;for(const r of CQ.hooks.onCustomAction||[])try{await r(o)}catch(t){console.error("hook onCustomAction",t)}return o},CQ.ch2=CQ.ch2||{},CQ.chapters=[{id:"ch1",name:"第一章：寶劍守護戰",ready:()=>!0}];

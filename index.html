@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- 仙人掌勇者：寶劍守護戰 Cactus Quest ABC ｜ 遊戲設計與製作：葛立康 ｜ 勇者原畫：葛大路 ｜ © 2026 葛立康 版權所有。授權：CC BY-NC-ND 4.0（請標示作者、不可商業使用、不可修改）。 -->
+<meta name="author" content="葛立康">
+<meta name="copyright" content="© 2026 葛立康 版權所有 · CC BY-NC-ND 4.0">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>仙人掌勇者：寶劍守護戰 Cactus Quest ABC</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="仙人掌勇者">
+<meta name="theme-color" content="#1a1440">
+<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"><div id="wrap"><div id="inner">
+  <canvas id="cv" width="640" height="480"></canvas>
+
+  <div id="hud" class="win hidden"></div>
+  <div id="goalTip" class="hidden"></div>
+  <div id="topbtns" class="hidden">
+    <button class="pbtn" data-top="bag">🎒 背包(B)</button>
+    <button class="pbtn" data-top="book">📖 寶典(K)</button>
+    <button class="pbtn" data-top="quest">📜 任務(J)</button>
+    <button class="pbtn gold" data-top="items" id="itemBtn">📒 圖鑑(I)</button>
+    <button class="pbtn" data-top="hud" id="hudBtn">📊 狀態(P)</button>
+    <button class="pbtn" data-top="titles">🏅 稱號(H)</button>
+    <button class="pbtn" data-top="daily" id="dailyBtn">📅 每日(Y)</button>
+    <button class="pbtn" data-top="tp" id="tpBtn">🌀 傳送(T)</button>
+    <button class="pbtn musBtn" data-top="music">🎵 音樂(M)</button>
+  </div>
+
+  <div id="dialog" class="win hidden"><canvas id="dpor" class="hidden" width="64" height="64"></canvas><div id="dname"></div><div id="dtext"></div><div id="dnext">▼</div></div>
+
+  <div id="battle" class="win hidden">
+    <div class="brow"><span id="bhp"></span><span id="btier">3-4字 普通｜5-6字 會心×1.5｜7字以上 大絕招×2.5</span></div>
+    <div id="bmsg"></div>
+    <div id="bword"></div>
+    <div id="btiles"></div>
+    <div class="brow btns">
+      <button class="pbtn gold" data-b="atk">⚔️ 攻擊 (Enter)</button>
+      <button class="pbtn" data-b="del">⌫ 刪除</button>
+      <button class="pbtn" data-b="clr">🧹 清除</button>
+      <button class="pbtn" data-b="book">📖 寶典</button>
+      <button class="pbtn red" data-b="run">🏃 逃跑</button>
+    </div>
+  </div>
+
+  <div id="tower" class="win hidden"></div>
+  <div id="quiz" class="win hidden"><div id="qhead"></div><div id="qtext"></div><div id="qopts"></div><div id="qfb"></div></div>
+
+  <div id="modal" class="win hidden"><button id="mclose" class="pbtn red">✖ 關閉 (Esc)</button><div id="mtitle"></div><div id="mbody"></div></div>
+
+  <div id="title" class="hidden">
+    <h1>仙人掌勇者</h1>
+    <h2>寶劍守護戰 ✦ Cactus Quest ABC</h2>
+    <div class="credit" style="position:absolute;left:12px;top:8px;font-size:12px;color:#fff9;letter-spacing:1px">作者：葛立康　勇者原畫：葛大路　© 2026</div>
+    <div id="chTag" style="position:absolute;left:12px;top:26px;font-size:12px;color:#bfe8ff;letter-spacing:1px">📖 第一章：寶劍守護戰　🌊 第二章：航向暗黑大陸（試玩版）</div>
+    <div id="verTag" style="position:absolute;right:12px;top:8px;font-size:12px;color:#fff9;letter-spacing:1px"></div>
+    <div style="height:206px"></div>
+    <div class="tb">
+      <button class="pbtn gold" id="btnNew">⚔️ 新的冒險</button>
+      <button class="pbtn" id="btnLoad">💾 繼續冒險</button>
+      <button class="pbtn" id="btnCh2Demo" style="background:linear-gradient(#2a7ab8,#1a4a80);color:#fff">🌊 第二章試玩</button>
+      <button class="pbtn small" id="btnUpload">🖼️ 上傳主角圖片（自動像素化）</button>
+      <button class="pbtn small" id="btnImport">📂 讀取存檔（檔案／引繼碼）</button>
+      <button class="pbtn small musBtn" id="btnMusic" style="grid-column:1/3;justify-self:center;width:50%">🎵 音樂(M)</button>
+    </div>
+    <div class="tip">方向鍵 / WASD 移動　空白鍵 / Enter 對話・調查　B 背包　K 寶典　J 任務　T 傳送<br>戰鬥時用鍵盤打字或點字母拼出英文單字攻擊！母音 A E I O U 無限使用，子音用完要靠打怪、寶箱補充</div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="toast"></div>
+
+  <div id="dpad" class="hidden">
+    <div data-d="up" style="left:40px;top:0">▲</div>
+    <div data-d="left" style="left:0;top:40px">◀</div>
+    <div data-d="right" style="left:80px;top:40px">▶</div>
+    <div data-d="down" style="left:40px;top:80px">▼</div>
+  </div>
+  <div id="abtn" class="hidden">A</div>
+</div></div></div>
+<input type="file" id="fileIn" accept="image/*" style="display:none">
+<input type="file" id="saveIn" accept=".json,application/json" style="display:none">
+
+<script src="core/hooks.js"></script>
+<script src="core/words.js"></script>
+<script src="ch1/story.js"></script>
+<script src="ch1/maps.js"></script>
+<script src="ch1/sprites.js"></script>
+<script src="core/audio.js"></script>
+<script src="core/hero.js"></script>
+<script src="core/state.js"></script>
+<script src="core/save.js"></script>
+<script src="ch1/tiles.js"></script>
+<script src="ch1/monsters.js"></script>
+<script src="ch1/npcs.js"></script>
+<script src="core/dialog.js"></script>
+<script src="ch1/quests.js"></script>
+<script src="ch1/explore.js"></script>
+<script src="ch1/cutscenes.js"></script>
+<script src="core/music.js"></script>
+<script src="core/battle.js"></script>
+<script src="ch1/boss.js"></script>
+<script src="core/ui.js"></script>
+<script src="ch1/tower.js"></script>
+<script src="ch1/guide.js"></script>
+<script src="core/cards.js"></script>
+<script src="ch1/decor.js"></script>
+<script src="core/main.js"></script>
+<script src="ch2/art.js"></script>
+<script src="ch2/demo.js"></script>
+<script src="ch2/compass.js"></script>
+<script src="ch2/sea.js"></script>
+<script src="ch2/statue.js"></script>
+<script src="ch2/stage.js"></script>
+<script src="ch2/coral.js"></script>
+<script src="ch2/coral3b.js"></script>
+<script src="ch2/closeart.js"></script>
+<script src="ch2/guide2.js"></script>
+<script src="core/touch.js"></script>
+<script src="ch2/storyink.js"></script>
+<script src="ch2/shield.js"></script>
+<script src="ch2/harbor.js"></script>
+<script src="ch2/combo.js"></script>
+<script src="ch2/book.js"></script>
+<script src="ch2/wreck.js"></script>
+<script src="ch2/voice.js"></script>
+</body>
+</html>
