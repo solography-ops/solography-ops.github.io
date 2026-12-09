@@ -9,6 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="only light">
 <title>Bear's Word Quest</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#6fc1ff">
+<meta name="apple-mobile-web-app-title" content="Bear Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 html,body{margin:0;height:100%;background:#2a1d14;overflow:hidden;font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif;
   touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -166,9 +172,12 @@ function iosUnlockAudio(){
   iosUnlocked=true;
 }
 ['touchend','pointerdown','click'].forEach(ev=>document.addEventListener(ev, iosUnlockAudio, {capture:true, passive:true}));
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && AC && AC.state!=='running') iosUnlocked=false; });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ if(AC && AC.state!=='running') iosUnlocked=false; wakeSpeech(); } });
+// iPad 會在通知、鎖屏、切換 App 後把聲音暫停（AudioContext 變 interrupted／語音卡住）：每次點螢幕都把它叫醒
+function wakeSpeech(){ try{ if(AC && AC.state!=='running') AC.resume().catch(()=>{}); }catch(e){} try{ if(window.speechSynthesis && speechSynthesis.paused) speechSynthesis.resume(); }catch(e){} }
+document.addEventListener('pointerdown', wakeSpeech, {capture:true, passive:true});
 function tone(f,dur,type='square',vol=.08,slide=0,delay=0){
-  if(!AC) return; const t=AC.currentTime+delay, o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
+  if(!AC) return; if(AC.state!=='running') AC.resume().catch(()=>{}); const t=AC.currentTime+delay, o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f,t);
   if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),t+dur);
   g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.05);
@@ -193,7 +202,10 @@ let curAudio=null, lastLine='', enVoice=null;
 function chooseVoice(){ if(!window.speechSynthesis) return; const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
   enVoice=['Samantha','Aria','Jenny','Ava','Google US English','Allison','Zira'].map(p=>vs.find(v=>v.name.includes(p))).find(Boolean)||vs[0]||null; }
 if(window.speechSynthesis){ chooseVoice(); speechSynthesis.onvoiceschanged=chooseVoice; }
-function stopSpeak(){ try{ if(curAudio){curAudio.pause(); curAudio=null;} }catch(e){} try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} }
+let speakTok=0;
+function stopSpeak(){ speakTok++; try{ if(curAudio){curAudio.pause(); curAudio=null;} }catch(e){}
+  // iPad 的已知問題：沒在說話時呼叫 cancel()，之後語音可能整個卡住 → 只有在說話時才取消
+  try{ if(window.speechSynthesis && (speechSynthesis.speaking||speechSynthesis.pending)) speechSynthesis.cancel(); }catch(e){} }
 function say(text, opt={}){
   stopSpeak(); if(!opt.noRepeat) lastLine=text; SAID.add(text);
   if(FAST) return Promise.resolve();
@@ -202,8 +214,17 @@ function say(text, opt={}){
     let done=false; const fin=()=>{ if(!done){done=true; res();} }; setTimeout(fin, fallback+2500);
     if(VOICE_MAP[text]){ const a=new Audio(VOICE_MAP[text]); curAudio=a; a.onended=fin; a.onerror=fin; a.play().catch(fin); return; }
     if(!window.speechSynthesis){ setTimeout(fin,fallback); return; }
-    try{ const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; if(enVoice) u.voice=enVoice; u.rate=opt.rate||0.88; u.pitch=opt.pitch||1.05;
-      u.onend=fin; u.onerror=fin; speechSynthesis.speak(u); }catch(e){ setTimeout(fin,fallback); }
+    const tok=speakTok;
+    const speakNow=(retry)=>{ try{
+      const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; if(enVoice) u.voice=enVoice; u.rate=opt.rate||0.88; u.pitch=opt.pitch||1.05;
+      let started=false; u.onstart=()=>{ started=true; }; u.onend=fin; u.onerror=fin;
+      window.__utt=u;                                   // 留住參照，避免 Safari 把它回收、onend 永遠不來
+      if(speechSynthesis.paused) speechSynthesis.resume();
+      speechSynthesis.speak(u);
+      // 1.5 秒還沒開始說 → 語音引擎卡住了：重置後再試一次
+      if(!retry) setTimeout(()=>{ if(!started && !done && tok===speakTok){ try{ speechSynthesis.cancel(); }catch(e){} setTimeout(()=>{ if(tok===speakTok) speakNow(true); },120); } },1500);
+    }catch(e){ setTimeout(fin,fallback); } };
+    speakNow(false);
   });
 }
 $('hSay').onclick = () => { SFX.tap(); if(lastLine) say(lastLine); };
@@ -1164,7 +1185,7 @@ function distractors(word, idx, count){
     if(idx.some(i=>((AVOID[word]||[])[i]||'').includes(ch))) continue; out.push(ch); }
   return out;
 }
-function puzzle(word, nMissing=1){
+function puzzle(word, nMissing=1, onSolved){
   return new Promise(resolve=>{
     busy=true; const pz=$('pz'); pz.style.display='flex';
     drawSpriteTo($('pzPic'), ALL_SPR[word]);
@@ -1175,7 +1196,7 @@ function puzzle(word, nMissing=1){
     markNext();
     const answers=idx.map(i=>word[i]);
     const letters=shuffle([...answers, ...distractors(word, idx, nMissing===1?2:2)]);
-    const T=$('pzTiles'); T.innerHTML=''; let wrong=0;
+    const T=$('pzTiles'); T.innerHTML=''; let wrong=0, solved=false;
     const prompt = nMissing===1 ? `${cap(word)}. What letter is missing?` : `${cap(word)}. Which two letters are missing?`;
     say(prompt);
     letters.forEach(ch=>{
@@ -1188,6 +1209,7 @@ function puzzle(word, nMissing=1){
           slots[si].animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:250});
           filled.push(ch); wrong=0;
           if(filled.length===answers.length){
+            solved=true; if(onSolved) onSolved();   // 拼完就立刻存檔（不等語音念完、也不怕中途按關閉或回首頁）
             T.querySelectorAll('.tile').forEach(x=>x.onclick=null);
             SFX.word(); await wait(250);
             for(let i=0;i<slots.length;i++){ slots[i].animate([{transform:'translateY(0)'},{transform:'translateY(-22px)'},{transform:'translateY(0)'}],{duration:260,delay:i*120}); }
@@ -1205,7 +1227,7 @@ function puzzle(word, nMissing=1){
         }
       };
     });
-    $('pzClose').onclick=()=>{ SFX.tap(); stopSpeak(); pz.style.display='none'; busy=false; resolve('closed'); };
+    $('pzClose').onclick=()=>{ SFX.tap(); stopSpeak(); pz.style.display='none'; busy=false; resolve(solved?'ok':'closed'); };
   });
 }
 const ALL_SPR = {cat:'cat',hat:'hat',dog:'dog',cup:'cup',frog:'frog',fish:'fish',duck:'duck',bird:'bird',star:'star',moon:'moon',apple:'apple',
@@ -1227,8 +1249,9 @@ async function interact(o){
   if(o.npc){ await talk(o.talk()); if(o.after) o.after(); updateHud(); return; }
   if(o.mini) return sideQuest(o);
   if(o.boss) return bossFight(o);
+  if(o.word && objDone(o) && o.clear && !S.flags['ch'+o.clear+'clear']) return chapterClear(o.clear);   // 中途被打斷時補上過關
   if(o.word && !objDone(o)){
-    const r = await puzzle(o.word, o.missing||1);
+    const r = await puzzle(o.word, o.missing||1, ()=>{ S.done[o.id]=true; save(); });
     if(r==='closed') return;
     S.done[o.id]=true; save(); burstAt(o.x, o.y);
     if(o.becomes) SFX.poof();
@@ -1266,7 +1289,7 @@ async function bossFight(o){
   await talk(b.pre);
   for(let i=0;i<b.words.length;i++){
     if(S.done[b.key+'_'+i]) continue;
-    const r = await puzzle(b.words[i], 2);
+    const r = await puzzle(b.words[i], 2, ()=>{ S.done[b.key+'_'+i]=true; save(); });
     if(r==='closed') return;
     S.done[b.key+'_'+i]=true; save(); o.hurtT=performance.now(); SFX.hit(); burstAt(o.x, o.y-1, b.colors);
     if(i<b.words.length-1) await talk([[b.who, b.taunts[i]]]);
@@ -1315,7 +1338,7 @@ async function gotoScreen(to, tx, ty){
   await fade.animate([{opacity:0},{opacity:1}],{duration:FAST?10:300,fill:'forwards'}).finished;
   S.screen=to; S.x=tx; S.y=ty; save(); enterScreen();
   await fade.animate([{opacity:1},{opacity:0}],{duration:FAST?10:300,fill:'forwards'}).finished; fade.remove(); busy=false;
-  await enterLines(to);
+  await enterLines(to); await checkAllWords();
 }
 function enterScreen(){
   objs = buildObjs();
@@ -1372,6 +1395,7 @@ async function startGame(fresh){
   $('title').style.display='none'; document.querySelectorAll('.overlay').forEach(o=>{ if(!['pz','book'].includes(o.id)) o.remove(); });
   S = fresh ? NEW_SAVE() : (loadSave()||NEW_SAVE()); save(); enterScreen(); busy=false;
   if(S.pendingClear) return chapterClear(S.pendingClear);
+  await checkAllWords();   // 上次拼完最後一個字就離開了 → 補上開門／讓路
   if(!S.flags.introDone){ await wait(400); await talk([['bear','Hello! I am Bear. Let\'s go on a word quest!']]); await interact(objs.find(o=>o.id==='owl')); }
 }
 $('tMini').onclick=showMiniMenu;
@@ -1389,6 +1413,8 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone) $('tF
 
 window.__bq = { get S(){return S;}, SAID, objs:()=>objs, bear, interact:o=>interact(o), startChapter, goto:(scr,x,y)=>gotoScreen(scr,x,y) };
 showTitle(); requestAnimationFrame(loop);
+// 離線快取（只在網站上啟用；範圍只限這個資料夾，不影響根目錄的仙人掌勇者）
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
 </script>
 </body>
 </html>
