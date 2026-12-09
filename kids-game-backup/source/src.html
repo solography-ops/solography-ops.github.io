@@ -458,6 +458,92 @@ ARTC.shape=(shape,c,hole)=>art(32,g=>{ const col=hole?'#4a3220':c;
   if(!hole){ const hl=tintHex(c,.55); if(shape==='circle') g.disc(11,10,2.5,hl); else if(shape==='square') g.rect(7,7,4,3,hl); else if(shape==='heart') g.disc(9,9,2,hl); else if(shape==='triangle') g.rect(14,10,2,4,hl); }
 }, hole?{shade:false}:{});
 
+/* ---------- 第 2 章：海灣的角色與物品（32×32 原生像素） ---------- */
+ART.cake = () => art(32, g=>{ g.oval(16,27,14,3,'#e6e6ee'); g.rect(5,15,22,11,'#fff3dc'); g.oval(16,26,11,2,'#fff3dc'); g.rect(5,19,22,2,'#ff9ab8');
+  g.oval(16,15,11,3,'#ff7fa6'); g.rect(5,14,22,3,'#ff7fa6'); [8,13,19,24].forEach(x=>g.oval(x,18,1.6,2.2,'#ff7fa6'));
+  g.disc(16,9,4,'#e8463c'); g.poly([[13,6],[19,6],[16,3]],'#4cc35a'); g.px(14,8,'#ffffff'); g.px(17,10,'#ffd23a'); g.px(15,11,'#ffd23a'); });
+ART.milk = () => art(32, g=>{ g.rect(11,3,10,4,'#3d8bff'); g.rect(12,7,8,4,'#e8f4ff'); g.poly([[12,11],[20,11],[24,16],[24,29],[8,29],[8,16]],'#ffffff');
+  g.rect(9,18,14,7,'#7fc4ff'); g.disc(16,21.5,2.4,'#ffffff'); g.rect(10,13,2,12,'#ffffff'); });
+ART.boat = () => art(32, g=>{ g.rect(15,3,2,19,'#7a4a24'); g.poly([[17,4],[28,19],[17,19]],'#ffffff'); g.poly([[14,8],[6,19],[14,19]],'#ffe7a8');
+  g.poly([[2,21],[30,21],[25,28],[7,28]],'#b0602a'); g.rect(4,21,24,2,'#d98a4b'); g.disc(11,24.5,1.4,'#ffd23a'); g.disc(21,24.5,1.4,'#ffd23a');
+  g.line(1,30,8,30,'#4aa8ff'); g.line(22,30,31,30,'#4aa8ff'); });
+ART.bell = () => art(32, g=>{ g.oval(16,10,8,7,'#ffd23a'); g.poly([[8,10],[24,10],[27,24],[5,24]],'#ffd23a'); g.oval(16,24,12,3,'#f2b200');
+  g.disc(16,28,2.5,'#c98a00'); g.rect(14,2,4,3,'#c98a00'); g.poly([[9,3],[15,4],[9,7]],'#e8463c'); g.poly([[23,3],[17,4],[23,7]],'#e8463c'); g.disc(16,4.5,1.6,'#e8463c');
+  g.rect(11,11,2,9,'#fff3a8'); });
+ART.sun = () => art(32, g=>{ for(let i=0;i<12;i++){ const a=i*Math.PI/6; g.line(16+Math.cos(a)*10,16+Math.sin(a)*10,16+Math.cos(a)*14.5,16+Math.sin(a)*14.5,'#ff9324',2.4); }
+  g.disc(16,16,9.5,'#ffd23a'); g.disc(12.5,14.5,1.4,g.K); g.disc(19.5,14.5,1.4,g.K); g.line(12,19,14,21,g.K); g.line(14,21,18,21,g.K); g.line(18,21,20,19,g.K);
+  g.oval(10.5,18,1.8,1.1,'#ff9a6a'); g.oval(21.5,18,1.8,1.1,'#ff9a6a'); });
+ART.umbrella = () => art(32, g=>{ g.rect(15,12,2,18,'#ffffff'); g.oval(16,30,5,1.5,'#e6c88a');
+  g.poly([[2,14],[16,3],[30,14]],'#ffffff'); g.poly([[2,14],[16,3],[9,14]],'#e8463c'); g.poly([[23,14],[16,3],[30,14]],'#e8463c');
+  g.disc(16,9,3,'#ffd23a'); g.rect(15,2,2,2,'#ffd23a'); });
+ART.crab = () => art(32, g=>{ const r='#ff6a3c';
+  g.disc(5,10,4,r); g.disc(27,10,4,r); g.rect(4,7,3,2,null); g.rect(26,7,3,2,null);
+  g.line(7,14,10,18,r,2.5); g.line(25,14,22,18,r,2.5);
+  [[8,25,4,29],[10,27,7,31],[24,25,28,29],[22,27,25,31]].forEach(([a,b,c,d])=>g.line(a,b,c,d,r,1.6));
+  g.oval(16,21,10,7,r); g.line(13,15,12,10,r,1.6); g.line(19,15,20,10,r,1.6); g.disc(12,9,2.5,'#ffffff'); g.disc(20,9,2.5,'#ffffff'); g.disc(12.5,9.5,1.3,g.K); g.disc(19.5,9.5,1.3,g.K);
+  g.line(13,23,16,25,g.K); g.line(16,25,19,23,g.K); g.oval(10,21,1.6,1,'#ffb8a0'); g.oval(22,21,1.6,1,'#ffb8a0'); });
+ART.box = () => art(32, g=>{ g.rect(4,7,24,22,'#c98a4b'); [10,16,22].forEach(y=>g.rect(4,y,24,1,'#94602f')); g.rect(4,7,4,22,'#a8703a'); g.rect(24,7,4,22,'#a8703a');
+  g.line(8,8,24,28,'#a8703a',2.5); g.rect(4,7,24,2,'#e8b071'); [[6,9],[26,9],[6,27],[26,27]].forEach(([x,y])=>g.px(x,y,'#ffd23a')); });
+ART.key = () => art(32, g=>{ g.disc(9,16,7,'#ffd23a'); g.disc(9,16,3,null); g.rect(15,14,15,4,'#ffd23a'); g.rect(24,18,3,5,'#ffd23a'); g.rect(19,18,2,4,'#ffd23a');
+  g.px(6,12,'#fff6b0'); g.px(7,11,'#fff6b0'); g.rect(16,14,13,1,'#fff6b0'); });
+ART.ring = () => art(32, g=>{ g.oval(16,20,11,9,'#ffd23a'); g.oval(16,21,7,5.5,null); g.poly([[11,10],[16,4],[21,10],[16,14]],'#4aa8ff');
+  g.poly([[13,9],[16,6],[16,10]],'#c8ecff'); g.px(9,16,'#fff6b0'); g.px(8,18,'#fff6b0'); });
+ART.drum = () => art(32, g=>{ g.line(4,3,15,11,'#c98a4b',2.4); g.line(28,3,17,11,'#c98a4b',2.4); g.disc(4,3,2,'#ffffff'); g.disc(28,3,2,'#ffffff');
+  g.rect(5,13,22,13,'#e8463c'); g.oval(16,26,11,3,'#e8463c'); for(let x=6;x<27;x+=5){ g.line(x,15,x+3,24,'#ffffff'); }
+  g.oval(16,13,11,3.5,'#fff8e6'); g.rect(5,24,22,2,'#ffd23a'); g.rect(5,14,22,1,'#ffd23a'); });
+ART.lamp = () => art(32, g=>{ g.oval(15,20,10,6,'#ffd23a'); g.poly([[24,18],[31,13],[30,15],[25,22]],'#ffd23a'); g.poly([[6,17],[1,14],[2,21],[7,22]],'#f2b200');
+  g.oval(15,14,5,2,'#f2b200'); g.disc(15,11,2,'#ffd23a'); g.oval(15,27,7,2,'#f2b200'); g.rect(10,18,3,3,'#fff6b0');
+  g.disc(30,9,1.5,'#c8ecff'); g.disc(27,6,1,'#c8ecff'); });
+ART.crown = () => art(32, g=>{ g.poly([[4,25],[4,10],[10,17],[16,7],[22,17],[28,10],[28,25]],'#ffd23a'); g.rect(4,22,24,5,'#f2b200');
+  g.disc(4,9,2,'#ffd23a'); g.disc(16,6,2.2,'#ffd23a'); g.disc(28,9,2,'#ffd23a');
+  g.disc(10,24,1.8,'#e8463c'); g.disc(16,24,2,'#4aa8ff'); g.disc(22,24,1.8,'#e8463c'); g.disc(16,16,2,'#4cc35a'); g.rect(6,13,2,6,'#fff6b0'); });
+ART.chest = () => art(32, g=>{ g.rect(3,13,26,15,'#8a5a2b'); g.oval(16,13,13,6,'#9a6332'); g.rect(3,13,26,2,'#ffd23a'); g.rect(3,26,26,2,'#ffd23a');
+  g.rect(7,8,3,20,'#ffd23a'); g.rect(22,8,3,20,'#ffd23a'); g.rect(13,15,6,7,'#ffd23a'); g.rect(15,17,2,3,g.K); });
+ART.chestOpen = () => art(32, g=>{ g.rect(3,4,26,8,'#9a6332'); g.rect(3,4,26,2,'#ffd23a'); g.rect(3,12,26,4,'#3b2410');
+  for(let i=0;i<7;i++) g.disc(6+i*3.4,14,2.2,i%2?'#ffd23a':'#fff08a'); g.disc(16,11,2,'#4aa8ff');
+  g.rect(3,15,26,13,'#8a5a2b'); g.rect(3,15,26,2,'#ffd23a'); g.rect(3,26,26,2,'#ffd23a'); g.rect(7,15,3,13,'#ffd23a'); g.rect(22,15,3,13,'#ffd23a'); });
+ART.ccrab = () => art(32, g=>{ const r='#e8463c';                      // 螃蟹船長：海盜帽上有金色星星
+  g.disc(4,15,4,r); g.disc(28,15,4,r); g.rect(3,11,3,3,null); g.rect(26,11,3,3,null); g.line(6,19,9,21,r,2.5); g.line(26,19,23,21,r,2.5);
+  [[8,27,4,31],[10,28,7,31],[24,27,28,31],[22,28,25,31]].forEach(([a,b,c,d])=>g.line(a,b,c,d,r,1.6));
+  g.oval(16,23,10,6.5,r); g.disc(12,16,2.6,'#ffffff'); g.disc(20,16,2.6,'#ffffff'); g.disc(12.5,16.5,1.3,g.K); g.disc(19.5,16.5,1.3,g.K);
+  g.line(10,13,14,14,g.K); g.line(22,13,18,14,g.K); g.line(13,25,19,25,g.K);
+  g.poly([[5,10],[16,3],[27,10],[22,12],[10,12]],'#2f2a3a'); g.rect(6,10,20,2,'#ffd23a');
+  const P=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?1.3:3; P.push([16+Math.cos(a)*rr,7.5+Math.sin(a)*rr]); } g.poly(P,'#ffd23a'); });
+ART.otter = () => art(32, g=>{ const b='#a8703a', l='#f2d9b0';
+  g.line(24,26,29,20,b,3); g.oval(16,24,8,6,b); g.oval(16,25,5,4,l);
+  g.disc(16,14,8,b); g.disc(9,9,2.5,b); g.disc(23,9,2.5,b); g.oval(16,17,4.5,3,l); eyes(g,12.5,19.5,13,1.6); g.oval(16,15.5,1.6,1.1,g.K); g.line(14,18,16,19,g.K); g.line(16,19,18,18,g.K);
+  g.oval(16,6.5,6,2.5,'#ffffff'); g.rect(10,6,12,2,'#3d8bff');
+  g.rect(9,20,14,3,'#3d8bff'); g.rect(11,20,2,3,'#ffffff'); g.rect(15,20,2,3,'#ffffff'); g.rect(19,20,2,3,'#ffffff');
+  g.rect(11,29,4,2,b); g.rect(17,29,4,2,b); });
+ART.chef = () => art(32, g=>{ const w='#ffffff', p='#ffb6c8';
+  g.oval(7,15,3,6,w); g.oval(25,15,3,6,w); g.oval(7,15,1.4,4,p); g.oval(25,15,1.4,4,p);           // 垂耳
+  g.oval(16,25,8,6,w); g.rect(10,20,12,9,'#ff9ab8'); g.disc(16,16,7.5,w); eyes(g,12.5,19.5,15,1.7); g.oval(16,18,1.4,1,'#ff7aa0');
+  g.line(14,20,16,21,g.K); g.line(16,21,18,20,g.K); g.oval(10.5,18.5,1.6,1,p); g.oval(21.5,18.5,1.6,1,p);
+  g.disc(11,5,4,w); g.disc(16,3.5,4.5,w); g.disc(21,5,4,w); g.rect(10,6,12,4,w); g.rect(10,9,12,1,'#e6e6ee'); });
+ART.turtle = () => art(32, g=>{ const G='#5ccf6a';
+  g.oval(4,22,3,2.4,G); g.oval(28,22,3,2.4,G); g.oval(8,28,3,2,G); g.oval(24,28,3,2,G);
+  g.oval(16,21,11,8,'#3f9b3a'); [[11,18,'#ff9324'],[17,16,'#ffd23a'],[21,21,'#ff6fb0'],[13,24,'#4aa8ff'],[19,25,'#ffffff']].forEach(([x,y,c])=>g.disc(x,y,2,c));
+  g.disc(16,8,6,G); g.disc(13,8,2.5,'#ffffff'); g.disc(19,8,2.5,'#ffffff'); g.disc(13,8,1.2,g.K); g.disc(19,8,1.2,g.K);
+  g.line(15,8,17,8,g.K); g.line(13,12,16,13,g.K); g.line(16,13,19,12,g.K); });
+ART.parrot = () => art(32, g=>{ const G='#4cc35a';
+  g.poly([[13,22],[19,22],[18,31],[14,31]],'#3d8bff'); g.oval(16,19,7,8,G); g.oval(16,21,4,5,'#ffd23a'); g.oval(10,19,2.5,6,'#2f9a3e');
+  g.disc(17,10,6.5,G); g.poly([[22,9],[28,11],[24,16],[22,14]],'#ffb000'); g.line(23,13,26,12,g.K);
+  g.disc(15,9,2.4,g.K); g.line(10,6,22,12,g.K); g.disc(19,9,1.8,'#ffffff'); g.disc(19.4,9.4,1,g.K);
+  g.poly([[13,3],[16,0],[17,5]],'#e8463c'); g.rect(13,27,2,4,'#ffb000'); g.rect(18,27,2,4,'#ffb000'); });
+ART.sign = () => art(32, g=>{ g.rect(14,14,4,17,'#94602f'); g.rect(3,4,26,13,'#c98a4b'); g.rect(3,4,26,2,'#e8b071');
+  g.line(7,9,25,9,'#7a4a24'); g.line(7,12,20,12,'#7a4a24'); g.oval(16,30,6,1.5,'#b9a07a'); });
+ART.palm = () => art(32, g=>{ const t='#a8703a';
+  for(let y=12;y<31;y+=1){ const x=15+Math.sin(y/7)*2; g.rect(x,y,4,1,t); } for(let y=14;y<31;y+=4){ const x=15+Math.sin(y/7)*2; g.rect(x,y,4,1,'#7a4a24'); }
+  [[-1,0],[1,0],[-.6,.8],[.6,.8],[-.9,-.5],[.9,-.5]].forEach(([dx,dy])=>{ for(let i=0;i<12;i++){ const x=16+dx*i, y=10+dy*i+ (Math.abs(dx)>0.5? i*i*.05:0); g.disc(x,y,2.4-i*.12,'#3fae4a'); } });
+  g.disc(14,12,2,'#8a5a2b'); g.disc(18,12,2,'#8a5a2b'); g.disc(16,13,2,'#7a4a24'); });
+// 數字：骰子點點（單字本用）
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine'];
+function numSpr(n){ return art(32,g=>{ g.rect(2,2,28,28,'#fff8e6'); g.rect(2,2,28,2,'#ffffff');
+  const P={1:[[16,16]],2:[[10,10],[22,22]],3:[[9,9],[16,16],[23,23]],4:[[10,10],[22,10],[10,22],[22,22]],5:[[9,9],[23,9],[16,16],[9,23],[23,23]],
+    6:[[10,8],[22,8],[10,16],[22,16],[10,24],[22,24]],7:[[10,8],[22,8],[10,16],[16,16],[22,16],[10,24],[22,24]],8:[[9,7],[16,7],[23,7],[9,16],[23,16],[9,25],[16,25],[23,25]],
+    9:[[9,8],[16,8],[23,8],[9,16],[16,16],[23,16],[9,24],[16,24],[23,24]]}[n]||[];
+  P.forEach(([x,y])=>g.disc(x,y,2.6,'#e8463c')); }); }
+
 for(const k in ART){ SPR[k]=ART[k](); SPRG[k]=SPR[k].gray(); }   // 32×32 原生像素取代舊圖
 
 function drawSpriteTo(canvas, key){ const x=canvas.getContext('2d'); x.imageSmoothingEnabled=false; x.clearRect(0,0,canvas.width,canvas.height); x.drawImage(typeof key==='string'?SPR[key]:key,0,0,canvas.width,canvas.height); }
@@ -634,17 +720,111 @@ async function mgBasket(){
   if(closed) return 'closed';
   ov.remove(); busy=false; await learnWords([...new Set(learned)]); return 'done';
 }
-const MINIGAMES = { paint:mgPaint, bfly:mgBfly, shape:mgShape, basket:mgBasket };
+/* --- E. 點心鋪加法（Baker Bunny） --- */
+async function mgBakery(){
+  const ov=mgOpen('Bakery Counter','wood'), area=ov.querySelector('.mgarea'); let closed=false; ov.closeP.then(()=>closed=true);
+  const learned=[];
+  await say('Count the treats and add them up!');
+  for(let r=0;r<4 && !closed;r++){
+    const a=1+rnd(4), b=1+rnd(4), sum=a+b, item=pick(['cake','apple','cup']);
+    const plural=n=>n===1?item:item+'s';
+    const plate=(n,x)=>{ const d=document.createElement('div'); d.style.cssText=`position:absolute;left:${x}px;top:40px;width:330px;height:250px;background:#fff8e6;border:6px solid #3b2a1a;border-radius:24px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:10px`;
+      for(let i=0;i<n;i++) d.appendChild(px(SPR[item],96)); area.appendChild(d); return d; };
+    const L=plate(a,40), R=plate(b,560);
+    const plus=document.createElement('div'); plus.textContent='+'; plus.style.cssText='position:absolute;left:400px;top:100px;width:150px;text-align:center;font-size:130px;font-weight:900;color:#fff;text-shadow:5px 5px 0 #3b2a1a';
+    const eq=document.createElement('div'); eq.textContent='= ?'; eq.style.cssText='position:absolute;left:910px;top:110px;font-size:100px;font-weight:900;color:#fff;text-shadow:5px 5px 0 #3b2a1a';
+    area.append(plus,eq);
+    const opts=shuffle([sum, ...shuffle([sum-2,sum-1,sum+1,sum+2].filter(n=>n>=1&&n<=9)).slice(0,2)]);
+    const tiles=opts.map((n,i)=>{ const t=document.createElement('div'); t.className='tile'; t.style.cssText+=`;position:absolute;left:${300+i*200}px;top:370px;width:150px;height:150px;flex-direction:column;font-size:96px;line-height:.9`;
+      t.innerHTML=`${n}<span style="font-size:24px">${NUM_WORDS[n-1]}</span>`; area.appendChild(t); return t; });
+    say(`${cap(NUM_WORDS[a-1])} ${plural(a)} and ${NUM_WORDS[b-1]} more. How many ${item}s?`);
+    const got=await raceClose(ov, mgChoose(opts.map((n,i)=>({el:tiles[i], ok:n===sum, name:n})), o=>`That's ${NUM_WORDS[o.name-1]}. Count again!`));
+    if(!got||closed) return 'closed';
+    const all=[...L.children,...R.children];
+    for(let i=0;i<all.length;i++){ all[i].animate([{transform:'translateY(0)'},{transform:'translateY(-20px)'},{transform:'translateY(0)'}],{duration:300}); SFX.tap(); await wait(FAST?5:260); }
+    eq.textContent='= '+sum; learned.push(NUM_WORDS[sum-1]);
+    await say(`${cap(NUM_WORDS[a-1])} plus ${NUM_WORDS[b-1]} is ${NUM_WORDS[sum-1]}!`);
+    [L,R,plus,eq,...tiles].forEach(e=>e.remove());
+  }
+  if(closed) return 'closed';
+  ov.remove(); busy=false; await learnWords([...new Set(learned)]); return 'done';
+}
+/* --- F. 海灘比大小（Turtle） --- */
+async function mgBigSmall(){
+  const ov=mgOpen('Big and Small','sand'), area=ov.querySelector('.mgarea'); let closed=false; ov.closeP.then(()=>closed=true);
+  const pool=shuffle([['big','crab'],['small','crab'],['big','fish'],['small','boat'],['tall','palm'],['short','palm'],['big','boat'],['small','fish']]).slice(0,5);
+  if(!pool.some(p=>p[0]==='tall'||p[0]==='short')) pool[4]=pick([['tall','palm'],['short','palm']]);
+  const learned=[];
+  await say('Listen and tap the right one!');
+  for(let r=0;r<pool.length && !closed;r++){
+    const [adj,item]=pool[r], opp={big:'small',small:'big',tall:'short',short:'tall'}[adj];
+    const mk=(kind)=>{ const c=px(SPR[item],10); const s={big:[260,260],small:[110,110],tall:[150,420],short:[260,150]}[kind];
+      c.style.width=s[0]+'px'; c.style.height=s[1]+'px'; return c; };
+    const order=shuffle([adj,opp]);
+    const els=order.map((k,i)=>{ const c=mk(k), h=parseInt(c.style.height), w=parseInt(c.style.width);
+      return mgPut(area, c, (i?820:330)-w/2, 520-h); });
+    say(`Tap the ${adj} ${item==='palm'?'tree':item}!`);
+    const name=item==='palm'?'tree':item;
+    const got=await raceClose(ov, mgChoose(order.map((k,i)=>({el:els[i], ok:k===adj, name:k})), o=>`That ${name} is ${o.name}. Find the ${adj} one!`));
+    if(!got||closed) return 'closed';
+    const [x,y]=ctr(got.el); mgSpark(area,x,y,['#ffd23a','#fff','#7fc4ff']); learned.push(adj);
+    await say(`Yes! That ${name} is ${adj}!`); els.forEach(e=>e.remove());
+  }
+  if(closed) return 'closed';
+  ov.remove(); busy=false; await learnWords([...new Set(learned)]); return 'done';
+}
+/* --- G. 海盜字母寶箱（Parrot）：拖到開頭字母一樣的寶箱 --- */
+async function mgLetters(){
+  const ov=mgOpen('Letter Chests','cave'), area=ov.querySelector('.mgarea'); let closed=false; ov.closeP.then(()=>closed=true);
+  const words=Object.keys(ALL_SPR), known=words.filter(w=>S.words.includes(w)), base=known.length>=6?known:words;
+  const rounds=shuffle(base).slice(0,5);
+  await say('Listen to the word. Which chest has its first letter?');
+  for(let r=0;r<rounds.length && !closed;r++){
+    const w=rounds[r], L=w[0], other=pick(words.map(x=>x[0]).filter(c=>c!==L));
+    const letters=shuffle([L,other]);
+    const chests=letters.map((c,i)=>{ const d=document.createElement('div'); d.dataset.letter=c;
+      d.style.cssText=`position:absolute;left:${i?740:150}px;top:290px;width:280px;height:260px;display:flex;flex-direction:column;align-items:center`;
+      const lab=document.createElement('div'); lab.textContent=c.toUpperCase()+' '+c; lab.style.cssText='font-family:"Comic Sans MS","Chalkboard SE",sans-serif;font-size:72px;font-weight:700;color:#3b2a1a;background:#fff8e6;border:5px solid #3b2a1a;border-radius:16px;padding:0 22px;line-height:1.15';
+      d.append(lab, px(SPR.chest,180)); area.appendChild(d); return d; });
+    const item=mgPut(area, px(SPR[ALL_SPR[w]],150), 509, 40, 'touch-action:none;cursor:grab;z-index:3;background:#fff8e6;border:5px solid #3b2a1a;border-radius:20px;padding:6px');
+    item.dataset.word=w; item.classList.add('mgpulse');
+    say(`${cap(w)}! Which chest?`);
+    const ok=await new Promise(resolve=>{
+      ov.closeP.then(()=>resolve(false));
+      let sx=0,sy=0,ox=0,oy=0,drag=false,moved=false,wrong=0;
+      item.addEventListener('pointerdown',e=>{ e.preventDefault(); drag=true; moved=false; try{item.setPointerCapture(e.pointerId);}catch(_){}
+        sx=e.clientX; sy=e.clientY; ox=item.offsetLeft; oy=item.offsetTop; item.classList.remove('mgpulse'); item.style.transform='scale(1.08)'; SFX.tap(); });
+      item.addEventListener('pointermove',e=>{ if(!drag) return; const dx=(e.clientX-sx)/SCALE, dy=(e.clientY-sy)/SCALE; if(Math.abs(dx)+Math.abs(dy)>12) moved=true; item.style.left=(ox+dx)+'px'; item.style.top=(oy+dy)+'px'; });
+      const end=()=>{ if(!drag) return; drag=false; item.style.transform='';
+        const home=()=>{ item.style.left='509px'; item.style.top='40px'; };
+        if(!moved){ home(); say(`${cap(w)}!`,{noRepeat:true}); return; }
+        const [cx,cy]=ctr(item), hit=chests.find(c=>{ const [hx,hy]=ctr(c); return Math.abs(hx-cx)<170 && Math.abs(hy-cy)<180; });
+        if(hit && hit.dataset.letter===L){ SFX.ok(); item.style.left=(hit.offsetLeft+65)+'px'; item.style.top=(hit.offsetTop+60)+'px'; mgSpark(area,...ctr(hit),['#ffd23a','#fff']);
+          say(`${L.toUpperCase()} is for ${w}!`).then(()=>resolve(true)); }
+        else { home(); SFX.bad(); mgShake(item); wrong++; say(hit?`${cap(w)} starts with ${L.toUpperCase()}. Try again!`:`${cap(w)}! Which chest?`,{noRepeat:true});
+          if(wrong>=2) chests.find(c=>c.dataset.letter===L).classList.add('mghint'); }
+      };
+      item.addEventListener('pointerup',end); item.addEventListener('pointercancel',end);
+    });
+    if(!ok||closed) return 'closed';
+    await wait(300); chests.forEach(c=>c.remove()); item.remove();
+  }
+  if(closed) return 'closed';
+  ov.remove(); busy=false; return 'done';
+}
+
+const MINIGAMES = { paint:mgPaint, bfly:mgBfly, shape:mgShape, basket:mgBasket, bakery:mgBakery, bigsmall:mgBigSmall, letters:mgLetters };
 
 /* --- 標題的小遊戲選單 --- */
 function showMiniMenu(){
   SFX.tap(); const ov=document.createElement('div'); ov.className='overlay'; ov.style.zIndex=85;
   const items=[['paint',"Bunny's Garden",()=>px(colSpr(T_FLOWER,'fl',COLOR_HEX.pink),96)],['bfly','Butterfly Meadow',()=>px(colSpr(T_BFLY,'bf',COLOR_HEX.purple),96)],
-    ['shape','The Shape Door',()=>px(shapeSpr('heart',COLOR_HEX.red),96)],['basket',"Pig's Shop",()=>px(SPR.pig,96)]];
+    ['shape','The Shape Door',()=>px(shapeSpr('heart',COLOR_HEX.red),96)],['basket',"Pig's Shop",()=>px(SPR.pig,96)],
+    ['bakery','Bakery Counter',()=>px(SPR.cake,96)],['bigsmall','Big and Small',()=>px(SPR.turtle,96)],['letters','Letter Chests',()=>px(SPR.chest,96)]];
   ov.innerHTML=`<div class="dark" style="padding:26px 40px;position:relative"><div class="close" style="background:#fffdf5">✕</div>
     <div style="font-size:46px;font-weight:900;color:#ffd23a;text-align:center;margin-bottom:18px">MINI GAMES</div><div class="mm" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"></div></div>`;
   const mm=ov.querySelector('.mm');
-  items.forEach(([k,name,icon])=>{ const b=document.createElement('button'); b.className='btn'; b.style.cssText='display:flex;align-items:center;gap:16px;min-width:440px;font-size:32px;text-align:left';
+  items.forEach(([k,name,icon])=>{ const b=document.createElement('button'); b.className='btn'; b.style.cssText='display:flex;align-items:center;gap:14px;min-width:420px;font-size:28px;text-align:left;min-height:96px;padding:6px 20px';
     b.appendChild(icon()); b.append(name); b.onclick=async()=>{ SFX.tap(); ov.remove(); $('title').style.display='none'; await MINIGAMES[k](); showTitle(); }; mm.appendChild(b); });
   ov.querySelector('.close').onclick=()=>{ SFX.tap(); ov.remove(); };
   stage.appendChild(ov); say('Mini games!',{noRepeat:true});
@@ -653,64 +833,106 @@ function showMiniMenu(){
 SPR.butterfly=colSpr(T_BFLY,'bf',COLOR_HEX.pink); SPRG.butterfly=SPR.butterfly;
 
 
-/* ---------- 地圖 ---------- */
-// . 草  , 花草  = 路  T 樹  W 水  R 屋頂  h 牆  d 門  F 籬笆  G 大門  S 石地  X 石牆  P 柱子  E 出口
+/* ---------- 地圖與關卡資料（每一章都用同一套格式） ---------- */
+// . 地面  , 花／貝殼  = 路／木棧道  T 樹／棕櫚樹  W 水  R 屋頂  h 牆  d 門  F 籬笆  G 大門  S 石地  X 石牆／岩石  P 柱子／火把  E 出口
 const SCREENS = {
-  village:{ name:'Bear Village', map:[
-    "TTTTTTTTTTTTTTTTTTTT",
-    "T..RRR......RRR...,T",
-    "T..hdh.,....hdh....T",
-    "T...=.........=....T",
-    "T,..===============G",
-    "T......=...........T",
-    "T..FFFF=FFF....WW..T",
-    "T..F,,,.,,F...WWWW.T",
-    "T..F,,,,,,F....WW..T",
-    "T..FFFFFFFF.....,..T",
-    "TTTTTTTTTTTTTTTTTTTT"],
-    exits:[{x:19,y:4,to:'forest',tx:1,ty:4,need:'gate'}] },
-  forest:{ name:'Slime Forest', map:[
-    "TTTTTTTTTTTTTTTTTTTT",
-    "TTT,.TTTT..TTT.,TTTT",
-    "T..,..T,.....T.....T",
-    "TTWWTTT.TTTTTTTTTTTT",
-    "E==================E",
-    "TTTTTTTWWTTTTTTTTTTT",
-    "T.....TT...,..TT...T",
-    "TT..,.....TTT.....TT",
-    "T...TT.........,...T",
-    "TTT...TTT..T...TTTTT",
-    "TTTTTTTTTTTTTTTTTTTT"],
-    exits:[{x:0,y:4,to:'village',tx:18,ty:4},{x:19,y:4,to:'tower',tx:1,ty:4}] },
-  tower:{ name:"Crow's Tower", map:[
-    "XXXXXXXXXXXXXXXXXXXX",
-    "XSSSSSSSSSSSSSSSSSSX",
-    "XSSSSPSSSSPSSSSSSSSX",
-    "XSSSSSSSSSSSSSSSSSSX",
-    "ESSSSSSSSSSSSSSSSSSX",
-    "XSSSSSSSSSSSSSSSSSSX",
-    "XSSSSSSSSSSSSSSSSSSX",
-    "XSSSSPSSSSPSSSSSSSSX",
-    "XSSSSSSSSSSSSSSSSSSX",
-    "XSSSSSSSSSSSSSSSSSSX",
-    "XXXXXXXXXXXXXXXXXXXX"],
-    exits:[{x:0,y:4,to:'forest',tx:18,ty:4}] }
+  village:{ ch:1, name:'Bear Village', theme:'grass', gateFlag:'gate', map:[
+    "TTTTTTTTTTTTTTTTTTTT","T..RRR......RRR...,T","T..hdh.,....hdh....T","T...=.........=....T","T,..===============G",
+    "T......=...........T","T..FFFF=FFF....WW..T","T..F,,,.,,F...WWWW.T","T..F,,,,,,F....WW..T","T..FFFFFFFF.....,..T","TTTTTTTTTTTTTTTTTTTT"],
+    exits:[{x:19,y:4,to:'forest',tx:1,ty:4,need:'gate'}],
+    allWords:{ flag:'gate', door:true, lines:[['owl','Hoo hoo! You fixed every word in the village!'],['owl','I will open the gate. The Letter Crow flew into the forest. Go get those letters back!']] },
+    quest(){ if(!S.flags.introDone) return ['owl','Talk to Owl']; return wordsQuest('Fix the words') || ['owl','Go to the forest!']; } },
+  forest:{ ch:1, name:'Slime Forest', theme:'grass', map:[
+    "TTTTTTTTTTTTTTTTTTTT","TTT,.TTTT..TTT.,TTTT","T..,..T,.....T.....T","TTWWTTT.TTTTTTTTTTTT","E==================E",
+    "TTTTTTTWWTTTTTTTTTTT","T.....TT...,..TT...T","TT..,.....TTT.....TT","T...TT.........,...T","TTT...TTT..T...TTTTT","TTTTTTTTTTTTTTTTTTTT"],
+    exits:[{x:0,y:4,to:'village',tx:18,ty:4},{x:19,y:4,to:'tower',tx:1,ty:4}],
+    enter:[['bear','Oh no! The crow turned the animals into slimes!'],['bear','I will fix their words and save them.']],
+    allWords:{ flag:'forestClear', lines:[['bear','The animals are safe! Now I need to open the shape door.']] },
+    quest(){ return wordsQuest('Save the animals','slime') || (!S.done.sdoor ? ['sdoor','Open the shape door!'] : ['crow','Go to the tower!']); } },
+  tower:{ ch:1, name:"Crow's Tower", theme:'tower', map:[
+    "XXXXXXXXXXXXXXXXXXXX","XSSSSSSSSSSSSSSSSSSX","XSSSSPSSSSPSSSSSSSSX","XSSSSSSSSSSSSSSSSSSX","ESSSSSSSSSSSSSSSSSSX",
+    "XSSSSSSSSSSSSSSSSSSX","XSSSSSSSSSSSSSSSSSSX","XSSSSPSSSSPSSSSSSSSX","XSSSSSSSSSSSSSSSSSSX","XSSSSSSSSSSSSSSSSSSX","XXXXXXXXXXXXXXXXXXXX"],
+    exits:[{x:0,y:4,to:'forest',tx:18,ty:4}],
+    enter:[['crow','Caw caw! Who is there? This is my tower!']],
+    quest(){ return bossQuest('crow','Beat the Crow'); } },
+  // ===== 第 2 章：螃蟹船長的海灣（關卡設計：Gemini，整理：Claude） =====
+  harbor:{ ch:2, name:'Sunny Harbor', theme:'beach', map:[
+    "TTTTTTTTTTTTTTTTTTTT","T..RRR...RRR.......T","T..hdh...hdh..,,,..T","T...=.....=...,,,..T","T...===========....T",
+    "T...=.........=====E","T...=..,,,....=....T","T...======....=....T","T........=....=....T","TWWWWW...=....=WWWWT","TWWWWWWWWWWWWWWWWWWT"],
+    exits:[{x:19,y:5,to:'beach',tx:1,ty:5}],
+    enter:[['crow','Bear! Bear! Please come quickly!'],['crow','Captain Crab takes our words! Please help Sunny Harbor!'],['bear','Do not worry, Crow. I can fix them!']],
+    allWords:{ flag:'c2otter', lines:[['otter','Great job, Bear! The road to Shell Beach is open!']] },
+    quest(){ return wordsQuest('Fix the words') || ['otter','Go to Shell Beach!']; } },
+  beach:{ ch:2, name:'Shell Beach', theme:'beach', gateFlag:'c2gate', map:[
+    "TTTTTTTTTTTTTTXEXXTT","T..,,,....T...XGX..T","T..,,,....T....=...T","T.........F....=...T","T...======F....=...T",
+    "E===..........=====T","T.....,,,.....=....T","T.....,,,..====....T","T...WWWW...=.......T","T..WWWWWW..=...,,,.T","TWWWWWWWWWWWWWWWWWWT"],
+    exits:[{x:0,y:5,to:'harbor',tx:18,ty:5},{x:15,y:0,to:'cave',tx:9,ty:9,need:'c2gate'}],
+    enter:[['bear','What a pretty beach! But the words are missing here, too.']],
+    allWords:{ flag:'c2gate', door:true, lines:[['bear','The key opens the cave gate!'],['sign','The key works! Captain Crab is inside the cave!']] },
+    quest(){ return wordsQuest('Fix the words') || ['ccrab','Go into the cave!']; } },
+  cave:{ ch:2, name:"Crab's Cave", theme:'cave', map:[
+    "XXXXXXXXXXXXXXXXXXXX","XWWSSSSSSSSSSSSSSWWX","XWSSSPSSSSSSSSPSSSWX","XSSSSSSSSSSSSSSSSSSX","XSSSPSSSSSSSSSSPSSSX",
+    "XSSSSSSSSSSSSSSSSSSX","XSSSPSSSSSSSSSSPSSSX","XWSSSSSSSSSSSSSSSSWX","XWWSSSSSS==SSSSSSWWX","XWWWSSSSS==SSSSSWWWX","XXXXXXXXXEXXXXXXXXXX"],
+    exits:[{x:9,y:10,to:'beach',tx:15,ty:2}],
+    enter:[['crow','There is Captain Crab! You can do it, Bear!']],
+    quest(){ if(!S.flags.c2boss) return bossQuest('ccrab','Beat Captain Crab'); return S.done.c2_chest ? ['crown','You did it!'] : ['chest','Open the treasure chest!']; } }
 };
-// 物件：word = 要修好的單字
+const CHAPTERS = { 1:{ title:'The Letter Crow', start:{screen:'village',x:4,y:4} }, 2:{ title:"The Pirate Crab's Cove", start:{screen:'harbor',x:6,y:4} } };
+// 物件：word 要修好的單字｜npc 會說話｜mini 小遊戲｜boss 魔王｜becomes 修好後變成｜stay 修好後留在原地｜move 旗標成立後移到新位置｜showIf 旗標成立才出現
 const OBJS = {
-  village:[ {id:'owl', spr:'owl', x:9, y:5, npc:true}, {id:'bunny', spr:'bunny', x:6, y:7, mini:'paint'}, {id:'pig', spr:'pig', x:16, y:3, mini:'basket'},
-            {id:'cat', spr:'cat', x:5, y:8, word:'cat'}, {id:'hat', spr:'hat', x:8, y:7, word:'hat'},
-            {id:'dog', spr:'dog', x:13, y:8, word:'dog'}, {id:'cup', spr:'cup', x:17, y:5, word:'cup'} ],
-  forest: [ {id:'s1', spr:'slime', x:5, y:4, word:'frog', becomes:'frog', thanks:'Ribbit! Thank you, Bear!'},
-            {id:'s2', spr:'slime', x:9, y:4, word:'fish', becomes:'fish', thanks:'Blub blub! Thank you, Bear!'},
-            {id:'s3', spr:'slime', x:13, y:4, word:'duck', becomes:'duck', thanks:'Quack quack! Thank you, Bear!'},
-            {id:'s4', spr:'slime', x:16, y:4, word:'bird', becomes:'bird', thanks:'Tweet tweet! Thank you, Bear!'},
+  village:[ {id:'owl', spr:'owl', x:9, y:5, npc:true, intro:'introDone',
+              talk(){ if(!S.flags.introDone) return [['owl','Hoo! Bear, we need your help!'],['owl','The Letter Crow stole letters from our words.'],
+                  ['owl','Now the cat, the hat, the dog and the cup are missing letters!'],['owl','Find the red question marks and fix the words. Then I will open the gate.'],['bear','OK! I can do it!']];
+                if(!S.flags.gate){ const n=wordsLeft(); return [['owl', n===1 ? 'Only one more word to fix. You can do it!' : `There are ${n} words to fix. Look for the red question marks!`]]; }
+                return [['owl','The gate is open. Be brave, Bear!']]; },
+              after(){ S.flags.introDone=true; save(); } },
+            {id:'bunny', spr:'bunny', x:6, y:7, mini:'paint'}, {id:'pig', spr:'pig', x:16, y:3, mini:'basket'},
+            {id:'cat', spr:'cat', x:5, y:8, word:'cat', thanks:[['cat','Meow! My name is back. Thank you!']]},
+            {id:'hat', spr:'hat', x:8, y:7, word:'hat', thanks:[['bear','The hat is a hat again!']]},
+            {id:'dog', spr:'dog', x:13, y:8, word:'dog', thanks:[['dog','Woof woof! Thank you, Bear!']]},
+            {id:'cup', spr:'cup', x:17, y:5, word:'cup', thanks:[['bear','The cup is fixed!']]} ],
+  forest: [ {id:'s1', spr:'slime', x:5, y:4, word:'frog', becomes:'frog', thanks:[['frog','Ribbit! Thank you, Bear!']]},
+            {id:'s2', spr:'slime', x:9, y:4, word:'fish', becomes:'fish', thanks:[['fish','Blub blub! Thank you, Bear!']]},
+            {id:'s3', spr:'slime', x:13, y:4, word:'duck', becomes:'duck', thanks:[['duck','Quack quack! Thank you, Bear!']]},
+            {id:'s4', spr:'slime', x:16, y:4, word:'bird', becomes:'bird', thanks:[['bird','Tweet tweet! Thank you, Bear!']]},
             {id:'bfly', spr:'butterfly', x:7, y:3, mini:'bfly'}, {id:'sdoor', spr:'sdoor', x:18, y:4, mini:'shape', gateObj:true} ],
-  tower:  [ {id:'crow', spr:'crow', x:15, y:4, boss:true, big:true} ]
+  tower:  [ {id:'crow', spr:'crow', x:15, y:4, big:true, boss:{ flag:'boss', key:'boss', who:'crow', words:['star','moon','apple'], clear:1, colors:['#3b3a4a','#1d1b22','#6a4fa3'],
+              pre:[['crow','Caw caw! These letters are mine now!'],['bear','Give them back, Crow!'],['crow','Fix my three hardest words, if you can! Caw!']],
+              taunts:['Caw! Lucky guess!','Caw! No way!'],
+              post:[['crow','Caw... okay, okay. You win.'],['crow','I am sorry, Bear. I took the letters because I wanted to learn words too.'],['bear','You can learn with me, Crow! Let\'s be friends.'],['crow','Caw! Really? Thank you, Bear!']],
+              done:[['crow','Caw! Can I learn words with you, Bear?']] } } ],
+  harbor: [ {id:'c2_crow', spr:'crow', x:4, y:4, npc:true, talk(){ return wordsLeft() ? [['crow','Look for the red question marks, Bear!']] : [['crow','Hooray! Let us go to Shell Beach!']]; }},
+            {id:'c2_cake', spr:'cake', x:4, y:3, word:'cake', thanks:[['chef','My cake is back! It looks yummy!']]},
+            {id:'c2_milk', spr:'milk', x:10, y:3, word:'milk', thanks:[['bear','Fresh milk for the bakery!']]},
+            {id:'c2_boat', spr:'boat', x:9, y:9, word:'boat', thanks:[['otter','My boat can sail again! Thank you!']]},
+            {id:'c2_bell', spr:'bell', x:14, y:9, word:'bell', thanks:[['bear','Ding dong! The bell rings again!']]},
+            {id:'c2_chef', spr:'chef', x:15, y:2, mini:'bakery'},
+            {id:'c2_otter', spr:'otter', x:18, y:5, npc:true, move:{flag:'c2otter',x:18,y:4},
+              talk(){ return S.flags.c2otter ? [['otter','Have fun at Shell Beach, Bear!']] : [['otter','The beach is ahead. Fix four words first, Bear!']]; }} ],
+  beach:  [ {id:'c2_sun', spr:'umbrella', x:4, y:2, word:'sun', thanks:[['bear','The sun is shining again!']]},
+            {id:'c2_crab', spr:'crab', x:8, y:6, word:'crab', bubble:true, thanks:[['lcrab','Thank you, Bear! Captain Crab loves shiny things!']]},
+            {id:'c2_box', spr:'box', x:13, y:8, word:'box', thanks:[['bear','There are shells inside the box!']]},
+            {id:'c2_key', spr:'key', x:17, y:3, word:'key', thanks:[['bear','A shiny gold key!']]},
+            {id:'c2_turtle', spr:'turtle', x:16, y:9, mini:'bigsmall'},
+            {id:'c2_sign', spr:'sign', x:14, y:2, npc:true, talk(){ return S.flags.c2gate ? [['sign','The key works! Captain Crab is inside the cave!']] : [['sign','The cave gate is locked. Find four words on the beach.']]; }} ],
+  cave:   [ {id:'c2_ccrab', spr:'ccrab', x:9, y:3, big:true, move:{flag:'c2boss',x:12,y:3}, boss:{ flag:'c2boss', key:'c2boss', who:'ccrab', words:['ring','drum','lamp'], colors:['#e8463c','#ffd23a','#fff'],
+              pre:[['ccrab','Aha! These words are my shiny treasure!'],['bear','Words are for everyone, Captain Crab!'],['ccrab','Then try to win them back!']],
+              taunts:['Whoa! You know your letters!','Whoa! You know your letters!'],
+              post:[['ccrab','You win, Bear! I just want a shiny treasure too.'],['bear','Look! There is a treasure chest behind you!']],
+              done:[['ccrab','Can you open the treasure chest, Bear?']] } },
+            {id:'c2_chest', spr:'chest', x:9, y:2, word:'crown', missing:2, becomes:'chestOpen', stay:true, showIf:'c2boss', clear:2,
+              thanks:[['ccrab','A crown for me? Thank you, friend!'],['ccrab','Take this treasure map!'],['bear','A map! Where does it go?'],['crow','To the snowy mountains! Let us go, Bear!']]},
+            {id:'c2_crow2', spr:'crow', x:7, y:7, npc:true, talk(){ return S.flags.c2boss ? [['crow','You did it, Bear! Open the chest!']] : [['crow','You can do it, Bear! Tap Captain Crab!']]; }},
+            {id:'c2_parrot', spr:'parrot', x:13, y:7, mini:'letters'} ]
 };
-const BOSS_WORDS = ['star','moon','apple'];
-const ALL_WORDS = ['cat','hat','dog','cup','frog','fish','duck','bird','star','moon','apple','red','orange','yellow','green','blue','purple','pink','circle','square','triangle','heart'];
-function wordSprite(w){ if(ALL_SPR[w]) return SPR[ALL_SPR[w]]; if(COLOR_HEX[w]) return colSpr(T_POT,'pot',COLOR_HEX[w]); return shapeSpr(w, COLOR_HEX.blue); }
+const NUM_WORDS = ['one','two','three','four','five','six','seven','eight','nine'];
+const ALL_WORDS = ['cat','hat','dog','cup','frog','fish','duck','bird','star','moon','apple','red','orange','yellow','green','blue','purple','pink','circle','square','triangle','heart',
+  'cake','milk','boat','bell','sun','crab','box','key','ring','drum','lamp','crown','big','small','tall','short', ...NUM_WORDS];
+function adjSpr(w){ const c=document.createElement('canvas'); c.width=c.height=32; const x=c.getContext('2d'); x.imageSmoothingEnabled=false;
+  if(w==='big') x.drawImage(SPR.crab,0,0,32,32); if(w==='small') x.drawImage(SPR.crab,10,18,12,12);
+  if(w==='tall') x.drawImage(SPR.palm,6,0,20,32); if(w==='short') x.drawImage(SPR.palm,2,16,28,16); return c; }
+function wordSprite(w){ if(ALL_SPR[w]) return SPR[ALL_SPR[w]]; if(COLOR_HEX[w]) return colSpr(T_POT,'pot',COLOR_HEX[w]);
+  if(NUM_WORDS.includes(w)) return numSpr(NUM_WORDS.indexOf(w)+1); if(['big','small','tall','short'].includes(w)) return adjSpr(w); return shapeSpr(w, COLOR_HEX.blue); }
 
 /* ---------- 存檔 ---------- */
 const SAVE_KEY='bearquest_v1';
@@ -734,21 +956,38 @@ const C = { grass:'#72cc52', grassL:'#9be36b', grassD:'#4fa83f', path:'#f3d6a0',
   water:'#4aa8ff', waterL:'#a8dcff', foam:'#f2fbff', trunk:'#8a5a2b', leafD:'#2c8a3c', leaf:'#43b14b', leafL:'#7fd860', leafH:'#c4f08a',
   roof:'#ec6a3f', roofD:'#c24a2a', roofL:'#ffa070', wall:'#fff3d6', wallD:'#ecd3a4', wood:'#c98a4b', woodL:'#e8b071', woodD:'#94602f',
   stone:'#c3c1d8', stoneD:'#a4a2bf', stoneL:'#dcdbee', brick:'#6e6a96', brickD:'#4f4b75', brickL:'#8d89b5' };
-function groundTile(c, ch, x, y, at, scr){
+function groundTile(c, ch, x, y, at, theme){
   const {P,disc}=pxTools(c), X=x*TS, Y=y*TS;
   const grass=()=>{ P(X,Y,TS,TS,C.grass);
     if((x+y)%2===0) P(X,Y,TS,TS,'rgba(255,255,255,.035)');
     for(let k=0;k<3;k++){ const i=X+2+Math.floor(hash(x,y,k)*26), j=Y+4+Math.floor(hash(x,y,k+7)*24);
       P(i,j,2,2,C.grassD); P(i+4,j,2,2,C.grassD); P(i+2,j+2,2,2,C.grassD); P(i+2,j-2,2,2,C.grassL); } };
   const isPath=ch=>'=GE'.includes(ch);
-  if(scr==='tower' && 'SPE'.includes(ch)){ P(X,Y,TS,TS,((x+y)%2)?C.stone:C.stoneL); P(X,Y,TS,2,C.stoneD); P(X,Y,2,TS,C.stoneD);
+  if(theme==='cave'){
+    if('SP'.includes(ch)){ P(X,Y,TS,TS,((x+y)%2)?'#6c6283':'#655b7c'); if(hash(x,y)>.6){ P(X+6+Math.floor(hash(x,y,2)*16),Y+8+Math.floor(hash(x,y,3)*14),5,3,'#574e6c'); } P(X+4,Y+5,2,2,'#7c7294'); return; }
+    if(ch==='X'){ P(X,Y,TS,TS,'#3b3148'); for(let k=0;k<3;k++){ const i=X+Math.floor(hash(x,y,k)*22), j=Y+Math.floor(hash(x,y,k+4)*22); disc(i+5,j+5,5,'#4a3f5a'); disc(i+3,j+3,2,'#5a4e6c'); } return; }
+    if(ch==='W'){ P(X,Y,TS,TS,'#2b6e9e'); for(let k=0;k<2;k++){ const i=X+3+Math.floor(hash(x,y,k)*18), j=Y+6+Math.floor(hash(x,y,k+3)*20); P(i,j,7,2,'#5aa6d6'); }
+      if(at(x,y-1)!=='W') P(X,Y,TS,3,'#8fd0f0'); if(at(x-1,y)!=='W') P(X,Y,3,TS,'#8fd0f0'); if(at(x+1,y)!=='W') P(X+TS-3,Y,3,TS,'#8fd0f0'); if(at(x,y+1)!=='W') P(X,Y+TS-3,TS,3,'#8fd0f0'); return; }
+    if(isPath(ch)){ P(X,Y,TS,TS,'#8a80a0'); P(X+3,Y+4,9,6,'#968cae'); P(X+16,Y+16,10,7,'#968cae'); P(X,Y,TS,1,'#7a7092'); return; }
+  }
+  if(theme==='beach'){
+    if(ch==='X'){ P(X,Y,TS,TS,'#a8906f'); disc(X+9,Y+10,8,'#b9a07a'); disc(X+22,Y+20,8,'#b9a07a'); disc(X+7,Y+7,3,'#cfb994'); disc(X+20,Y+17,3,'#cfb994'); P(X,Y+TS-3,TS,3,'#8a7458'); return; }
+    if(ch==='W'){ P(X,Y,TS,TS,'#3ab4e8'); for(let k=0;k<2;k++){ const i=X+3+Math.floor(hash(x,y,k)*18), j=Y+6+Math.floor(hash(x,y,k+3)*20); P(i,j,8,2,'#a8e6ff'); P(i+2,j-2,4,2,'#a8e6ff'); }
+      if(at(x,y-1)!=='W'){ P(X,Y,TS,5,'#ffffff'); P(X,Y+5,TS,2,'#a8e6ff'); } if(at(x-1,y)!=='W') P(X,Y,4,TS,'#ffffff'); if(at(x+1,y)!=='W') P(X+TS-4,Y,4,TS,'#ffffff'); return; }
+    if(isPath(ch)){ P(X,Y,TS,TS,'#c98a4b'); for(let j=0;j<TS;j+=8){ P(X,Y+j,TS,2,'#94602f'); P(X,Y+j+2,TS,1,'#e8b071'); } P(X+((y%2)*16)+6,Y+3,2,2,'#7a4a24'); return; }
+    P(X,Y,TS,TS,'#f7e1a6'); for(let k=0;k<5;k++){ const i=X+Math.floor(hash(x,y,k)*30), j=Y+Math.floor(hash(x,y,k+6)*30); P(i,j,2,2,k%2?'#e8c983':'#fff3d0'); }
+    if(ch===','){ const a=X+8+Math.floor(hash(x,y,1)*8), b=Y+8+Math.floor(hash(x,y,2)*8); disc(a,b,3,'#ffb6c8'); disc(a,b,1,'#ff7fa6');
+      const sx=X+20, sy=Y+21; [[0,-4],[4,-1],[2,4],[-2,4],[-4,-1]].forEach(([dx,dy])=>{ P(sx,sy,2,2,'#ff9324'); P(sx+dx/2|0,sy+dy/2|0,2,2,'#ff9324'); P(sx+dx,sy+dy,2,2,'#ff9324'); }); }
+    return;
+  }
+  if(theme==='tower' && 'SPE'.includes(ch)){ P(X,Y,TS,TS,((x+y)%2)?C.stone:C.stoneL); P(X,Y,TS,2,C.stoneD); P(X,Y,2,TS,C.stoneD);
     if(hash(x,y)>.75) P(X+10,Y+12,6,3,C.stoneD); return; }
   if(ch==='X'){ P(X,Y,TS,TS,C.brick); for(let j=0;j<TS;j+=8){ P(X,Y+j,TS,2,C.brickD); P(X,Y+j+2,TS,1,C.brickL); const off=((j/8+y*4)%2)*8; for(let i=off;i<TS;i+=16) P(X+i,Y+j,2,8,C.brickD); } return; }
   if(ch==='W'){ P(X,Y,TS,TS,C.water);
     for(let k=0;k<2;k++){ const i=X+3+Math.floor(hash(x,y,k)*18), j=Y+6+Math.floor(hash(x,y,k+3)*20); P(i,j,8,2,C.waterL); P(i+2,j-2,4,2,C.waterL); }
     if(at(x,y-1)!=='W'){ P(X,Y,TS,4,C.foam); P(X,Y+4,TS,2,C.waterL); } if(at(x,y+1)!=='W') P(X,Y+TS-4,TS,4,C.foam);
     if(at(x-1,y)!=='W') P(X,Y,4,TS,C.foam); if(at(x+1,y)!=='W') P(X+TS-4,Y,4,TS,C.foam); return; }
-  if(isPath(ch) && !(ch==='E'&&scr==='tower')){ P(X,Y,TS,TS,C.path);
+  if(isPath(ch) && !(ch==='E'&&theme==='tower')){ P(X,Y,TS,TS,C.path);
     for(let k=0;k<3;k++){ const i=X+3+Math.floor(hash(x,y,k)*24), j=Y+3+Math.floor(hash(x,y,k+5)*24); P(i,j,4,3,C.pathD); P(i,j,2,1,C.pathL); }
     if(!isPath(at(x,y-1))&&at(x,y-1)!=='d') P(X,Y,TS,3,C.pathD); if(!isPath(at(x,y+1))) P(X,Y+TS-3,TS,3,C.pathD);
     if(!isPath(at(x-1,y))&&x>0) P(X,Y,3,TS,C.pathD); if(!isPath(at(x+1,y))&&x<19) P(X+TS-3,Y,3,TS,C.pathD); return; }
@@ -756,8 +995,11 @@ function groundTile(c, ch, x, y, at, scr){
   if(ch===','){ [[8,9,'#ff6fb0'],[22,16,'#ffd23a'],[11,24,'#ffffff']].forEach(([i,j,col])=>{ const a=X+i+Math.floor(hash(x,y,i)*4), b=Y+j;
     disc(a-3,b,2,col); disc(a+3,b,2,col); disc(a,b-3,2,col); disc(a,b+3,2,col); disc(a,b,2,'#ffb000'); P(a,b+5,1,4,C.grassD); }); }
 }
-function decoTile(c, ch, x, y, at, scr){
+function decoTile(c, ch, x, y, at, theme){
   const {P,disc,oval}=pxTools(c), X=x*TS, Y=y*TS;
+  if(ch==='T' && theme==='beach'){ oval(X+16,Y+29,11,3,'rgba(0,0,0,.18)'); c.drawImage(SPR.palm,X,Y-4,32,32); return; }
+  if(ch==='P' && theme==='cave'){ oval(X+16,Y+29,10,3,'rgba(0,0,0,.25)'); P(X+9,Y+4,14,26,C.ink); P(X+11,Y+6,10,24,'#8a80a0'); P(X+11,Y+6,3,24,'#a49ac0');
+    P(X+8,Y+1,16,6,C.ink); P(X+9,Y+2,14,4,'#5a4e6c'); disc(X+16,Y-3,5,'#ff9324'); disc(X+16,Y-2,3,'#ffd23a'); disc(X+16,Y-1,1,'#ffffff'); return; }
   if(ch==='T'){ oval(X+16,Y+28,13,4,'rgba(0,0,0,.18)'); P(X+12,Y+19,8,11,C.ink); P(X+14,Y+19,4,10,C.trunk);
     disc(X+16,Y+13,15,C.ink); disc(X+16,Y+13,13,C.leafD); disc(X+15,Y+11,11,C.leaf); disc(X+12,Y+8,6,C.leafL); disc(X+10,Y+6,2,C.leafH);
     P(X+20,Y+18,3,2,C.leafD); P(X+7,Y+15,3,2,C.leafD); }
@@ -776,21 +1018,22 @@ function decoTile(c, ch, x, y, at, scr){
     if(hz){ P(X,Y+10,TS,6,C.ink); P(X,Y+11,TS,4,C.wood); P(X,Y+11,TS,1,C.woodL); P(X,Y+19,TS,6,C.ink); P(X,Y+20,TS,4,C.wood); P(X,Y+20,TS,1,C.woodL); }
     if(vt && !hz){ P(X+12,Y,8,TS,C.ink); P(X+13,Y,6,TS,C.wood); P(X+13,Y,2,TS,C.woodL); }
     if(hz){ post(4); post(22); } else post(13); }
-  if(ch==='G' && !S.flags.gate){ P(X+1,Y,30,TS,C.ink); P(X+3,Y+2,26,28,C.wood); for(let i=X+3;i<X+29;i+=7){ P(i,Y+2,2,28,C.woodD); P(i+2,Y+2,2,28,C.woodL); }
+  if(ch==='G' && !S.flags[SCREENS[S.screen].gateFlag||'gate']){ P(X+1,Y,30,TS,C.ink); P(X+3,Y+2,26,28,C.wood); for(let i=X+3;i<X+29;i+=7){ P(i,Y+2,2,28,C.woodD); P(i+2,Y+2,2,28,C.woodL); }
     P(X+11,Y+11,10,11,C.ink); P(X+12,Y+12,8,9,'#ffd23a'); P(X+12,Y+12,8,2,'#fff2a0'); P(X+15,Y+15,2,4,C.ink); }
   if(ch==='P'){ oval(X+16,Y+29,11,3,'rgba(0,0,0,.2)'); P(X+6,Y-6,20,36,C.ink); P(X+8,Y-4,16,32,'#eceaf8'); P(X+8,Y-4,4,32,'#ffffff'); P(X+20,Y-4,4,32,'#b9b6d2');
     P(X+5,Y-8,22,5,C.ink); P(X+6,Y-7,20,3,'#ffffff'); P(X+5,Y+26,22,5,C.ink); P(X+6,Y+27,20,3,'#d6d4ea'); }
 }
 function buildTiles(){
-  const scr=SCREENS[S.screen], m=scr.map, at=(x,y)=>(m[y]||'')[x]||(S.screen==='tower'?'X':'T');
+  const scr=SCREENS[S.screen], m=scr.map, th=scr.theme||'grass', at=(x,y)=>(m[y]||'')[x]||('tower cave'.includes(th)?'X':'T');
   TILES=document.createElement('canvas'); TILES.width=20*TS; TILES.height=11*TS; const c=TILES.getContext('2d');
-  m.forEach((row,y)=>[...row].forEach((ch,x)=>groundTile(c,ch,x,y,at,S.screen)));
-  m.forEach((row,y)=>[...row].forEach((ch,x)=>decoTile(c,ch,x,y,at,S.screen)));
+  m.forEach((row,y)=>[...row].forEach((ch,x)=>groundTile(c,ch,x,y,at,th)));
+  m.forEach((row,y)=>[...row].forEach((ch,x)=>decoTile(c,ch,x,y,at,th)));
+  if(th==='cave'){ c.fillStyle='rgba(20,10,40,.12)'; c.fillRect(0,0,TILES.width,TILES.height); }
 }
 // 小遊戲背景：用同一套畫法做成圖案
 function patternURL(kind){
   const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d'), at=()=>kind;
-  for(let y=0;y<2;y++) for(let x=0;x<2;x++){ const ch={grass:'.',flowers:(x+y)%2?',':'.',stone:'S',wood:'='}[kind]; groundTile(g, ch, x, y, (a,b)=>ch, kind==='stone'?'tower':'village'); }
+  for(let y=0;y<2;y++) for(let x=0;x<2;x++){ const ch={grass:'.',flowers:(x+y)%2?',':'.',stone:'S',wood:'=',sand:'.',cave:'S'}[kind]; groundTile(g, ch, x, y, (a,b)=>ch, kind==='stone'?'tower':kind==='sand'?'beach':kind==='cave'?'cave':'grass'); }
   if(kind==='wood'){ g.fillStyle=C.wood; g.fillRect(0,0,64,64); for(let j=0;j<64;j+=16){ g.fillStyle=C.woodD; g.fillRect(0,j,64,2); g.fillStyle=C.woodL; g.fillRect(0,j+2,64,2); g.fillStyle=C.woodD; g.fillRect((j*3)%64,j,2,16); } }
   return c.toDataURL();
 }
@@ -823,7 +1066,8 @@ function render(t){
     let dx=o.x*TS, dy=o.y*TS, w=TS, h=TS;
     if(o.big){ w=64; h=64; dx-=16; dy-=32; }
     if(o.spr!=='sdoor') shadow(dx+w/2, o.y*TS+29, o.big?22:12);
-    if(o.spr==='slime' && !done){ const sq=Math.sin(t/220+o.x)*3; ctx.drawImage(img,dx-sq/2,dy+sq,w+sq,h-sq); }
+    if(o.bubble && !done){ ctx.drawImage(img,dx,dy,w,h); ctx.fillStyle='rgba(170,225,255,.45)'; ctx.beginPath(); ctx.arc(dx+16,dy+16,17,0,7); ctx.fill(); ctx.strokeStyle='#ffffff'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#fff'; ctx.fillRect(dx+6,dy+6,4,3); }
+    else if(o.spr==='slime' && !done){ const sq=Math.sin(t/220+o.x)*3; ctx.drawImage(img,dx-sq/2,dy+sq,w+sq,h-sq); }
     else if(o.flyT!=null){ const k=Math.min(1,(t-o.flyT)/900); ctx.globalAlpha=1-k; ctx.drawImage(img,dx+k*60,dy-k*120,w,h); ctx.globalAlpha=1; if(k>=1) o.gone=true; }
     else if(o.boss && o.hurtT && t-o.hurtT<500){ if(Math.floor(t/60)%2) ctx.drawImage(img,dx,dy,w,h); }
     else ctx.drawImage(img, dx, dy + (o.npc||o.boss||o.mini&&o.spr!=='sdoor' ? Math.round(Math.sin(t/400)*2) : 0), w, h);
@@ -851,8 +1095,8 @@ function tileAt(x,y){ const m=SCREENS[S.screen].map; return (m[y]||'')[x]||'T'; 
 function walkable(x,y){
   const ch=tileAt(x,y);
   if('TWRhdFXP'.includes(ch)) return false;
-  if(ch==='G' && !S.flags.gate) return false;
-  if(objs.some(o=>!o.gone && o.x===x && o.y===y && !(o.becomes && objDone(o)))) return false;
+  if(ch==='G' && !S.flags[SCREENS[S.screen].gateFlag||'gate']) return false;
+  if(objs.some(o=>!o.gone && o.x===x && o.y===y && !(o.becomes && !o.stay && objDone(o)))) return false;
   return true;
 }
 function findPath(sx,sy,goals){
@@ -870,7 +1114,7 @@ cv.addEventListener('pointerdown', e=>{
   const [sx,sy]=toStage(e.clientX,e.clientY); const tx=Math.floor(sx/64), ty=Math.floor((sy-16)/64);
   const bx=Math.round(bear.x), by=Math.round(bear.y);
   const o = objs.find(o=>!o.gone && (o.big ? (tx>=o.x-1&&tx<=o.x && ty>=o.y-1&&ty<=o.y) : (o.x===tx&&o.y===ty)));
-  if(o && !(o.becomes && objDone(o))){
+  if(o && !(o.becomes && !o.stay && objDone(o))){
     const goals=[[o.x+1,o.y],[o.x-1,o.y],[o.x,o.y+1],[o.x,o.y-1]].filter(([x,y])=>walkable(x,y)||(x===bx&&y===by));
     const p = goals.some(g=>g[0]===bx&&g[1]===by) ? [] : findPath(bx,by,goals);
     if(p===null){ SFX.bad(); return; }
@@ -890,7 +1134,8 @@ function arrived(){
 }
 
 /* ---------- 對話 ---------- */
-const WHO = { owl:{name:'Owl', spr:'owl'}, bear:{name:'Bear', img:true}, crow:{name:'Crow', spr:'crow'}, frog:{name:'Frog',spr:'frog'}, fish:{name:'Fish',spr:'fish'},
+const WHO = { otter:{name:'Sailor Otter',spr:'otter'}, chef:{name:'Baker Bunny',spr:'chef'}, sign:{name:'Sign',spr:'sign'}, lcrab:{name:'Little Crab',spr:'crab'},
+  ccrab:{name:'Captain Crab',spr:'ccrab'}, turtle:{name:'Turtle',spr:'turtle'}, parrot:{name:'Parrot',spr:'parrot'}, owl:{name:'Owl', spr:'owl'}, bear:{name:'Bear', img:true}, crow:{name:'Crow', spr:'crow'}, frog:{name:'Frog',spr:'frog'}, fish:{name:'Fish',spr:'fish'},
   duck:{name:'Duck',spr:'duck'}, bunny:{name:'Bunny',spr:'bunny'}, pig:{name:'Pig',spr:'pig'}, butterfly:{name:'Butterfly',spr:'butterfly'}, bird:{name:'Bird',spr:'bird'}, cat:{name:'Cat',spr:'cat'}, dog:{name:'Dog',spr:'dog'} };
 async function talk(lines){
   busy=true; const d=$('dlg'); d.style.display='flex';
@@ -899,7 +1144,7 @@ async function talk(lines){
     if(w.img) face.innerHTML=`<img src="${BEAR_IMG}">`;
     else { face.innerHTML='<canvas class="px" width="32" height="32" style="width:130px;height:130px"></canvas>'; drawSpriteTo(face.firstChild, w.spr); }
     d.querySelector('.who').textContent=w.name; d.querySelector('.txt').textContent=text; SFX.talk();
-    const voice = say(text, {pitch: who==='crow'?0.8: who==='owl'?0.95 : who==='bear'?1.15 : 1.25});
+    const voice = say(text, {pitch: who==='crow'||who==='ccrab'?0.8: who==='owl'||who==='turtle'?0.9 : who==='bear'?1.15 : who==='sign'?1 : 1.25});
     await new Promise(res=>{ let ok=false; setTimeout(()=>ok=true, FAST?0:500); d.onclick=()=>{ if(!ok) return; d.onclick=null; SFX.tap(); res(); };
       voice.then(()=>{}); });
   }
@@ -907,7 +1152,8 @@ async function talk(lines){
 }
 
 /* ---------- 補字母 ---------- */
-const REAL = new Set('cut cot cat cit hat hit hot hut cap cop cup dig dug dog dot pup sun bun fun run fan can man pan ran van fox box bed red pen ten hen net pet wet jet pig big wig fig top hop mop pop map cab cub not pot got lot rot cog log fog hog jog bug mug rug tug hug bat mat rat sat pat fat hag hid had him ham cog dish wish fist from flog fig frog fish dock deck duck dusk bind bird band bend mood moon moan mean star stir scar soar spar stay stab milk mild silk apple'.split(' '));
+// 每個單字每個位置：填進去也會變成別的英文字的字母（不能當干擾選項）
+const AVOID = {"cat":["befhmoprsv","ou","bdmnprw"],"hat":["bcefmoprsv","iou","dgmsy"],"dog":["bcfhjl","iu","ent"],"cup":["ps","ao","bdert"],"frog":["","","","m"],"fish":["dw","","","t"],"duck":["lst","eo","ns",""],"bird":["","","n",""],"star":["","cop","i","y"],"moon":["ns","","a","dr"],"apple":["","","","",""],"cake":["bflmrstw","","gmnprsv",""],"milk":["s","","","del"],"boat":["cgm","er","lo","r"],"bell":["cfhstwy","aiu","","t"],"sun":["bdfgnpr","io","bemp"],"crab":["dg","","i",""],"box":["f","","abgopwy"],"key":["","","gn"],"ring":["ksw","a","",""],"drum":["","","","g"],"lamp":["cdr","iu","","b"],"crown":["bdfg","l","","",""]};
 function makeBlanks(word, n){
   const idx = shuffle([...word].map((_,i)=>i)).slice(0,n).sort((a,b)=>a-b); return idx;
 }
@@ -915,7 +1161,7 @@ function distractors(word, idx, count){
   const AB='abcdefghijklmnopqrstuvwxyz', used=new Set(idx.map(i=>word[i])), out=[];
   const pool = shuffle([...AB].filter(ch=>!used.has(ch)));
   for(const ch of pool){ if(out.length>=count) break;
-    if(idx.some(i=>REAL.has(word.slice(0,i)+ch+word.slice(i+1)))) continue; out.push(ch); }
+    if(idx.some(i=>((AVOID[word]||[])[i]||'').includes(ch))) continue; out.push(ch); }
   return out;
 }
 function puzzle(word, nMissing=1){
@@ -962,38 +1208,49 @@ function puzzle(word, nMissing=1){
     $('pzClose').onclick=()=>{ SFX.tap(); stopSpeak(); pz.style.display='none'; busy=false; resolve('closed'); };
   });
 }
-const ALL_SPR = {cat:'cat',hat:'hat',dog:'dog',cup:'cup',frog:'frog',fish:'fish',duck:'duck',bird:'bird',star:'star',moon:'moon',apple:'apple'};
+const ALL_SPR = {cat:'cat',hat:'hat',dog:'dog',cup:'cup',frog:'frog',fish:'fish',duck:'duck',bird:'bird',star:'star',moon:'moon',apple:'apple',
+  cake:'cake',milk:'milk',boat:'boat',bell:'bell',sun:'sun',crab:'crab',box:'box',key:'key',ring:'ring',drum:'drum',lamp:'lamp',crown:'crown'};
 const cap = s=>s[0].toUpperCase()+s.slice(1);
 
-/* ---------- 互動 ---------- */
+/* ---------- 互動（各章共用） ---------- */
+const scrWords = (id=S.screen) => OBJS[id].filter(o=>o.word && !o.showIf);
+const wordsLeft = () => scrWords().filter(o=>!S.done[o.id]).length;
+function wordsQuest(label, spr){ const ws=scrWords(), left=ws.filter(o=>!S.done[o.id]); if(!left.length) return null; return [spr||left[0].spr, `${label}: ${ws.length-left.length}/${ws.length}`]; }
+function bossQuest(spr,label){ const o=OBJS[S.screen].find(o=>o.boss), b=o.boss; if(S.flags[b.flag]) return [spr,'You did it!'];
+  const n=b.words.filter((_,i)=>S.done[b.key+'_'+i]).length; return [spr, `${label}: ${n}/${b.words.length}`]; }
+function buildObjs(){
+  return OBJS[S.screen].filter(o=>!o.showIf||S.flags[o.showIf]).map(o=>{ const c=Object.assign({},o);
+    if(o.move && S.flags[o.move.flag]){ c.x=o.move.x; c.y=o.move.y; }
+    if(((o.becomes&&!o.stay)||o.gateObj) && S.done[o.id]) c.gone=true; return c; });
+}
 async function interact(o){
-  if(o.npc) return owlTalk();
+  if(o.npc){ await talk(o.talk()); if(o.after) o.after(); updateHud(); return; }
   if(o.mini) return sideQuest(o);
   if(o.boss) return bossFight(o);
   if(o.word && !objDone(o)){
-    const r = await puzzle(o.word, o.word.length>=4 && S.screen==='tower' ? 2 : 1);
+    const r = await puzzle(o.word, o.missing||1);
     if(r==='closed') return;
     S.done[o.id]=true; save(); burstAt(o.x, o.y);
-    if(o.becomes){
-      SFX.poof(); await talk([[o.becomes, o.thanks]]);
-      o.flyT=performance.now(); await wait(900);
-      if(OBJS.forest.filter(x=>x.word).every(x=>S.done[x.id])) await talk([['bear','The animals are safe! Now I need to open the shape door.']]);
-    } else {
-      const lines={cat:'Meow! My name is back. Thank you!', hat:'The hat is a hat again!', dog:'Woof woof! Thank you, Bear!', cup:'The cup is fixed!'};
-      await talk([[ o.id==='cat'?'cat': o.id==='dog'?'dog':'bear', lines[o.id] ]]);
-      if(OBJS.village.filter(x=>x.word).every(x=>S.done[x.id]) && !S.flags.gate){
-        await talk([['owl','Hoo hoo! You fixed every word in the village!'],['owl','I will open the gate. The Letter Crow flew into the forest. Go get those letters back!']]);
-        S.flags.gate=true; save(); SFX.door(); buildTiles();
-      }
-    }
-    updateHud();
+    if(o.becomes) SFX.poof();
+    if(o.thanks) await talk(o.thanks);
+    if(o.becomes && !o.stay){ o.flyT=performance.now(); await wait(900); }
+    if(o.clear) return chapterClear(o.clear);
+    await checkAllWords(); updateHud();
   }
+}
+async function checkAllWords(){
+  const a=SCREENS[S.screen].allWords; if(!a || S.flags[a.flag] || wordsLeft()) return;
+  await talk(a.lines); S.flags[a.flag]=true; save(); if(a.door) SFX.door();
+  objs=buildObjs(); buildTiles();
 }
 const SIDE = {
   paint:{ who:'bunny', first:['Hi Bear! The crow took the colors from my flowers, too.','Can you help me paint them?'], after:'Thank you! My garden is so colorful now!', again:'Do you want to paint my flowers again?' },
   basket:{ who:'pig', first:['Welcome to my shop! I am packing presents for the party.','Can you help me pick the right ones?'], after:'Thank you, Bear! You are a great helper!', again:'Do you want to help in my shop again?' },
   bfly:{ who:'butterfly', first:['Hello Bear! My friends are hiding in the meadow.','Can you find them?'], after:'You found all my friends! Thank you!', again:'Do you want to play hide and seek again?' },
-  shape:{ who:'bear', first:['A big stone door! It has shape holes.'], after:'The door is open! The crow\'s tower is next.', again:'' }
+  shape:{ who:'bear', first:['A big stone door! It has shape holes.'], after:'The door is open! The crow\'s tower is next.', again:'' },
+  bakery:{ who:'chef', first:['Hi Bear! Help me count treats for my shop!','Add them up and tell me how many!'], after:'Thank you! You are great at adding!', again:'Do you want to count treats again?' },
+  bigsmall:{ who:'turtle', first:['Hello, Bear. Look at these things on the beach!','Can you find big and small?'], after:'Wonderful! You have sharp eyes!', again:'Shall we play big and small again?' },
+  letters:{ who:'parrot', first:['Squawk! Sort the treasure by the first letter!','Put each thing in the right chest!'], after:'Squawk! You know your letters!', again:'Squawk! Sort more treasure?' }
 };
 async function sideQuest(o){
   const q=SIDE[o.mini], first=!S.done[o.id];
@@ -1003,45 +1260,47 @@ async function sideQuest(o){
   if(first){ S.done[o.id]=true; save(); if(o.gateObj){ o.gone=true; burstAt(o.x,o.y,['#9a9aa8','#cfcde0','#fff']); } }
   await talk([[q.who,q.after]]); updateHud();
 }
-async function owlTalk(){
-  if(!S.flags.introDone){
-    await talk([['owl','Hoo! Bear, we need your help!'],['owl','The Letter Crow stole letters from our words.'],
-      ['owl','Now the cat, the hat, the dog and the cup are missing letters!'],['owl','Find the red question marks and fix the words. Then I will open the gate.'],
-      ['bear','OK! I can do it!']]);
-    S.flags.introDone=true; save(); updateHud(); return;
-  }
-  if(!S.flags.gate){ const left=OBJS.village.filter(x=>x.word&&!S.done[x.id]).length;
-    await talk([['owl', left===1 ? 'Only one more word to fix. You can do it!' : `There are ${left} words to fix. Look for the red question marks!`]]); return; }
-  await talk([['owl','The gate is open. Be brave, Bear!']]);
-}
 async function bossFight(o){
-  if(S.flags.boss) return talk([['crow','Caw! Can I learn words with you, Bear?']]);
-  await talk([['crow','Caw caw! These letters are mine now!'],['bear','Give them back, Crow!'],['crow','Fix my three hardest words, if you can! Caw!']]);
-  const taunts=['Caw! Lucky guess!','Caw! No way!'];
-  for(let i=0;i<BOSS_WORDS.length;i++){
-    if(S.done['boss_'+i]) continue;
-    const r = await puzzle(BOSS_WORDS[i], 2);
+  const b=o.boss;
+  if(S.flags[b.flag]) return talk(b.done);
+  await talk(b.pre);
+  for(let i=0;i<b.words.length;i++){
+    if(S.done[b.key+'_'+i]) continue;
+    const r = await puzzle(b.words[i], 2);
     if(r==='closed') return;
-    S.done['boss_'+i]=true; save(); o.hurtT=performance.now(); SFX.hit(); burstAt(o.x, o.y-1, ['#3b3a4a','#1d1b22','#6a4fa3']);
-    if(i<BOSS_WORDS.length-1) await talk([['crow', taunts[i]]]);
+    S.done[b.key+'_'+i]=true; save(); o.hurtT=performance.now(); SFX.hit(); burstAt(o.x, o.y-1, b.colors);
+    if(i<b.words.length-1) await talk([[b.who, b.taunts[i]]]);
   }
-  S.flags.boss=true; save(); updateHud();
-  await talk([['crow','Caw... okay, okay. You win.'],['crow','I am sorry, Bear. I took the letters because I wanted to learn words too.'],
-    ['bear','You can learn with me, Crow! Let\'s be friends.'],['crow','Caw! Really? Thank you, Bear!']]);
-  chapterClear();
+  S.flags[b.flag]=true; save(); updateHud();
+  await talk(b.post);
+  if(b.clear) return chapterClear(b.clear);
+  objs=buildObjs(); SFX.door(); updateHud();
 }
-function chapterClear(){
-  busy=true; SFX.win();
-  const ov=document.createElement('div'); ov.className='overlay'; ov.innerHTML=`<div class="dark" style="padding:36px 60px;text-align:center">
-    <div class="logo" style="font-size:72px">CHAPTER 1<br>CLEAR!</div>
+function chapterClear(n){
+  busy=true; SFX.win(); S.pendingClear=n; S.flags['ch'+n+'clear']=true; save();
+  const next=CHAPTERS[n+1];
+  const ov=document.createElement('div'); ov.className='overlay'; ov.id='clearOv'; ov.innerHTML=`<div class="dark" style="padding:36px 60px;text-align:center">
+    <div class="logo" style="font-size:72px">CHAPTER ${n}<br>CLEAR!</div>
     <div style="font-size:34px;margin:14px 0 24px">You learned <b style="color:#ffd23a">${S.words.length}</b> words!</div>
-    <div style="display:flex;gap:20px;justify-content:center"><button class="btn blue" id="cBook">📖 Word Book</button><button class="btn" id="cTitle">Title</button></div>
-    <div style="font-size:24px;margin-top:20px;opacity:.8">Chapter 2 is coming soon...</div></div>`;
+    <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap">${next?`<button class="btn green" id="cNext">Chapter ${n+1} ▶</button>`:''}<button class="btn blue" id="cBook">📖 Word Book</button><button class="btn" id="cTitle">Title</button></div>
+    ${next?'':'<div style="font-size:24px;margin-top:20px;opacity:.8">Chapter '+(n+1)+' is coming soon...</div>'}</div>`;
   stage.appendChild(ov);
-  say(`Chapter one clear! You learned ${S.words.length} words!`);
+  say(`Chapter ${NUMW[n]} clear! You learned ${S.words.length} words!`);
   ov.querySelector('#cBook').onclick=()=>{ SFX.tap(); openBook(); };
   ov.querySelector('#cTitle').onclick=()=>{ SFX.tap(); ov.remove(); showTitle(); };
+  if(next) ov.querySelector('#cNext').onclick=()=>{ SFX.tap(); ov.remove(); startChapter(n+1); };
 }
+async function startChapter(n){
+  busy=true; const c=CHAPTERS[n]; delete S.pendingClear; S.chapter=n; S.screen=c.start.screen; S.x=c.start.x; S.y=c.start.y; save();
+  const ov=document.createElement('div'); ov.className='overlay'; ov.style.background='#1d1b22';
+  ov.innerHTML=`<div style="text-align:center"><div class="logo" style="font-size:56px">CHAPTER ${n}</div><div class="logo" style="font-size:80px;color:#fff">${c.title}</div></div>`;
+  stage.appendChild(ov); SFX.word(); enterScreen();
+  await say(`Chapter ${NUMW[n]}. ${c.title}.`); await wait(1200);
+  await ov.animate([{opacity:1},{opacity:0}],{duration:FAST?10:500,fill:'forwards'}).finished; ov.remove(); busy=false;
+  await enterLines(S.screen);
+}
+async function enterLines(id){ const scr=SCREENS[id]; if(scr.enter && !S.flags['seen_'+id]){ S.flags['seen_'+id]=true; save(); await talk(scr.enter); } updateHud(); }
+
 function burstAt(tx,ty,cols=['#ffd23a','#fff','#7fdc6a','#7fb7ff']){
   const x=tx*64+32, y=ty*64+16+32, fx=$('fx');
   for(let i=0;i<16;i++){ const s=document.createElement('div'); s.className='spark'; s.style.background=pick(cols); s.style.left=x+'px'; s.style.top=y+'px'; fx.appendChild(s);
@@ -1056,21 +1315,13 @@ async function gotoScreen(to, tx, ty){
   await fade.animate([{opacity:0},{opacity:1}],{duration:FAST?10:300,fill:'forwards'}).finished;
   S.screen=to; S.x=tx; S.y=ty; save(); enterScreen();
   await fade.animate([{opacity:1},{opacity:0}],{duration:FAST?10:300,fill:'forwards'}).finished; fade.remove(); busy=false;
-  if(to==='forest' && !S.flags.forestSeen){ S.flags.forestSeen=true; save(); await talk([['bear','Oh no! The crow turned the animals into slimes!'],['bear','I will fix their words and save them.']]); }
-  if(to==='tower' && !S.flags.towerSeen){ S.flags.towerSeen=true; save(); await talk([['crow','Caw caw! Who is there? This is my tower!']]); }
-  updateHud();
+  await enterLines(to);
 }
 function enterScreen(){
-  objs = OBJS[S.screen].map(o=>Object.assign({}, o));
-  objs.forEach(o=>{ if((o.becomes||o.gateObj) && S.done[o.id]) o.gone=true; });
+  objs = buildObjs();
   bear.x=S.x; bear.y=S.y; bear.path=[]; buildTiles(); updateHud();
 }
-function questInfo(){
-  if(S.screen==='village'){ const left=OBJS.village.filter(x=>x.word&&!S.done[x.id]); if(!S.flags.introDone) return ['owl','Talk to Owl'];
-    return left.length ? [left[0].spr, `Fix the words: ${4-left.length}/4`] : ['owl','Go to the forest!']; }
-  if(S.screen==='forest'){ const n=OBJS.forest.filter(x=>x.word&&S.done[x.id]).length; return n<4 ? ['slime',`Save the animals: ${n}/4`] : !S.done.sdoor ? ['sdoor','Open the shape door!'] : ['crow','Go to the tower!']; }
-  if(S.screen==='tower'){ const n=BOSS_WORDS.filter((_,i)=>S.done['boss_'+i]).length; return S.flags.boss ? ['crow','You did it!'] : ['crow',`Beat the Crow: ${n}/3`]; }
-}
+function questInfo(){ return SCREENS[S.screen].quest(); }
 function updateHud(){
   $('bookN').textContent=S.words.length;
   const [spr,txt]=questInfo(); $('quest').innerHTML='<canvas class="px" width="32" height="32"></canvas><span></span>';
@@ -1120,7 +1371,8 @@ function showTitle(){
 async function startGame(fresh){
   $('title').style.display='none'; document.querySelectorAll('.overlay').forEach(o=>{ if(!['pz','book'].includes(o.id)) o.remove(); });
   S = fresh ? NEW_SAVE() : (loadSave()||NEW_SAVE()); save(); enterScreen(); busy=false;
-  if(!S.flags.introDone){ await wait(400); await talk([['bear','Hello! I am Bear. Let\'s go on a word quest!']]); await owlTalk(); }
+  if(S.pendingClear) return chapterClear(S.pendingClear);
+  if(!S.flags.introDone){ await wait(400); await talk([['bear','Hello! I am Bear. Let\'s go on a word quest!']]); await interact(objs.find(o=>o.id==='owl')); }
 }
 $('tMini').onclick=showMiniMenu;
 $('tContinue').onclick=()=>{ SFX.tap(); startGame(false); };
@@ -1135,7 +1387,7 @@ function fsHelp(){ const ov=document.createElement('div'); ov.className='overlay
   ov.querySelector('button').onclick=()=>ov.remove(); stage.appendChild(ov); }
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone) $('tFull').style.display='none';
 
-window.__bq = { get S(){return S;}, SAID, objs:()=>objs, bear, interact:o=>interact(o) };
+window.__bq = { get S(){return S;}, SAID, objs:()=>objs, bear, interact:o=>interact(o), startChapter, goto:(scr,x,y)=>gotoScreen(scr,x,y) };
 showTitle(); requestAnimationFrame(loop);
 </script>
 </body>
