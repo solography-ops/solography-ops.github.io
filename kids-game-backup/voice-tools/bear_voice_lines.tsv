@@ -1,0 +1,683 @@
+﻿id	role	text	say
+beef780be	owl	Hoo hoo! You fixed every word in the village!	Hoo hoo! You fixed every word in the village!
+b8a0821ea	owl	I will open the gate. The Letter Crow flew into the forest. Go get those letters back!	I will open the gate. The Letter Crow flew into the forest. Go get those letters back!
+bf1be027e	owl	Talk to Owl	Talk to Owl
+b655c4086	owl	Go to the forest!	Go to the forest!
+b18f41105	bear	Oh no! The crow turned the animals into slimes!	Oh no! The crow turned the animals into slimes!
+b77a0e697	bear	I will fix their words and save them.	I will fix their words and save them.
+be546e8af	bear	The animals are safe! Now I need to open the shape door.	The animals are safe! Now I need to open the shape door.
+bbd3e22a2	crow	Go to the tower!	Go to the tower!
+b58fe3c71	crow	Caw caw! Who is there? This is my tower!	Caw caw! Who is there? This is my tower!
+ba810c3ed	crow	Bear! Bear! Please come quickly!	Bear! Bear! Please come quickly!
+bed2b7081	crow	Captain Crab takes our words! Please help Sunny Harbor!	Captain Crab takes our words! Please help Sunny Harbor!
+b55b14fa3	bear	Do not worry, Crow. I can fix them!	Do not worry, Crow. I can fix them!
+b2d770cff	otter	Great job, Bear! The road to Shell Beach is open!	Great job, Bear! The road to Shell Beach is open!
+b673f9791	otter	Go to Shell Beach!	Go to Shell Beach!
+b6d7dd269	bear	What a pretty beach! But the words are missing here, too.	What a pretty beach! But the words are missing here, too.
+b64752d86	bear	The key opens the cave gate!	The key opens the cave gate!
+b182e89a6	narrator	The key works! Captain Crab is inside the cave!	The key works! Captain Crab is inside the cave!
+b570ebdbd	captain	Go into the cave!	Go into the cave!
+b4825835b	crow	There is Captain Crab! You can do it, Bear!	There is Captain Crab! You can do it, Bear!
+b192b5446	owl	Hoo! Bear, we need your help!	Hoo! Bear, we need your help!
+b761d57d3	owl	The Letter Crow stole letters from our words.	The Letter Crow stole letters from our words.
+b0694d1bc	owl	Now the cat, the hat, the dog and the cup are missing letters!	Now the cat, the hat, the dog and the cup are missing letters!
+b14a10b0c	owl	Find the red question marks and fix the words. Then I will open the gate.	Find the red question marks and fix the words. Then I will open the gate.
+b8c82df58	bear	OK! I can do it!	OK! I can do it!
+b581f56ee	owl	The gate is open. Be brave, Bear!	The gate is open. Be brave, Bear!
+b049b9c56	animal	Meow! My name is back. Thank you!	Meow! My name is back. Thank you!
+b63a00e40	bear	The hat is a hat again!	The hat is a hat again!
+b1c07ed04	animal	Woof woof! Thank you, Bear!	Woof woof! Thank you, Bear!
+b6be10923	bear	The cup is fixed!	The cup is fixed!
+b0c2ead1d	animal	Ribbit! Thank you, Bear!	Ribbit! Thank you, Bear!
+b4f376588	animal	Blub blub! Thank you, Bear!	Blub blub! Thank you, Bear!
+be8fbcc8a	animal	Quack quack! Thank you, Bear!	Quack quack! Thank you, Bear!
+b9a78f560	animal	Tweet tweet! Thank you, Bear!	Tweet tweet! Thank you, Bear!
+bdd39057e	crow	Caw caw! These letters are mine now!	Caw caw! These letters are mine now!
+b99f2514f	bear	Give them back, Crow!	Give them back, Crow!
+bafa85718	crow	Fix my three hardest words, if you can! Caw!	Fix my three hardest words, if you can! Caw!
+b4b2f3150	crow	Caw... okay, okay. You win.	Caw... okay, okay. You win.
+bc42c2e76	crow	I am sorry, Bear. I took the letters because I wanted to learn words too.	I am sorry, Bear. I took the letters because I wanted to learn words too.
+b816df6d0	bear	You can learn with me, Crow! Let's be friends.	You can learn with me, Crow! Let's be friends.
+b5d22992d	crow	Caw! Really? Thank you, Bear!	Caw! Really? Thank you, Bear!
+b4e6a908f	crow	Caw! Can I learn words with you, Bear?	Caw! Can I learn words with you, Bear?
+b48c312e8	crow	Look for the red question marks, Bear!	Look for the red question marks, Bear!
+b134b209f	crow	Hooray! Let us go to Shell Beach!	Hooray! Let us go to Shell Beach!
+b58b1c110	bunny	My cake is back! It looks yummy!	My cake is back! It looks yummy!
+b35263ae6	bear	Fresh milk for the bakery!	Fresh milk for the bakery!
+bf21d892f	otter	My boat can sail again! Thank you!	My boat can sail again! Thank you!
+ba4124f03	bear	Ding dong! The bell rings again!	Ding dong! The bell rings again!
+b96a15e5a	otter	Have fun at Shell Beach, Bear!	Have fun at Shell Beach, Bear!
+b55b2573a	otter	The beach is ahead. Fix four words first, Bear!	The beach is ahead. Fix four words first, Bear!
+bd08a99fc	bear	The sun is shining again!	The sun is shining again!
+b31035402	animal	Thank you, Bear! Captain Crab loves shiny things!	Thank you, Bear! Captain Crab loves shiny things!
+b46fc162b	bear	There are shells inside the box!	There are shells inside the box!
+bf759b584	bear	A shiny gold key!	A shiny gold key!
+b71f33c31	narrator	The cave gate is locked. Find four words on the beach.	The cave gate is locked. Find four words on the beach.
+bb907b328	captain	Aha! These words are my shiny treasure!	Aha! These words are my shiny treasure!
+b1a885526	bear	Words are for everyone, Captain Crab!	Words are for everyone, Captain Crab!
+b556f53bc	captain	Then try to win them back!	Then try to win them back!
+bf0dbcdb6	captain	You win, Bear! I just want a shiny treasure too.	You win, Bear! I just want a shiny treasure too.
+b96cfe301	bear	Look! There is a treasure chest behind you!	Look! There is a treasure chest behind you!
+ba23c8adb	captain	Can you open the treasure chest, Bear?	Can you open the treasure chest, Bear?
+bb0fddfb9	captain	A crown for me? Thank you, friend!	A crown for me? Thank you, friend!
+b03aaa77f	captain	Take this treasure map!	Take this treasure map!
+bef8de557	bear	A map! Where does it go?	A map! Where does it go?
+be4c2f3ba	crow	To the snowy mountains! Let us go, Bear!	To the snowy mountains! Let us go, Bear!
+bd7adfafc	crow	You did it, Bear! Open the chest!	You did it, Bear! Open the chest!
+bc1d3698a	crow	You can do it, Bear! Tap Captain Crab!	You can do it, Bear! Tap Captain Crab!
+b671b91bb	bear	Hello! I am Bear. Let's go on a word quest!	Hello! I am Bear. Let's go on a word quest!
+b85444b98	bunny	Hi Bear! The crow took the colors from my flowers, too.	Hi Bear! The crow took the colors from my flowers, too.
+b472ac19e	bunny	Can you help me paint them?	Can you help me paint them?
+b9d6c2dbb	bunny	Thank you! My garden is so colorful now!	Thank you! My garden is so colorful now!
+b9d510c38	bunny	Do you want to paint my flowers again?	Do you want to paint my flowers again?
+bcb867dbc	pig	Welcome to my shop! I am packing presents for the party.	Welcome to my shop! I am packing presents for the party.
+b2ad569a9	pig	Can you help me pick the right ones?	Can you help me pick the right ones?
+bdbaf386e	pig	Thank you, Bear! You are a great helper!	Thank you, Bear! You are a great helper!
+b1c491716	pig	Do you want to help in my shop again?	Do you want to help in my shop again?
+bb8e3d58c	animal	Hello Bear! My friends are hiding in the meadow.	Hello Bear! My friends are hiding in the meadow.
+b1e163211	animal	Can you find them?	Can you find them?
+bf9691e4d	animal	You found all my friends! Thank you!	You found all my friends! Thank you!
+ba2def0a8	animal	Do you want to play hide and seek again?	Do you want to play hide and seek again?
+be50460c9	bear	A big stone door! It has shape holes.	A big stone door! It has shape holes.
+b89e8b410	bear	The door is open! The crow's tower is next.	The door is open! The crow's tower is next.
+baab15b24	bunny	Hi Bear! Help me count treats for my shop!	Hi Bear! Help me count treats for my shop!
+b9aeb5171	bunny	Add them up and tell me how many!	Add them up and tell me how many!
+b38b01763	bunny	Thank you! You are great at adding!	Thank you! You are great at adding!
+b84ce5e97	bunny	Do you want to count treats again?	Do you want to count treats again?
+b85182409	turtle	Hello, Bear. Look at these things on the beach!	Hello, Bear. Look at these things on the beach!
+bb01ed33a	turtle	Can you find big and small?	Can you find big and small?
+b3bdf0718	turtle	Wonderful! You have sharp eyes!	Wonderful! You have sharp eyes!
+b50c94593	turtle	Shall we play big and small again?	Shall we play big and small again?
+b7a1b24a2	parrot	Squawk! Sort the treasure by the first letter!	Squawk! Sort the treasure by the first letter!
+b9e70dad7	parrot	Put each thing in the right chest!	Put each thing in the right chest!
+b8ca94153	parrot	Squawk! You know your letters!	Squawk! You know your letters!
+b7d136935	parrot	Squawk! Sort more treasure?	Squawk! Sort more treasure?
+b6c70bbfd	crow	Caw! Lucky guess!	Caw! Lucky guess!
+b58ccc249	crow	Caw! No way!	Caw! No way!
+bdad651d0	captain	Whoa! You know your letters!	Whoa! You know your letters!
+b310353be	owl	There are 2 words to fix. Look for the red question marks!	There are 2 words to fix. Look for the red question marks!
+b44449481	owl	There are 3 words to fix. Look for the red question marks!	There are 3 words to fix. Look for the red question marks!
+b13303e39	owl	There are 4 words to fix. Look for the red question marks!	There are 4 words to fix. Look for the red question marks!
+b386b1c8b	narrator	New words!	New words!
+b602739de	narrator	Paint the flowers. Listen to the color!	Paint the flowers. Listen to the color!
+bea08654f	narrator	Find the butterfly I say!	Find the butterfly I say!
+bcc1b00fc	narrator	Put each shape in the hole that matches!	Put each shape in the hole that matches!
+bbc54bff5	narrator	The door is open!	The door is open!
+b0f626f65	narrator	Help me pack the presents. Pick the one I say!	Help me pack the presents. Pick the one I say!
+b1f368cec	narrator	Count the treats and add them up!	Count the treats and add them up!
+bc001fd70	narrator	Listen and tap the right one!	Listen and tap the right one!
+b55bdcad1	narrator	Listen to the word. Which chest has its first letter?	Listen to the word. Which chest has its first letter?
+b95661f8a	narrator	Mini games!	Mini games!
+bd65cd92f	narrator	My word book.	My word book.
+bc2388c68	narrator	Fix words to fill your word book!	Fix words to fill your word book!
+bfd098447	narrator	Cat. What letter is missing?	Cat. What letter is missing?
+baa8c7416	narrator	C, A, T. Cat!	C, A, T. Cat!
+ba272471e	narrator	Hat. What letter is missing?	Hat. What letter is missing?
+b785399b1	narrator	H, A, T. Hat!	H, A, T. Hat!
+b7236c41d	narrator	Dog. What letter is missing?	Dog. What letter is missing?
+b5468743c	narrator	D, O, G. Dog!	D, O, G. Dog!
+be231f5d1	narrator	Cup. What letter is missing?	Cup. What letter is missing?
+b69f94f2e	narrator	C, U, P. Cup!	C, U, P. Cup!
+b8743ae39	narrator	Frog. What letter is missing?	Frog. What letter is missing?
+b22e4db7d	narrator	F, R, O, G. Frog!	F, R, O, G. Frog!
+b3e7377ef	narrator	Fish. What letter is missing?	Fish. What letter is missing?
+b2261e899	narrator	F, I, S, H. Fish!	F, I, S, H. Fish!
+bd0a49090	narrator	Duck. What letter is missing?	Duck. What letter is missing?
+b4955a44f	narrator	D, U, C, K. Duck!	D, U, C, K. Duck!
+b854fd64e	narrator	Bird. What letter is missing?	Bird. What letter is missing?
+b29e91668	narrator	B, I, R, D. Bird!	B, I, R, D. Bird!
+b2477f146	narrator	Star. What letter is missing?	Star. What letter is missing?
+b2c7ba9c4	narrator	Star. Which two letters are missing?	Star. Which two letters are missing?
+bb5a9a8e0	narrator	S, T, A, R. Star!	S, T, A, R. Star!
+be5623b2b	narrator	Moon. What letter is missing?	Moon. What letter is missing?
+b72f5e258	narrator	Moon. Which two letters are missing?	Moon. Which two letters are missing?
+b7719ace2	narrator	M, O, O, N. Moon!	M, O, O, N. Moon!
+b6941c1fd	narrator	Apple. What letter is missing?	Apple. What letter is missing?
+b577c40ae	narrator	Apple. Which two letters are missing?	Apple. Which two letters are missing?
+b613c3da2	narrator	A, P, P, L, E. Apple!	A, P, P, L, E. Apple!
+b2fac5d73	narrator	Cake. What letter is missing?	Cake. What letter is missing?
+b45823057	narrator	C, A, K, E. Cake!	C, A, K, E. Cake!
+b030409a8	narrator	Milk. What letter is missing?	Milk. What letter is missing?
+b74342f02	narrator	M, I, L, K. Milk!	M, I, L, K. Milk!
+bab1c1a34	narrator	Boat. What letter is missing?	Boat. What letter is missing?
+bb26afe30	narrator	B, O, A, T. Boat!	B, O, A, T. Boat!
+bb1f1719b	narrator	Bell. What letter is missing?	Bell. What letter is missing?
+b13e42cbf	narrator	B, E, L, L. Bell!	B, E, L, L. Bell!
+bb5fe8a88	narrator	Sun. What letter is missing?	Sun. What letter is missing?
+bb425dea3	narrator	S, U, N. Sun!	S, U, N. Sun!
+b82092d26	narrator	Crab. What letter is missing?	Crab. What letter is missing?
+b40c03486	narrator	C, R, A, B. Crab!	C, R, A, B. Crab!
+bda609d95	narrator	Box. What letter is missing?	Box. What letter is missing?
+bd2d61d2b	narrator	B, O, X. Box!	B, O, X. Box!
+b2311eabb	narrator	Key. What letter is missing?	Key. What letter is missing?
+b5189c844	narrator	K, E, Y. Key!	K, E, Y. Key!
+ba7cb00d9	narrator	Ring. What letter is missing?	Ring. What letter is missing?
+b281f6690	narrator	Ring. Which two letters are missing?	Ring. Which two letters are missing?
+b86fae616	narrator	R, I, N, G. Ring!	R, I, N, G. Ring!
+b4d85743c	narrator	Drum. What letter is missing?	Drum. What letter is missing?
+bf8a9408c	narrator	Drum. Which two letters are missing?	Drum. Which two letters are missing?
+b129688b1	narrator	D, R, U, M. Drum!	D, R, U, M. Drum!
+b035c16a8	narrator	Lamp. What letter is missing?	Lamp. What letter is missing?
+b87a7c6e9	narrator	Lamp. Which two letters are missing?	Lamp. Which two letters are missing?
+b8fab5821	narrator	L, A, M, P. Lamp!	L, A, M, P. Lamp!
+bfd96563f	narrator	Crown. What letter is missing?	Crown. What letter is missing?
+b8ce5562b	narrator	Crown. Which two letters are missing?	Crown. Which two letters are missing?
+b2b87aa07	narrator	C, R, O, W, N. Crown!	C, R, O, W, N. Crown!
+b2314f728	narrator	A!	A!
+b763314a9	narrator	That's A. Try again!	That's A. Try again!
+b3404a461	narrator	B!	B!
+ba8ad24b0	narrator	That's B. Try again!	That's B. Try again!
+b2a498fd6	narrator	C!	C!
+b5a2248b7	narrator	That's C. Try again!	That's C. Try again!
+b6dfec20c	narrator	D!	D!
+bd1d61b09	narrator	That's D. Try again!	That's D. Try again!
+beb73474c	narrator	E!	E!
+b10102a97	narrator	That's E. Try again!	That's E. Try again!
+be7b4293d	narrator	F!	F!
+b9d1e426d	narrator	That's F. Try again!	That's F. Try again!
+b47e00a04	narrator	G!	G!
+bd3f2d79e	narrator	That's G. Try again!	That's G. Try again!
+b829159f4	narrator	H!	H!
+b9801ab07	narrator	That's H. Try again!	That's H. Try again!
+bc9c8eaf7	narrator	I!	I!
+b63f5433b	narrator	That's I. Try again!	That's I. Try again!
+b9047ad48	narrator	J!	J!
+be0ca9d2f	narrator	That's J. Try again!	That's J. Try again!
+b1b39e591	narrator	K!	K!
+b03d3b3d0	narrator	That's K. Try again!	That's K. Try again!
+b3fa8a54b	narrator	L!	L!
+b42fd5212	narrator	That's L. Try again!	That's L. Try again!
+bed57fc41	narrator	M!	M!
+bd8f6c86d	narrator	That's M. Try again!	That's M. Try again!
+bd4550c22	narrator	N!	N!
+ba5f7c05c	narrator	That's N. Try again!	That's N. Try again!
+bb160556d	narrator	O!	O!
+b1b8df47d	narrator	That's O. Try again!	That's O. Try again!
+b9c0f80b9	narrator	P!	P!
+b214720d0	narrator	That's P. Try again!	That's P. Try again!
+bde03771c	narrator	Q!	Q!
+b6df2de23	narrator	That's Q. Try again!	That's Q. Try again!
+bd4b9d58b	narrator	R!	R!
+b29993246	narrator	That's R. Try again!	That's R. Try again!
+bbaf51991	narrator	S!	S!
+b6d7d431f	narrator	That's S. Try again!	That's S. Try again!
+b4fcefd4d	narrator	T!	T!
+b0d16d947	narrator	That's T. Try again!	That's T. Try again!
+bd57865ad	narrator	U!	U!
+bb286e274	narrator	That's U. Try again!	That's U. Try again!
+b1d1bd4d8	narrator	V!	V!
+b1d43cf20	narrator	That's V. Try again!	That's V. Try again!
+bc21fe164	narrator	W!	W!
+bcfbfd953	narrator	That's W. Try again!	That's W. Try again!
+b47ef3e03	narrator	X!	X!
+b21e65cec	narrator	That's X. Try again!	That's X. Try again!
+b78784f3e	narrator	Y!	Y!
+b6bf99e5a	narrator	That's Y. Try again!	That's Y. Try again!
+b3737ef1f	narrator	Z!	Z!
+bf8b8eb19	narrator	That's Z. Try again!	That's Z. Try again!
+bfd632730	narrator	Cat. C, A, T. Cat.	Cat. C, A, T. Cat.
+bb302110f	narrator	Cat!	Cat!
+be0a9b93b	narrator	Hat. H, A, T. Hat.	Hat. H, A, T. Hat.
+befe2dba7	narrator	Hat!	Hat!
+ba88a4b31	narrator	Dog. D, O, G. Dog.	Dog. D, O, G. Dog.
+b7fd75850	narrator	Dog!	Dog!
+bbb20bc0a	narrator	Cup. C, U, P. Cup.	Cup. C, U, P. Cup.
+b501cb9f4	narrator	Cup!	Cup!
+b628ce8a1	narrator	Frog. F, R, O, G. Frog.	Frog. F, R, O, G. Frog.
+b35feb697	narrator	Frog!	Frog!
+b8a1ea845	narrator	Fish. F, I, S, H. Fish.	Fish. F, I, S, H. Fish.
+bfd31843e	narrator	Fish!	Fish!
+bc8979c76	narrator	Duck. D, U, C, K. Duck.	Duck. D, U, C, K. Duck.
+b69d2ce89	narrator	Duck!	Duck!
+b8cdb7fdb	narrator	Bird. B, I, R, D. Bird.	Bird. B, I, R, D. Bird.
+b5427adf2	narrator	Bird!	Bird!
+b7e600dfc	narrator	Star. S, T, A, R. Star.	Star. S, T, A, R. Star.
+b5280014e	narrator	Star!	Star!
+b2b68ecb8	narrator	Moon. M, O, O, N. Moon.	Moon. M, O, O, N. Moon.
+bc8a2da84	narrator	Moon!	Moon!
+bb55cea0b	narrator	Apple. A, P, P, L, E. Apple.	Apple. A, P, P, L, E. Apple.
+b5bb680da	narrator	Apple!	Apple!
+b322ce6a3	narrator	Red. R, E, D. Red.	Red. R, E, D. Red.
+bb41c08b9	narrator	Red!	Red!
+b63ab92bb	narrator	Orange. O, R, A, N, G, E. Orange.	Orange. O, R, A, N, G, E. Orange.
+b845bcd36	narrator	Orange!	Orange!
+b72f9b30e	narrator	Yellow. Y, E, L, L, O, W. Yellow.	Yellow. Y, E, L, L, O, W. Yellow.
+b6f52ac41	narrator	Yellow!	Yellow!
+b6886d0f7	narrator	Green. G, R, E, E, N. Green.	Green. G, R, E, E, N. Green.
+b35b0467d	narrator	Green!	Green!
+bb2d949ce	narrator	Blue. B, L, U, E. Blue.	Blue. B, L, U, E. Blue.
+b9af8f9de	narrator	Blue!	Blue!
+ba426e71e	narrator	Purple. P, U, R, P, L, E. Purple.	Purple. P, U, R, P, L, E. Purple.
+b2a5daa92	narrator	Purple!	Purple!
+b74bf80ce	narrator	Pink. P, I, N, K. Pink.	Pink. P, I, N, K. Pink.
+b1d79c208	narrator	Pink!	Pink!
+b77c7eec7	narrator	Circle. C, I, R, C, L, E. Circle.	Circle. C, I, R, C, L, E. Circle.
+b15db4dfe	narrator	Circle!	Circle!
+b74e58de0	narrator	Square. S, Q, U, A, R, E. Square.	Square. S, Q, U, A, R, E. Square.
+b4102e9ac	narrator	Square!	Square!
+b98e48042	narrator	Triangle. T, R, I, A, N, G, L, E. Triangle.	Triangle. T, R, I, A, N, G, L, E. Triangle.
+bc04667df	narrator	Triangle!	Triangle!
+b2e4fcded	narrator	Heart. H, E, A, R, T. Heart.	Heart. H, E, A, R, T. Heart.
+b7ae3e29b	narrator	Heart!	Heart!
+bb7f9e447	narrator	Cake. C, A, K, E. Cake.	Cake. C, A, K, E. Cake.
+b4d748d4c	narrator	Cake!	Cake!
+b75472436	narrator	Milk. M, I, L, K. Milk.	Milk. M, I, L, K. Milk.
+b4e10e2a7	narrator	Milk!	Milk!
+b02fd165f	narrator	Boat. B, O, A, T. Boat.	Boat. B, O, A, T. Boat.
+b1a513f8c	narrator	Boat!	Boat!
+b86d233db	narrator	Bell. B, E, L, L. Bell.	Bell. B, E, L, L. Bell.
+bd97561c8	narrator	Bell!	Bell!
+b904f594f	narrator	Sun. S, U, N. Sun.	Sun. S, U, N. Sun.
+b79e3e152	narrator	Sun!	Sun!
+ba0f483a6	narrator	Crab. C, R, A, B. Crab.	Crab. C, R, A, B. Crab.
+b07f828bd	narrator	Crab!	Crab!
+b1f27999f	narrator	Box. B, O, X. Box.	Box. B, O, X. Box.
+b1e2afcf6	narrator	Box!	Box!
+b25946151	narrator	Key. K, E, Y. Key.	Key. K, E, Y. Key.
+b159e6305	narrator	Key!	Key!
+bd519501f	narrator	Ring. R, I, N, G. Ring.	Ring. R, I, N, G. Ring.
+bf79800a7	narrator	Ring!	Ring!
+b14fdf2c8	narrator	Drum. D, R, U, M. Drum.	Drum. D, R, U, M. Drum.
+b16936ec8	narrator	Drum!	Drum!
+bed92540e	narrator	Lamp. L, A, M, P. Lamp.	Lamp. L, A, M, P. Lamp.
+b98917941	narrator	Lamp!	Lamp!
+b85539efe	narrator	Crown. C, R, O, W, N. Crown.	Crown. C, R, O, W, N. Crown.
+b0949faaf	narrator	Crown!	Crown!
+b53fb6421	narrator	Big. B, I, G. Big.	Big. B, I, G. Big.
+b409bee21	narrator	Big!	Big!
+b803def6b	narrator	Small. S, M, A, L, L. Small.	Small. S, M, A, L, L. Small.
+b46e3d5bd	narrator	Small!	Small!
+b2780bcbe	narrator	Tall. T, A, L, L. Tall.	Tall. T, A, L, L. Tall.
+ba1844865	narrator	Tall!	Tall!
+be1792ba6	narrator	Short. S, H, O, R, T. Short.	Short. S, H, O, R, T. Short.
+b7cb3f7b6	narrator	Short!	Short!
+bdd1d9b4e	narrator	One. O, N, E. One.	One. O, N, E. One.
+b222dc2bc	narrator	One!	One!
+bf393e7fe	narrator	Two. T, W, O. Two.	Two. T, W, O. Two.
+bc6fdd248	narrator	Two!	Two!
+b1063f39f	narrator	Three. T, H, R, E, E. Three.	Three. T, H, R, E, E. Three.
+bd0e97351	narrator	Three!	Three!
+b0b6c9ca3	narrator	Four. F, O, U, R. Four.	Four. F, O, U, R. Four.
+b316ff40f	narrator	Four!	Four!
+be98a7d78	narrator	Five. F, I, V, E. Five.	Five. F, I, V, E. Five.
+b073025f3	narrator	Five!	Five!
+b37de1873	narrator	Six. S, I, X. Six.	Six. S, I, X. Six.
+b305a3c6e	narrator	Six!	Six!
+bc10377a0	narrator	Seven. S, E, V, E, N. Seven.	Seven. S, E, V, E, N. Seven.
+b9f76eb71	narrator	Seven!	Seven!
+b2403fac9	narrator	Eight. E, I, G, H, T. Eight.	Eight. E, I, G, H, T. Eight.
+b4079ddd4	narrator	Eight!	Eight!
+bb5ba082b	narrator	Nine. N, I, N, E. Nine.	Nine. N, I, N, E. Nine.
+b129e69af	narrator	Nine!	Nine!
+b97e8f793	narrator	Chapter one. The Letter Crow.	Chapter one. The Letter Crow.
+b0ce5a520	narrator	Chapter one clear! Great job!	Chapter one clear! Great job!
+b45f77733	narrator	Chapter two. The Pirate Crab's Cove.	Chapter two. The Pirate Crab's Cove.
+ba6bf4f41	narrator	Chapter two clear! Great job!	Chapter two clear! Great job!
+b8475bb45	narrator	Paint this flower red.	Paint this flower red.
+b051718cf	narrator	Red! Pretty!	Red! Pretty!
+b05c45588	narrator	Find the red butterfly.	Find the red butterfly.
+bf60ef78e	narrator	That one is red.	That one is red.
+b55fc1703	narrator	You found the red butterfly!	You found the red butterfly!
+b2d427983	narrator	That's orange. Find red.	That's orange. Find red.
+b9d72456a	narrator	That's yellow. Find red.	That's yellow. Find red.
+b325c697d	narrator	That's green. Find red.	That's green. Find red.
+bcb99da53	narrator	That's blue. Find red.	That's blue. Find red.
+b5444cc24	narrator	That's purple. Find red.	That's purple. Find red.
+bbaae24ed	narrator	That's pink. Find red.	That's pink. Find red.
+b3ee9d5ea	narrator	Paint this flower orange.	Paint this flower orange.
+b175fa6e0	narrator	Orange! Pretty!	Orange! Pretty!
+b06981660	narrator	Find the orange butterfly.	Find the orange butterfly.
+ba2495a73	narrator	That one is orange.	That one is orange.
+b8aa56e5e	narrator	You found the orange butterfly!	You found the orange butterfly!
+b488ce256	narrator	That's red. Find orange.	That's red. Find orange.
+bc13ccd4e	narrator	That's yellow. Find orange.	That's yellow. Find orange.
+bdd490377	narrator	That's green. Find orange.	That's green. Find orange.
+b6f8ddb0c	narrator	That's blue. Find orange.	That's blue. Find orange.
+b271e0eeb	narrator	That's purple. Find orange.	That's purple. Find orange.
+b25dfe670	narrator	That's pink. Find orange.	That's pink. Find orange.
+bdca63892	narrator	Paint this flower yellow.	Paint this flower yellow.
+b32e6a0b0	narrator	Yellow! Pretty!	Yellow! Pretty!
+b8a93fc58	narrator	Find the yellow butterfly.	Find the yellow butterfly.
+b2e6709de	narrator	That one is yellow.	That one is yellow.
+b47958d1e	narrator	You found the yellow butterfly!	You found the yellow butterfly!
+b0464002e	narrator	That's red. Find yellow.	That's red. Find yellow.
+b22876ecc	narrator	That's orange. Find yellow.	That's orange. Find yellow.
+b3ffa4a9d	narrator	That's green. Find yellow.	That's green. Find yellow.
+b06d5042a	narrator	That's blue. Find yellow.	That's blue. Find yellow.
+b10a9a2d2	narrator	That's purple. Find yellow.	That's purple. Find yellow.
+bca7445b0	narrator	That's pink. Find yellow.	That's pink. Find yellow.
+be0f6b3aa	narrator	Paint this flower green.	Paint this flower green.
+bd75950a6	narrator	Green! Pretty!	Green! Pretty!
+be63c8a02	narrator	Find the green butterfly.	Find the green butterfly.
+b908fbb75	narrator	That one is green.	That one is green.
+be0185065	narrator	You found the green butterfly!	You found the green butterfly!
+b3798695d	narrator	That's red. Find green.	That's red. Find green.
+b2fb0ae07	narrator	That's orange. Find green.	That's orange. Find green.
+b4e05af7d	narrator	That's yellow. Find green.	That's yellow. Find green.
+b2820af95	narrator	That's blue. Find green.	That's blue. Find green.
+b4251a9c6	narrator	That's purple. Find green.	That's purple. Find green.
+b25f0917e	narrator	That's pink. Find green.	That's pink. Find green.
+b0f5a51f8	narrator	Paint this flower blue.	Paint this flower blue.
+b44527f9b	narrator	Blue! Pretty!	Blue! Pretty!
+b3b045f2c	narrator	Find the blue butterfly.	Find the blue butterfly.
+babc37fc7	narrator	That one is blue.	That one is blue.
+b318d6e2e	narrator	You found the blue butterfly!	You found the blue butterfly!
+be1c2585a	narrator	That's red. Find blue.	That's red. Find blue.
+be5f2d247	narrator	That's orange. Find blue.	That's orange. Find blue.
+b6c6cb5ae	narrator	That's yellow. Find blue.	That's yellow. Find blue.
+b84e685e2	narrator	That's green. Find blue.	That's green. Find blue.
+bd663060d	narrator	That's purple. Find blue.	That's purple. Find blue.
+bc2e44f3e	narrator	That's pink. Find blue.	That's pink. Find blue.
+b60cd08e5	narrator	Paint this flower purple.	Paint this flower purple.
+bf4ea1155	narrator	Purple! Pretty!	Purple! Pretty!
+b94c9c933	narrator	Find the purple butterfly.	Find the purple butterfly.
+b1e9d9278	narrator	That one is purple.	That one is purple.
+b843f3448	narrator	You found the purple butterfly!	You found the purple butterfly!
+bd35d255e	narrator	That's red. Find purple.	That's red. Find purple.
+b80c4d252	narrator	That's orange. Find purple.	That's orange. Find purple.
+b4b101a75	narrator	That's yellow. Find purple.	That's yellow. Find purple.
+b9174df2b	narrator	That's green. Find purple.	That's green. Find purple.
+b8c83ed39	narrator	That's blue. Find purple.	That's blue. Find purple.
+b13e2fab9	narrator	That's pink. Find purple.	That's pink. Find purple.
+bbbca52af	narrator	Paint this flower pink.	Paint this flower pink.
+bd4ef0ec4	narrator	Pink! Pretty!	Pink! Pretty!
+b6c945e55	narrator	Find the pink butterfly.	Find the pink butterfly.
+b3003be2a	narrator	That one is pink.	That one is pink.
+b5fb6c62e	narrator	You found the pink butterfly!	You found the pink butterfly!
+bbd9ec19f	narrator	That's red. Find pink.	That's red. Find pink.
+bb91d9c20	narrator	That's orange. Find pink.	That's orange. Find pink.
+b0fafc20c	narrator	That's yellow. Find pink.	That's yellow. Find pink.
+b1eacf550	narrator	That's green. Find pink.	That's green. Find pink.
+b86fcdece	narrator	That's blue. Find pink.	That's blue. Find pink.
+b3829ed7a	narrator	That's purple. Find pink.	That's purple. Find pink.
+b5adfc811	narrator	Put the circle in the circle hole.	Put the circle in the circle hole.
+b4dfa6e57	narrator	This is a circle.	This is a circle.
+b6add898f	narrator	A circle! It fits!	A circle! It fits!
+b8e69b705	narrator	That's the circle hole.	That's the circle hole.
+bb04c0812	narrator	Which one is the red circle?	Which one is the red circle?
+b9052243c	narrator	That's a red circle.	That's a red circle.
+b0c918f34	narrator	Yes! The red circle!	Yes! The red circle!
+b6c8d1059	narrator	Which one is the orange circle?	Which one is the orange circle?
+b7fde3651	narrator	That's an orange circle.	That's an orange circle.
+bcdbf2cfa	narrator	Yes! The orange circle!	Yes! The orange circle!
+b1e355d02	narrator	Which one is the yellow circle?	Which one is the yellow circle?
+bb7b78304	narrator	That's a yellow circle.	That's a yellow circle.
+b151175fe	narrator	Yes! The yellow circle!	Yes! The yellow circle!
+b9e5356a8	narrator	Which one is the green circle?	Which one is the green circle?
+bdb426b96	narrator	That's a green circle.	That's a green circle.
+b4eff41ce	narrator	Yes! The green circle!	Yes! The green circle!
+b78a34b1c	narrator	Which one is the blue circle?	Which one is the blue circle?
+be9dba741	narrator	That's a blue circle.	That's a blue circle.
+be3603a80	narrator	Yes! The blue circle!	Yes! The blue circle!
+ba409702c	narrator	Which one is the purple circle?	Which one is the purple circle?
+b79b57df3	narrator	That's a purple circle.	That's a purple circle.
+baa5dfad3	narrator	Yes! The purple circle!	Yes! The purple circle!
+b171016cb	narrator	Which one is the pink circle?	Which one is the pink circle?
+ba02efd75	narrator	That's a pink circle.	That's a pink circle.
+b301841b5	narrator	Yes! The pink circle!	Yes! The pink circle!
+ba385003f	narrator	Put the square in the square hole.	Put the square in the square hole.
+bfc901290	narrator	This is a square.	This is a square.
+bbd76500c	narrator	A square! It fits!	A square! It fits!
+b300a2090	narrator	That's the square hole.	That's the square hole.
+b2b660ce1	narrator	Which one is the red square?	Which one is the red square?
+b9eb9b114	narrator	That's a red square.	That's a red square.
+b421569ea	narrator	Yes! The red square!	Yes! The red square!
+b6c361695	narrator	Which one is the orange square?	Which one is the orange square?
+b4a3efa24	narrator	That's an orange square.	That's an orange square.
+b5bceb436	narrator	Yes! The orange square!	Yes! The orange square!
+b242a2fd9	narrator	Which one is the yellow square?	Which one is the yellow square?
+bb966b1d0	narrator	That's a yellow square.	That's a yellow square.
+bc39694e3	narrator	Yes! The yellow square!	Yes! The yellow square!
+b33a9d348	narrator	Which one is the green square?	Which one is the green square?
+ba09260f7	narrator	That's a green square.	That's a green square.
+bdf2fef63	narrator	Yes! The green square!	Yes! The green square!
+bac4d8b75	narrator	Which one is the blue square?	Which one is the blue square?
+b716e903b	narrator	That's a blue square.	That's a blue square.
+bc2987cc5	narrator	Yes! The blue square!	Yes! The blue square!
+b0442e715	narrator	Which one is the purple square?	Which one is the purple square?
+b0ad4f5df	narrator	That's a purple square.	That's a purple square.
+b06fad537	narrator	Yes! The purple square!	Yes! The purple square!
+b870be2fa	narrator	Which one is the pink square?	Which one is the pink square?
+bb0919260	narrator	That's a pink square.	That's a pink square.
+b73762905	narrator	Yes! The pink square!	Yes! The pink square!
+bbb93b582	narrator	Put the triangle in the triangle hole.	Put the triangle in the triangle hole.
+bf8b87403	narrator	This is a triangle.	This is a triangle.
+b07bf0322	narrator	A triangle! It fits!	A triangle! It fits!
+b457fe49b	narrator	That's the triangle hole.	That's the triangle hole.
+bbaf353c7	narrator	Which one is the red triangle?	Which one is the red triangle?
+b52d9dcf1	narrator	That's a red triangle.	That's a red triangle.
+b9c5d6b07	narrator	Yes! The red triangle!	Yes! The red triangle!
+bdcca6740	narrator	Which one is the orange triangle?	Which one is the orange triangle?
+babf166fe	narrator	That's an orange triangle.	That's an orange triangle.
+bc98d8cb8	narrator	Yes! The orange triangle!	Yes! The orange triangle!
+b78ff2638	narrator	Which one is the yellow triangle?	Which one is the yellow triangle?
+bf80ed07a	narrator	That's a yellow triangle.	That's a yellow triangle.
+b88b11ed2	narrator	Yes! The yellow triangle!	Yes! The yellow triangle!
+ba07efa61	narrator	Which one is the green triangle?	Which one is the green triangle?
+b861d3512	narrator	That's a green triangle.	That's a green triangle.
+b04bb92f8	narrator	Yes! The green triangle!	Yes! The green triangle!
+b650ae4ff	narrator	Which one is the blue triangle?	Which one is the blue triangle?
+b2321319f	narrator	That's a blue triangle.	That's a blue triangle.
+b49cbeaaf	narrator	Yes! The blue triangle!	Yes! The blue triangle!
+bd4114c6f	narrator	Which one is the purple triangle?	Which one is the purple triangle?
+b720a1a0c	narrator	That's a purple triangle.	That's a purple triangle.
+be3e1c5e1	narrator	Yes! The purple triangle!	Yes! The purple triangle!
+b5980b194	narrator	Which one is the pink triangle?	Which one is the pink triangle?
+b82ea01a2	narrator	That's a pink triangle.	That's a pink triangle.
+b3051dc49	narrator	Yes! The pink triangle!	Yes! The pink triangle!
+bf0641512	narrator	Put the star in the star hole.	Put the star in the star hole.
+b2f2e81e4	narrator	This is a star.	This is a star.
+ba416a657	narrator	A star! It fits!	A star! It fits!
+bb3f8bbf1	narrator	That's the star hole.	That's the star hole.
+bb62609bc	narrator	Which one is the red star?	Which one is the red star?
+b10893191	narrator	That's a red star.	That's a red star.
+b62dad06c	narrator	Yes! The red star!	Yes! The red star!
+b902ab444	narrator	Which one is the orange star?	Which one is the orange star?
+b4475c19a	narrator	That's an orange star.	That's an orange star.
+b4a8643b9	narrator	Yes! The orange star!	Yes! The orange star!
+b65725a21	narrator	Which one is the yellow star?	Which one is the yellow star?
+bb543f79c	narrator	That's a yellow star.	That's a yellow star.
+ba76dadf7	narrator	Yes! The yellow star!	Yes! The yellow star!
+b3eddf63e	narrator	Which one is the green star?	Which one is the green star?
+b166ed624	narrator	That's a green star.	That's a green star.
+b0ebea668	narrator	Yes! The green star!	Yes! The green star!
+bb5a49437	narrator	Which one is the blue star?	Which one is the blue star?
+b549eb2ac	narrator	That's a blue star.	That's a blue star.
+b37f085aa	narrator	Yes! The blue star!	Yes! The blue star!
+ba1cd10c2	narrator	Which one is the purple star?	Which one is the purple star?
+b87151b1b	narrator	That's a purple star.	That's a purple star.
+bf457a210	narrator	Yes! The purple star!	Yes! The purple star!
+b19e9f8ba	narrator	Which one is the pink star?	Which one is the pink star?
+bc0e80b55	narrator	That's a pink star.	That's a pink star.
+bbb774a40	narrator	Yes! The pink star!	Yes! The pink star!
+b1a7df01e	narrator	Put the heart in the heart hole.	Put the heart in the heart hole.
+b6163bee8	narrator	This is a heart.	This is a heart.
+b5947aa7c	narrator	A heart! It fits!	A heart! It fits!
+beb1ecff8	narrator	That's the heart hole.	That's the heart hole.
+bec88dd7b	narrator	Which one is the red heart?	Which one is the red heart?
+bc4e892df	narrator	That's a red heart.	That's a red heart.
+b16393876	narrator	Yes! The red heart!	Yes! The red heart!
+b95056e15	narrator	Which one is the orange heart?	Which one is the orange heart?
+b07247cac	narrator	That's an orange heart.	That's an orange heart.
+bae310ae2	narrator	Yes! The orange heart!	Yes! The orange heart!
+bf4d1c114	narrator	Which one is the yellow heart?	Which one is the yellow heart?
+bc5a4e590	narrator	That's a yellow heart.	That's a yellow heart.
+bc6c7f412	narrator	Yes! The yellow heart!	Yes! The yellow heart!
+bca736f3e	narrator	Which one is the green heart?	Which one is the green heart?
+b98cd3e93	narrator	That's a green heart.	That's a green heart.
+b9475ea64	narrator	Yes! The green heart!	Yes! The green heart!
+b75ed126b	narrator	Which one is the blue heart?	Which one is the blue heart?
+beb55b0d7	narrator	That's a blue heart.	That's a blue heart.
+bf6835b02	narrator	Yes! The blue heart!	Yes! The blue heart!
+be5ae7165	narrator	Which one is the purple heart?	Which one is the purple heart?
+b12193aee	narrator	That's a purple heart.	That's a purple heart.
+b79562cf9	narrator	Yes! The purple heart!	Yes! The purple heart!
+b7fcec054	narrator	Which one is the pink heart?	Which one is the pink heart?
+bedc8dde1	narrator	That's a pink heart.	That's a pink heart.
+b55fd4d76	narrator	Yes! The pink heart!	Yes! The pink heart!
+b7456056c	narrator	One cake and one more. How many cakes?	One cake and one more. How many cakes?
+b9848e7cb	narrator	One cake and two more. How many cakes?	One cake and two more. How many cakes?
+b3d5a19e8	narrator	One cake and three more. How many cakes?	One cake and three more. How many cakes?
+bfed6790d	narrator	One cake and four more. How many cakes?	One cake and four more. How many cakes?
+b2c99842d	narrator	Two cakes and one more. How many cakes?	Two cakes and one more. How many cakes?
+b9362ee70	narrator	Two cakes and two more. How many cakes?	Two cakes and two more. How many cakes?
+b177aef4e	narrator	Two cakes and three more. How many cakes?	Two cakes and three more. How many cakes?
+bfdfbe03d	narrator	Two cakes and four more. How many cakes?	Two cakes and four more. How many cakes?
+b1c9238e9	narrator	Three cakes and one more. How many cakes?	Three cakes and one more. How many cakes?
+bc82248d6	narrator	Three cakes and two more. How many cakes?	Three cakes and two more. How many cakes?
+b8826bc2a	narrator	Three cakes and three more. How many cakes?	Three cakes and three more. How many cakes?
+b5f8af59f	narrator	Three cakes and four more. How many cakes?	Three cakes and four more. How many cakes?
+bdddcce15	narrator	Four cakes and one more. How many cakes?	Four cakes and one more. How many cakes?
+b1af0ab7c	narrator	Four cakes and two more. How many cakes?	Four cakes and two more. How many cakes?
+baaee9d52	narrator	Four cakes and three more. How many cakes?	Four cakes and three more. How many cakes?
+b8ccfba31	narrator	Four cakes and four more. How many cakes?	Four cakes and four more. How many cakes?
+bf938d9f0	narrator	One apple and one more. How many apples?	One apple and one more. How many apples?
+b9ac7318f	narrator	One apple and two more. How many apples?	One apple and two more. How many apples?
+b510bf42e	narrator	One apple and three more. How many apples?	One apple and three more. How many apples?
+b77178133	narrator	One apple and four more. How many apples?	One apple and four more. How many apples?
+bc90bad75	narrator	Two apples and one more. How many apples?	Two apples and one more. How many apples?
+b558567ed	narrator	Two apples and two more. How many apples?	Two apples and two more. How many apples?
+b1b16b0cd	narrator	Two apples and three more. How many apples?	Two apples and three more. How many apples?
+b883eb20e	narrator	Two apples and four more. How many apples?	Two apples and four more. How many apples?
+baa1c7283	narrator	Three apples and one more. How many apples?	Three apples and one more. How many apples?
+b12f36ddf	narrator	Three apples and two more. How many apples?	Three apples and two more. How many apples?
+b3ef28245	narrator	Three apples and three more. How many apples?	Three apples and three more. How many apples?
+bd7309bd4	narrator	Three apples and four more. How many apples?	Three apples and four more. How many apples?
+baa8701a7	narrator	Four apples and one more. How many apples?	Four apples and one more. How many apples?
+ba8fad48f	narrator	Four apples and two more. How many apples?	Four apples and two more. How many apples?
+bae4404ae	narrator	Four apples and three more. How many apples?	Four apples and three more. How many apples?
+b6277d9d4	narrator	Four apples and four more. How many apples?	Four apples and four more. How many apples?
+bf0e1a39d	narrator	One cup and one more. How many cups?	One cup and one more. How many cups?
+b7fbc6759	narrator	One cup and two more. How many cups?	One cup and two more. How many cups?
+b31f4e8b8	narrator	One cup and three more. How many cups?	One cup and three more. How many cups?
+b8e8c57e0	narrator	One cup and four more. How many cups?	One cup and four more. How many cups?
+b1346d4a0	narrator	Two cups and one more. How many cups?	Two cups and one more. How many cups?
+b4f57ce71	narrator	Two cups and two more. How many cups?	Two cups and two more. How many cups?
+baf0b8cec	narrator	Two cups and three more. How many cups?	Two cups and three more. How many cups?
+b66facb83	narrator	Two cups and four more. How many cups?	Two cups and four more. How many cups?
+bbc88225e	narrator	Three cups and one more. How many cups?	Three cups and one more. How many cups?
+bc09ac7f1	narrator	Three cups and two more. How many cups?	Three cups and two more. How many cups?
+b285c5158	narrator	Three cups and three more. How many cups?	Three cups and three more. How many cups?
+ba51c54dd	narrator	Three cups and four more. How many cups?	Three cups and four more. How many cups?
+b5fba98c8	narrator	Four cups and one more. How many cups?	Four cups and one more. How many cups?
+b3794c061	narrator	Four cups and two more. How many cups?	Four cups and two more. How many cups?
+b783548e3	narrator	Four cups and three more. How many cups?	Four cups and three more. How many cups?
+b372ab90e	narrator	Four cups and four more. How many cups?	Four cups and four more. How many cups?
+b783a5e01	narrator	One plus one is two!	One plus one is two!
+b118891b8	narrator	One plus two is three!	One plus two is three!
+b5b4e7ea5	narrator	One plus three is four!	One plus three is four!
+b91b4d47e	narrator	One plus four is five!	One plus four is five!
+bbeebb7f9	narrator	Two plus one is three!	Two plus one is three!
+b81b7b9d2	narrator	Two plus two is four!	Two plus two is four!
+b831fe4fd	narrator	Two plus three is five!	Two plus three is five!
+bcd14aba3	narrator	Two plus four is six!	Two plus four is six!
+b52010bd0	narrator	Three plus one is four!	Three plus one is four!
+b639efb74	narrator	Three plus two is five!	Three plus two is five!
+b5765db18	narrator	Three plus three is six!	Three plus three is six!
+b9d2d10a5	narrator	Three plus four is seven!	Three plus four is seven!
+be8e9f5f2	narrator	Four plus one is five!	Four plus one is five!
+bdaae84f7	narrator	Four plus two is six!	Four plus two is six!
+b586ae919	narrator	Four plus three is seven!	Four plus three is seven!
+b8fcac647	narrator	Four plus four is eight!	Four plus four is eight!
+ba1d95374	narrator	That's one. Count again!	That's one. Count again!
+ba7f49775	narrator	That's two. Count again!	That's two. Count again!
+bb1775dcc	narrator	That's three. Count again!	That's three. Count again!
+bb81a428d	narrator	That's four. Count again!	That's four. Count again!
+b4d586805	narrator	That's five. Count again!	That's five. Count again!
+bb4d2a39f	narrator	That's six. Count again!	That's six. Count again!
+beda56529	narrator	That's seven. Count again!	That's seven. Count again!
+bd0d7dffc	narrator	That's eight. Count again!	That's eight. Count again!
+baf36b25d	narrator	That's nine. Count again!	That's nine. Count again!
+bed8e0114	narrator	Tap the big crab!	Tap the big crab!
+b73e27e24	narrator	That crab is small. Find the big one!	That crab is small. Find the big one!
+b4241ea3f	narrator	Yes! That crab is big!	Yes! That crab is big!
+b3eb894d9	narrator	Tap the small crab!	Tap the small crab!
+bc2668dcb	narrator	That crab is big. Find the small one!	That crab is big. Find the small one!
+b6d245109	narrator	Yes! That crab is small!	Yes! That crab is small!
+ba47f21c7	narrator	Tap the big fish!	Tap the big fish!
+b73b5d05f	narrator	That fish is small. Find the big one!	That fish is small. Find the big one!
+bf3af9000	narrator	Yes! That fish is big!	Yes! That fish is big!
+b51c4ff84	narrator	Tap the small fish!	Tap the small fish!
+b0969df12	narrator	That fish is big. Find the small one!	That fish is big. Find the small one!
+b896fb986	narrator	Yes! That fish is small!	Yes! That fish is small!
+b0b208b11	narrator	Tap the big boat!	Tap the big boat!
+b6a0bf4bf	narrator	That boat is small. Find the big one!	That boat is small. Find the big one!
+bb386c96f	narrator	Yes! That boat is big!	Yes! That boat is big!
+b9f64e49a	narrator	Tap the small boat!	Tap the small boat!
+b0f51e852	narrator	That boat is big. Find the small one!	That boat is big. Find the small one!
+b923ab772	narrator	Yes! That boat is small!	Yes! That boat is small!
+be6fd62a6	narrator	Tap the tall tree!	Tap the tall tree!
+b9b6b2472	narrator	That tree is short. Find the tall one!	That tree is short. Find the tall one!
+bebcafaaa	narrator	Yes! That tree is tall!	Yes! That tree is tall!
+bad941961	narrator	Tap the short tree!	Tap the short tree!
+b70d47fea	narrator	That tree is tall. Find the short one!	That tree is tall. Find the short one!
+b966f3d0e	narrator	Yes! That tree is short!	Yes! That tree is short!
+b5fa51d96	narrator	Cat! Which chest?	Cat! Which chest?
+be31e2bf0	narrator	C is for cat!	C is for cat!
+b00ba7c74	narrator	Cat starts with C. Try again!	Cat starts with C. Try again!
+b42d7b99c	narrator	Hat! Which chest?	Hat! Which chest?
+b01b1c540	narrator	H is for hat!	H is for hat!
+b41651367	narrator	Hat starts with H. Try again!	Hat starts with H. Try again!
+b97386ba4	narrator	Dog! Which chest?	Dog! Which chest?
+b96e017d4	narrator	D is for dog!	D is for dog!
+bbb5a0344	narrator	Dog starts with D. Try again!	Dog starts with D. Try again!
+b3ebf8439	narrator	Cup! Which chest?	Cup! Which chest?
+b86659063	narrator	C is for cup!	C is for cup!
+bb9affcd4	narrator	Cup starts with C. Try again!	Cup starts with C. Try again!
+bc10510f6	narrator	Frog! Which chest?	Frog! Which chest?
+b81b852d3	narrator	F is for frog!	F is for frog!
+b5dddd0dc	narrator	Frog starts with F. Try again!	Frog starts with F. Try again!
+b3b9ae548	narrator	Fish! Which chest?	Fish! Which chest?
+b946c09fc	narrator	F is for fish!	F is for fish!
+bd2d65a90	narrator	Fish starts with F. Try again!	Fish starts with F. Try again!
+bb41e14b3	narrator	Duck! Which chest?	Duck! Which chest?
+bf3d6330f	narrator	D is for duck!	D is for duck!
+b4a0cf1a4	narrator	Duck starts with D. Try again!	Duck starts with D. Try again!
+baf2b7fa0	narrator	Bird! Which chest?	Bird! Which chest?
+b15d7b26f	narrator	B is for bird!	B is for bird!
+be29f9b08	narrator	Bird starts with B. Try again!	Bird starts with B. Try again!
+b8c93b256	narrator	Star! Which chest?	Star! Which chest?
+b843154fc	narrator	S is for star!	S is for star!
+b54cfdc84	narrator	Star starts with S. Try again!	Star starts with S. Try again!
+bcf43bea9	narrator	Moon! Which chest?	Moon! Which chest?
+b4f46d9b5	narrator	M is for moon!	M is for moon!
+bdc8291c7	narrator	Moon starts with M. Try again!	Moon starts with M. Try again!
+bf46542ac	narrator	Apple! Which chest?	Apple! Which chest?
+b89f82d16	narrator	A is for apple!	A is for apple!
+ba45c45e3	narrator	Apple starts with A. Try again!	Apple starts with A. Try again!
+b2ddbf418	narrator	Cake! Which chest?	Cake! Which chest?
+b736271ce	narrator	C is for cake!	C is for cake!
+bb80b2a1a	narrator	Cake starts with C. Try again!	Cake starts with C. Try again!
+bbcb4e8d3	narrator	Milk! Which chest?	Milk! Which chest?
+becabc70b	narrator	M is for milk!	M is for milk!
+bc2f1b200	narrator	Milk starts with M. Try again!	Milk starts with M. Try again!
+bf808d120	narrator	Boat! Which chest?	Boat! Which chest?
+b04ca2435	narrator	B is for boat!	B is for boat!
+b4e2c4e22	narrator	Boat starts with B. Try again!	Boat starts with B. Try again!
+bfac64633	narrator	Bell! Which chest?	Bell! Which chest?
+b90de06d4	narrator	B is for bell!	B is for bell!
+b832bd63a	narrator	Bell starts with B. Try again!	Bell starts with B. Try again!
+b534534f4	narrator	Sun! Which chest?	Sun! Which chest?
+b42f4ed1d	narrator	S is for sun!	S is for sun!
+b5602c216	narrator	Sun starts with S. Try again!	Sun starts with S. Try again!
+b9b921833	narrator	Crab! Which chest?	Crab! Which chest?
+b485c3fcd	narrator	C is for crab!	C is for crab!
+b81b7422f	narrator	Crab starts with C. Try again!	Crab starts with C. Try again!
+b8d6a1e4c	narrator	Box! Which chest?	Box! Which chest?
+babc4c2f8	narrator	B is for box!	B is for box!
+b454827a8	narrator	Box starts with B. Try again!	Box starts with B. Try again!
+b6b79a76a	narrator	Key! Which chest?	Key! Which chest?
+b76b08854	narrator	K is for key!	K is for key!
+b116eb70e	narrator	Key starts with K. Try again!	Key starts with K. Try again!
+bef4443fc	narrator	Ring! Which chest?	Ring! Which chest?
+bd84249a7	narrator	R is for ring!	R is for ring!
+beec14f10	narrator	Ring starts with R. Try again!	Ring starts with R. Try again!
+b0791e8c3	narrator	Drum! Which chest?	Drum! Which chest?
+b397cc7d0	narrator	D is for drum!	D is for drum!
+bdccdb7fb	narrator	Drum starts with D. Try again!	Drum starts with D. Try again!
+b05b1e124	narrator	Lamp! Which chest?	Lamp! Which chest?
+b3e51512c	narrator	L is for lamp!	L is for lamp!
+b22713d4d	narrator	Lamp starts with L. Try again!	Lamp starts with L. Try again!
+bbf79b549	narrator	Crown! Which chest?	Crown! Which chest?
+b65435ecb	narrator	C is for crown!	C is for crown!
+b642501dd	narrator	Crown starts with C. Try again!	Crown starts with C. Try again!
