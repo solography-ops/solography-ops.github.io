@@ -24,6 +24,7 @@ const PG2_PAGES=[{icon:"📖",title:"寫給爸爸媽媽（第二章）",html:()=
     <ul>
       <li><b>兩種感覺可以同時存在：</b>海坊主戰裡，雷克斯說 <i>I'm still scared… but I'm ready.</i>（我還是會怕，可是我準備好了。）勇敢不是不害怕。7～10 歲正是孩子開始理解「同時有兩種相反感覺」的時期（Harter &amp; Buddin，1987）。</li>
       <li><b>不急著把難過換成開心：</b>遊戲裡的黑影是「被釋放」，不是「被打敗」。研究也發現，願意接納負面情緒的人，心理比較健康（Ford 等，2018）。孩子難過時，先陪他說出來就好。</li>
+      <li><b>自豪有三個強度：</b>第一次使出雷克斯的三種合體技，或第一次拼出 8、9、10 個字母以上的長字，羅盤會指向自豪家族由弱到強的三格（<i>pleased → proud → triumphant</i>）。可以問孩子：「你剛剛覺得是哪一格？」</li>
       <li><b>英文沒有「委屈」這個字：</b>最接近的是 <i>hurt</i>。可以告訴孩子：委屈不是你的錯，說出 <i>I feel hurt</i> 不是不乖，也不是愛計較。</li>
     </ul>
     <p class="pgsmall">📚 羅盤的設計參考了 Plutchik 情緒輪、Willcox 感覺輪和耶魯大學 RULER 的情緒溫度計，再依「同一個心理需求」配成七對。</p>`},{icon:"🌊",title:"守護大海：讓孩子當幫手",html:()=>`
@@ -40,13 +41,13 @@ const PG2_PAGES=[{icon:"📖",title:"寫給爸爸媽媽（第二章）",html:()=
       <li><b>一起讀繪本：</b>按 <b>R</b> 或「🔊 再聽一次」重聽英文，讓孩子跟著念一句。</li>
       <li><b>第二章的新工具：</b>寶典搜尋（見「拼字挑戰升級」那頁）、按 <b>L</b> 問露米娜的小雕像學新字、雷克斯 × 勇者的合體技、打敗巴比船長後可以找他過招練習。卡住時先讓孩子自己查，再幫忙。</li>
     </ul>
-    <p class="pgsmall">⏱️ 時間建議和第一章一樣：每天 15–30 分鐘，在「還想再玩一下」的時候停下來最好。</p>`},{icon:"📊",title:"孩子的學習紀錄（第二章）",html:()=>pg2Record()}],PG2_PLEDGE=["自備水壺，不用吸管","不把垃圾和漁網留在海邊","看到受傷的小動物，找大人幫忙"];function pg2Record(){let i=null;try{i=readDemoSave()}catch{}if(!i||!i.ch2)return'<p style="text-align:center;margin-top:60px;font-size:40px">🌊</p><p style="text-align:center">孩子玩過第二章試玩以後，這裡會出現他的學習紀錄。</p><p class="pgsmall" style="text-align:center">（紀錄來自這台電腦上的試玩版存檔）</p>';const t=i.ch2,p=t.compass||{},a=p.lit||[],m=p.known||[],e=t.coral||{},b=t.wreck||{},c=[...new Set([...i.book||[],...i.free||[]])],u=c.filter(l=>CH2_WORDS.has(l)),n=[e.met&&"🐬",e.turtle&&"🐢",e.whale&&"🐋"].filter(Boolean),o=(t.story||[]).length,v=(t.rex||[]).length,s=(l,$,y,d="",h)=>`<div class="pgst" style="padding:6px 8px"><div class="pgsi">${l}</div><div><div class="pgsv">${y}</div><div class="pgsl">${$}${d?`<br><small>${d}</small>`:""}</div>${h!=null?`<div class="pgbar"><b style="width:${Math.max(3,Math.min(100,h))}%"></b></div>`:""}</div></div>`,g=a.map(l=>HC_FAM[l]).filter(Boolean).map(l=>`<span class="pgw" style="border:1px solid ${l.col}">${l.en}<small>${l.zh}</small></span>`).join(""),r=e.pledge!=null?PG2_PLEDGE[e.pledge]:null;return`<div class="pggrid" style="grid-template-columns:1fr 1fr 1fr;gap:6px">
-    ${s("📖","第二章單字",u.length+" 個",`寶典全部 ${c.length} 個`)}
+    <p class="pgsmall">⏱️ 時間建議和第一章一樣：每天 15–30 分鐘，在「還想再玩一下」的時候停下來最好。</p>`},{icon:"📊",title:"孩子的學習紀錄（第二章）",html:()=>pg2Record()}],PG2_PLEDGE=["自備水壺，不用吸管","不把垃圾和漁網留在海邊","看到受傷的小動物，找大人幫忙"];function pg2Record(){let i=null;try{i=readDemoSave()}catch{}if(!i||!i.ch2)return'<p style="text-align:center;margin-top:60px;font-size:40px">🌊</p><p style="text-align:center">孩子玩過第二章試玩以後，這裡會出現他的學習紀錄。</p><p class="pgsmall" style="text-align:center">（紀錄來自這台電腦上的試玩版存檔）</p>';const t=i.ch2,b=t.compass||{},a=b.lit||[],m=b.known||[],e=t.coral||{},n=t.wreck||{},o=[...new Set([...i.book||[],...i.free||[]])],u=o.filter(l=>CH2_WORDS.has(l)),p=[e.met&&"🐬",e.turtle&&"🐢",e.whale&&"🐋"].filter(Boolean),c=(t.story||[]).length,v=(t.rex||[]).length,s=(l,$,y,d="",h)=>`<div class="pgst" style="padding:6px 8px"><div class="pgsi">${l}</div><div><div class="pgsv">${y}</div><div class="pgsl">${$}${d?`<br><small>${d}</small>`:""}</div>${h!=null?`<div class="pgbar"><b style="width:${Math.max(3,Math.min(100,h))}%"></b></div>`:""}</div></div>`,g=a.map(l=>HC_FAM[l]).filter(Boolean).map(l=>`<span class="pgw" style="border:1px solid ${l.col}">${l.en}<small>${l.zh}</small></span>`).join(""),r=e.pledge!=null?PG2_PLEDGE[e.pledge]:null;return`<div class="pggrid" style="grid-template-columns:1fr 1fr 1fr;gap:6px">
+    ${s("📖","第二章單字",u.length+" 個",`寶典全部 ${o.length} 個`)}
     ${s("🧭","心之羅盤",a.length+" / "+HC_TOTAL+" 個家族",`認得的心情字 ${m.length} 個`,a.length/HC_TOTAL*100)}
-    ${s("🐾","救到的動物",n.length+" / 3",n.join(" "),n.length/3*100)}
-    ${s("📜","傳說繪本",o+" / 6 頁","",o/6*100)}
+    ${s("🐾","救到的動物",p.length+" / 3",p.join(" "),p.length/3*100)}
+    ${s("📜","傳說繪本",c+" / 6 頁","",c/6*100)}
     ${s("🦖","雷克斯學會的字",v+" 個")}
-    ${s("⚓","沉船洞窟",b.captain?"和巴比船長成為朋友":b.gear||e.stage==="cave"?"探索中":"還沒到",t.sisterClue?"🦭 找到 Rhea 妹妹的線索":"")}
+    ${s("⚓","沉船洞窟",n.captain?"和巴比船長成為朋友":n.gear||e.stage==="cave"?"探索中":"還沒到",t.sisterClue?"🦭 找到 Rhea 妹妹的線索":"")}
   </div>
   ${r?`<div class="pgsec">🌊 孩子選的保護大海小事</div><div class="pgnote" style="margin-top:4px;padding:3px 10px">「${r}」</div>`:""}
   ${g?`<div class="pgsec">羅盤上亮起的情緒家族</div><div class="pgws">${g}</div>`:""}
