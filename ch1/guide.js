@@ -9,13 +9,15 @@ const PG={page:0},PG_PAGES=[{icon:"📖",title:"寫給爸爸媽媽",html:()=>`
       <li><b>越長的字越強：</b>5 個字母以上「會心一擊」×1.5，7 個以上「大絕招」×2.5，鼓勵挑戰長字。</li>
       <li><b>鼓勵用新字：</b>第一次用的字有「新字加成」；同一個字一天用太多次，怪物會「看穿」，孩子自然會換字。</li>
       <li><b>打中弱點：</b>每隻怪物都有弱點（例如某種詞性或字母），要動腦挑字。</li>
+      <li><b>越後面越有挑戰：</b>第 3 關起怪物血量變多，要用長一點的字才打得快；第 5 關起會出現「💪 強化」怪物；第 7 關起有「🛡️ 護盾」怪物，只有符合規則的字（例如 S 開頭、形容詞）才打得破。打倒它們會多拿字母。</li>
       <li><b>調查和任務：</b>在地圖上調查東西、找寶物、照英文線索解謎，學到的字會收進物品圖鑑。</li>
     </ul>`},{icon:"🌱",title:"讓孩子自己學的工具",tab:"自己學的工具",html:()=>`
     <ul>
-      <li>📖 <b>寶典（K）：</b>拼過的字都收在這裡，可以聽發音、看例句；一個字練到夠多次，就會標上「⭐ 記住了」。</li>
+      <li>📖 <b>寶典（K）：</b>拼過的字都收在這裡，可以聽發音、看例句；一個字練到夠多次，就會標上「⭐ 記住了」。上方的 <b>🔍 搜尋</b>可以打 sh、ee 這種字母組合或中文，找出所有學過的字，遇到護盾怪時特別好用。</li>
+      <li>🌟 <b>收集星：</b>每一區收集到 60%、80%、100% 的單字，各拿一顆星，寶典和傳送陣上都看得到。孩子達到魔王門檻後，常常急著去下一關；可以鼓勵他「先把這一區的星星集滿」，多收集的字在打怪和魔王考驗時都用得上。</li>
       <li>🕯️ <b>光之女神露米娜：</b>每一區的祭壇都能學那一區的新字。</li>
       <li>📅 <b>每日任務（Y）：</b>每天 3 個小目標，完成可以開寶箱，培養「每天玩一點」的習慣。</li>
-      <li>👑 <b>魔王與過招：</b>每一區的魔王會考英文題；打敗後變成朋友，可以找他「過招練習」，答錯不會受傷。</li>
+      <li>👑 <b>魔王與過招：</b>要先學會足夠的本區單字（第 1 關 15 個，每關多 2 個），並完成主線任務，才能挑戰魔王。魔王會考英文題（也會複習前一區的字）；答錯時會顯示正確拼法，那一題最後會再考一次。打敗後變成朋友，可以找他「過招練習」，答錯不會受傷。</li>
       <li>🎓 <b>魔法師小考：</b>挑戰越多次，題目越難。</li>
       <li>🏛️ <b>神話之塔（破關後）：</b>60 層、7 個神話區，有閱讀、聽力、句子重組等進階題型，還有套裝和收藏卡。</li>
     </ul>`},{icon:"👨‍👩‍👧",title:"怎麼陪孩子玩",html:()=>`
@@ -32,16 +34,16 @@ const PG={page:0},PG_PAGES=[{icon:"📖",title:"寫給爸爸媽媽",html:()=>`
       <li>⌨️ <b>裝置：</b>建議用有鍵盤的電腦（打字拼字最順），平板也能玩。</li>
       <li>🔊 <b>聲音：</b>請開聲音，單字和句子都有發音。</li>
       <li>🔒 <b>安心：</b>不用註冊帳號、沒有廣告、沒有內購。</li>
-    </ul>`},{icon:"📊",title:"孩子的學習紀錄",html:()=>pgRecord()}];function pgRecord(){let a=null;try{a=readSave()}catch{}if(!a)return'<p style="text-align:center;margin-top:60px;font-size:40px">🌱</p><p style="text-align:center">孩子玩過第一章以後，這裡會出現他的學習紀錄。</p><p class="pgsmall" style="text-align:center">（紀錄來自這台電腦上的第一章存檔）</p>';const e=[...new Set([...a.book||[],...a.free||[]])],t=Object.values(a.mastery||{}).filter(p=>p>=MASTER_AT).length,d=REGION_ORDER.filter(p=>a.bossDown&&a.bossDown[p]).length,g=Object.keys(a.seen||{}).length,l=a.tower&&a.tower.best||0,n=Object.keys(a.cards||{}).length,o=a.daily&&a.daily.days||0,r=(a.titles||[]).length,s=(a.book||[]).slice(-8).reverse().map(p=>`<span class="pgw">${p}<small>${(ALL_WORDS[p]||{}).zh||""}</small></span>`).join(""),i=(p,x,f,c="",b)=>`<div class="pgst"><div class="pgsi">${p}</div><div><div class="pgsv">${f}</div><div class="pgsl">${x}${c?`<br><small>${c}</small>`:""}</div>${b!=null?`<div class="pgbar"><b style="width:${Math.max(3,Math.min(100,b))}%"></b></div>`:""}</div></div>`;return`<div class="pggrid">
-    ${i("📖","收集的單字",e.length+" 個",`⭐ 已經記住 ${t} 個`,e.length?t/e.length*100:null)}
-    ${i("🔍","調查發現的字",g+" 個")}
-    ${i("👑","打敗的魔王",d+" / 10",a.swordAwake?"🗡️ 仙人掌之劍已覺醒（破關）":"",d*10)}
-    ${i("⭐","勇者等級","Lv "+(a.level||1),`🏅 稱號 ${r} 個`)}
-    ${i("📅","每日任務",o?`累積 ${o} 天`:"還沒開始")}
-    ${i("🏛️","神話之塔",l?`最高第 ${l} 層`:"破關後開放",`🃏 收藏卡 ${n} 張`,l?l/60*100:null)}
+    </ul>`},{icon:"📊",title:"孩子的學習紀錄",html:()=>pgRecord()}];function pgRecord(){let a=null;try{a=readSave()}catch{}if(!a)return'<p style="text-align:center;margin-top:60px;font-size:40px">🌱</p><p style="text-align:center">孩子玩過第一章以後，這裡會出現他的學習紀錄。</p><p class="pgsmall" style="text-align:center">（紀錄來自這台電腦上的第一章存檔）</p>';const e=[...new Set([...a.book||[],...a.free||[]])],t=Object.values(a.mastery||{}).filter(p=>p>=MASTER_AT).length,d=REGION_ORDER.filter(p=>a.bossDown&&a.bossDown[p]).length,g=Object.keys(a.seen||{}).length,l=a.tower&&a.tower.best||0,n=Object.keys(a.cards||{}).length,o=a.daily&&a.daily.days||0,i=(a.titles||[]).length,s=(a.book||[]).slice(-8).reverse().map(p=>`<span class="pgw">${p}<small>${(ALL_WORDS[p]||{}).zh||""}</small></span>`).join(""),r=(p,x,f,c="",b)=>`<div class="pgst"><div class="pgsi">${p}</div><div><div class="pgsv">${f}</div><div class="pgsl">${x}${c?`<br><small>${c}</small>`:""}</div>${b!=null?`<div class="pgbar"><b style="width:${Math.max(3,Math.min(100,b))}%"></b></div>`:""}</div></div>`;return`<div class="pggrid">
+    ${r("📖","收集的單字",e.length+" 個",`⭐ 已經記住 ${t} 個`,e.length?t/e.length*100:null)}
+    ${r("🔍","調查發現的字",g+" 個")}
+    ${r("👑","打敗的魔王",d+" / 10",a.swordAwake?"🗡️ 仙人掌之劍已覺醒（破關）":"",d*10)}
+    ${r("⭐","勇者等級","Lv "+(a.level||1),`🏅 稱號 ${i} 個`)}
+    ${r("📅","每日任務",o?`累積 ${o} 天`:"還沒開始")}
+    ${r("🏛️","神話之塔",l?`最高第 ${l} 層`:"破關後開放",`🃏 收藏卡 ${n} 張`,l?l/60*100:null)}
   </div>
   ${s?`<div class="pgsec">最近收進寶典的字</div><div class="pgws">${s}</div>`:""}
-  <p class="pgsmall">💡 可以請孩子挑幾個字念給你聽、說說意思，或用這些字造一個句子。</p>`}const PGP=()=>PG.pages||PG_PAGES;function openParentGuide(a){PG.page=Math.max(0,Math.min(PGP().length-1,a??PG.page));const e=PGP()[PG.page],t=PGP().length,d=!!PG.pages,g=o=>o.split(/[：（]/)[0],l=PGP().map((o,r)=>`<button class="pgtab ${r===PG.page?"on":""}" data-pg="${r}"><span class="pgti">${o.icon}</span><span>${o.tab||g(o.title)}</span></button>`).join("");openModal("pguide",PG.title||"👨‍👩‍👧 給家長的導讀",`<style>
+  <p class="pgsmall">💡 可以請孩子挑幾個字念給你聽、說說意思，或用這些字造一個句子。</p>`}const PGP=()=>PG.pages||PG_PAGES;function openParentGuide(a){PG.page=Math.max(0,Math.min(PGP().length-1,a??PG.page));const e=PGP()[PG.page],t=PGP().length,d=!!PG.pages,g=o=>o.split(/[：（]/)[0],l=PGP().map((o,i)=>`<button class="pgtab ${i===PG.page?"on":""}" data-pg="${i}"><span class="pgti">${o.icon}</span><span>${o.tab||g(o.title)}</span></button>`).join("");openModal("pguide",PG.title||"👨‍👩‍👧 給家長的導讀",`<style>
     /* 📖 家長導讀：皮革封面＋羊皮紙內頁的小冊子（12/10 美化） */
     #modal.pg{background:linear-gradient(160deg,#6b4423,#4a2c14 55%,#3a220f);border:3px solid #e8c878;box-shadow:0 0 0 3px #2a1608,inset 0 0 0 3px #8a5a2c,inset 0 0 40px rgba(0,0,0,.45),0 6px 0 3px rgba(0,0,0,.3);padding:10px 14px}
     #modal.pg2{background:linear-gradient(160deg,#1f5a6a,#14404f 55%,#0e2f3c);border-color:#bfe8e0;box-shadow:0 0 0 3px #08222c,inset 0 0 0 3px #2e7a86,inset 0 0 40px rgba(0,0,0,.45),0 6px 0 3px rgba(0,0,0,.3)}
@@ -105,6 +107,6 @@ const PG={page:0},PG_PAGES=[{icon:"📖",title:"寫給爸爸媽媽",html:()=>`
       <div class="pghd"><div class="pgmed">${e.icon}</div><div class="pgh">${e.title}</div><div class="pgno">第 ${PG.page+1} / ${t} 頁</div></div>
       <div class="pgbody">${e.html()}</div>
       <div class="pgnav"><button class="pgbtn" data-pg="${PG.page-1}" ${PG.page?"":"disabled"}>← 上一頁</button>
-        <div class="pgprog">${PGP().map((o,r)=>`<i class="${r===PG.page?"on":""}"></i>`).join("")}</div>
+        <div class="pgprog">${PGP().map((o,i)=>`<i class="${i===PG.page?"on":""}"></i>`).join("")}</div>
         ${PG.page<t-1?`<button class="pgbtn gold" data-pg="${PG.page+1}">下一頁 →</button>`:'<button class="pgbtn gold" data-pg="close">✔ 看完了</button>'}</div>
     </div></div>`),$("modal").classList.add("pg"),$("modal").classList.toggle("pg2",d);const n=document.getElementById("pgHero");if(n&&typeof drawHero=="function")try{const o=n.getContext("2d");o.imageSmoothingEnabled=!1,o.clearRect(0,0,64,64),drawHero(o,12,16,40/TILE,0,"down")}catch{}}document.addEventListener("click",a=>{const e=a.target.closest("[data-pg]");if(!(!e||modalKind!=="pguide")){if(a.preventDefault(),e.dataset.pg==="close"){$("modal").classList.remove("pg","pg2"),closeModal();return}SFX.select&&SFX.select(),openParentGuide(+e.dataset.pg)}}),document.addEventListener("keydown",a=>{modalKind==="pguide"&&(a.key==="ArrowRight"?(a.preventDefault(),a.stopPropagation(),openParentGuide(PG.page+1)):a.key==="ArrowLeft"?(a.preventDefault(),a.stopPropagation(),openParentGuide(PG.page-1)):a.key==="Escape"&&$("modal").classList.remove("pg","pg2"))},!0);{const a=$("btnMusic");if(a){a.style.gridColumn="",a.style.width="",a.style.justifySelf="";const e=document.createElement("button");e.className="pbtn small",e.id="btnGuide",e.textContent="👨‍👩‍👧 給家長的導讀",a.insertAdjacentElement("afterend",e),e.addEventListener("click",()=>{e.blur(),PG.pages=null,PG.title=null,openParentGuide(0)})}}{const a=closeModal,e=openModal;closeModal=function(){return $("modal").classList.remove("pg","pg2"),a.apply(this,arguments)},openModal=function(t){return t!=="pguide"&&$("modal").classList.remove("pg","pg2"),e.apply(this,arguments)}}
