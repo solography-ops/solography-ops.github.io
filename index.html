@@ -20,7 +20,20 @@
 <script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="booting">
+<!-- 🌵 12/18：讀取畫面（單一檔案很大，讀完之前先顯示這個；core/title2.js 準備好新標題、或整頁讀完時拿掉 booting，這裡就淡出）。頭像＝最原版的像素仙人掌勇者 -->
+<style>
+#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b0b14;color:#ffe9a0;font:700 18px "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;letter-spacing:2px;transition:opacity .45s}
+#boot img{width:144px;height:144px;border-radius:24px;border:4px solid #f0d890;box-shadow:0 0 0 4px #3b2840,0 10px 30px #000a;animation:bootHop 1s ease-in-out infinite}
+#boot .bar{width:200px;height:10px;border-radius:6px;background:#241c48;border:2px solid #f0d890;overflow:hidden}
+#boot .bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#5ad06a,#ffe24a);animation:bootSlide 1.3s ease-in-out infinite}
+#boot small{font-size:12px;color:#b8b0d8;letter-spacing:1px;font-weight:400}
+@keyframes bootHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes bootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+body:not(.booting) #boot{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#boot img,#boot .bar i{animation:none}}
+</style>
+<div id="boot"><img alt="仙人掌勇者" src="data:image/webp;base64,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"><div>仙人掌勇者大冒險</div><div class="bar"><i></i></div><small>讀取中，請稍等一下…</small></div>
 <div id="stage"><div id="wrap"><div id="inner">
   <canvas id="cv" width="640" height="480"></canvas>
 
@@ -101,6 +114,8 @@
 <script src="core/wordvoice.js"></script>
 <script src="core/hero.js"></script>
 <script src="core/hero2.js"></script>
+<script src="core/hero_clay_data.js"></script>
+<script src="core/hero_clay.js"></script>
 <script src="core/state.js"></script>
 <script src="core/save.js"></script>
 <script src="ch1/tiles.js"></script>
@@ -128,6 +143,8 @@
 <script src="ch2/seachart.js"></script>
 <script src="ch2/battlebg2.js"></script>
 <script src="ch1/battlebg1.js"></script>
+<script src="core/battlebg_clay_data.js"></script>
+<script src="core/battlebg_clay.js"></script>
 <script src="ch2/statue.js"></script>
 <script src="ch2/stage.js"></script>
 <script src="ch2/coral.js"></script>
@@ -143,6 +160,7 @@
 <script src="ch2/wreck.js"></script>
 <script src="ch2/objects2.js"></script>
 <script src="ch2/wreckhold.js"></script>
+<script src="ch2/full.js"></script>
 <script src="ch1/difficulty1.js"></script>
 <script src="ch1/booksearch1.js"></script>
 <script src="ch1/stars1.js"></script>
@@ -151,13 +169,25 @@
 <script src="ch1/walls1.js"></script>
 <script src="ch2/animals2.js"></script>
 <script src="ch1/monsters_hi.js"></script>
+<script src="ch1/monsters_clay_data.js"></script>
 <script src="ch1/monsters_img.js"></script>
 <script src="ch2/npcs2.js"></script>
+<script src="core/comp_clay_data.js"></script>
+<script src="core/comp_clay.js"></script>
 <script src="ch1/holiday.js"></script>
 <script src="ch2/voice.js"></script>
 <script src="core/iosaudio.js"></script>
 <script src="core/menu.js"></script>
 <script src="core/title_art.js"></script>
+<script src="core/title_clay.js"></script>
+<script src="core/portrait_clay.js"></script>
+<script src="core/rex_mask_clay.js"></script>
+<script src="core/portrait_npc.js"></script>
+<script src="core/npc_map_clay.js"></script>
+<script src="core/portrait_boss.js"></script>
 <script src="core/title2.js"></script>
+<script src="core/testpanel.js"></script>
+<script src="core/hero_battle_data.js"></script>
+<script src="core/battle_clay.js"></script>
 </body>
 </html>
