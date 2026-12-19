@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：葛立康 ｜ 勇者原畫：葛大路 ｜ © 2026 葛立康 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const wk=()=>(G.ch2.wreck||={gear:!1,fx:{},turtle:!1,chest:!1,captain:!1,gold:!1,clue:!1},G.ch2.wreck.fx||={},G.ch2.wreck),cap=e=>({n:"巴比船長",t:e,por:{boss:!0,name:"巴比船長"}});WORD_BANK.wreck=`
 pirate|n.|海盜|The pirate has a big hat.
 captain|n.|船長|The captain stands by the wheel.

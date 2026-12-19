@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：葛立康 ｜ 勇者原畫：葛大路 ｜ © 2026 葛立康 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const STAR_AT=[.6,.8,1];function regionTotal(t){return new Set((WORD_BANK[t]||[]).map(n=>n.word)).size}function regionGot(t){return[...new Set((WORD_BANK[t]||[]).map(e=>e.word))].filter(e=>G.book.includes(e)).length}function regionStars(t){const n=regionTotal(t);if(!n)return 0;const e=regionGot(t)/n;return STAR_AT.filter(o=>e>=o-1e-9).length}const starStr=t=>"🌟".repeat(t)+"☆".repeat(3-t);function starNext(t){const n=regionTotal(t),e=regionStars(t);return e>=3?null:Math.ceil(STAR_AT[e]*n)-regionGot(t)}let STAR_BUSY=!1;function starCheck(){if(!(STAR_BUSY||!G||!G.book||typeof isCh2=="function"&&isCh2())){STAR_BUSY=!0;try{G.rstars||={};for(const t of REGION_ORDER){const n=regionStars(t),e=G.rstars[t]||0;if(n>e){G.rstars[t]=n;const o=n-e;G.wild=(G.wild||0)+o;const r=REGIONS[t];setTimeout(()=>toast(`🌟 ${r.icon} ${r.name}　收集星 ${starStr(n)}
 收集了 ${Math.round(STAR_AT[n-1]*100)}% 的本區單字！★萬用字母 +${o}`+(n<3?`
 再收集 ${starNext(t)} 個字，就能拿下一顆星`:`

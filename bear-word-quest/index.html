@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Bear's Word Quest 熊熊的單字大冒險 ｜ 遊戲設計與製作：葛立康（仙人掌爸爸） ｜ 熊熊原畫：若涵 ｜ © 2026 葛立康 · CC BY-NC-ND 4.0 -->
-<meta name="author" content="葛立康">
+<!-- Bear's Word Quest 熊熊的單字大冒險 ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 熊熊原畫：熊熊公主 ｜ © 2026 仙人掌爸爸（Cactus Dad） · CC BY-NC-ND 4.0 -->
+<meta name="author" content="仙人掌爸爸">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -124,7 +124,7 @@ html,body{margin:0;height:100%;background:#2a1d14;overflow:hidden;font-family:"T
         <button class="btn blue" id="tMini" style="min-width:380px">🎮 Mini Games</button>
         <button class="btn gray" id="tFull" style="min-width:380px;font-size:28px">⛶ Full Screen</button>
       </div>
-      <div class="credit">Bear drawn by Ruohan · Game by Cactus Dad</div>
+      <div class="credit">Bear drawn by Bear Princess · Game by Cactus Dad</div>
     </div>
   </div>
   <div id="fx"></div>
@@ -360,7 +360,7 @@ function art(N, fn, opt={}){
 /* ---------- 角色與物品 ---------- */
 const ART = {};
 const eyes=(g,x1,x2,y,r=2)=>{ [x1,x2].forEach(x=>{ g.disc(x,y,r,g.K); g.px(x-1,y-1,'#ffffff'); }); };
-ART.bear = () => art(48, g=>{       // 若涵的黑熊：黑身體、白臉、胸前白色 V、一隻手舉起來
+ART.bear = () => art(48, g=>{       // 熊熊公主的黑熊：黑身體、白臉、胸前白色 V、一隻手舉起來
   const B='#34343e', W='#fbf8f2';
   g.disc(12,9,6,B); g.disc(36,9,6,B); g.disc(12,9,3,'#8a8a96'); g.disc(36,9,3,'#8a8a96');
   g.line(9,27,4,16,B,8); g.disc(4,15,4.5,B);                 // 舉起的左手

@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：葛立康 ｜ 勇者原畫：葛大路 ｜ © 2026 葛立康 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const CH2_DEMO_KEY=SAVE_KEY+"_ch2demo",isCh2=()=>!!(G&&G.ch2&&G.ch2.on),isDemo=()=>!!(isCh2()&&G.ch2.demo),CH2=CQ.ch2;WORD_BANK.harbor=`
 ship|n.|船|The ship is big.
 boat|n.|小船|We row the boat.

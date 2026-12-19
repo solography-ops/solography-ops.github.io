@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：葛立康 ｜ 勇者原畫：葛大路 ｜ © 2026 葛立康 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 (function(){const t=$("title");if(!t)return;document.title="仙人掌勇者大冒險 The Great Adventure of the Cactus King";const c=document.createElement("style");c.textContent=`
   #title{padding-top:30px}
   #title #t2logo{width:470px;margin-top:6px;filter:drop-shadow(0 3px 0 #0005);animation:t2float 4s ease-in-out infinite}
