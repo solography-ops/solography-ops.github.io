@@ -1,5 +1,5 @@
 /*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
-"use strict";const TILE=32,VIEW_W=640,VIEW_H=480,ZOOM=1.5,HERO_RES=48,HERO_NAME="仙人掌勇者",CREDIT_FOOT='<div class="dim" style="margin-top:10px;padding-top:6px;border-top:1px solid #fff3;font-size:11px;text-align:center">🌵 遊戲設計與製作：仙人掌爸爸　｜　🎨 勇者原畫：仙人掌國王（7歲）<br>© 2026 仙人掌爸爸（Cactus Dad） 版權所有・僅供個人與教學使用，請勿轉載、修改或商業使用（CC BY-NC-ND 4.0）</div>',GAME_VERSION="24.23",GAME_BUILD="12/20a",SAVE_KEY="cactusRPG_save_v1",HERO_KEY="cactusRPG_hero_v1",TEST_KEY="cactusRPG_test_v1",WORD_BANK_TEXT={castle:`
+"use strict";const TILE=32,VIEW_W=640,VIEW_H=480,ZOOM=1.5,HERO_RES=48,HERO_NAME="仙人掌勇者",CREDIT_FOOT='<div class="dim" style="margin-top:10px;padding-top:6px;border-top:1px solid #fff3;font-size:11px;text-align:center">🌵 遊戲設計與製作：仙人掌爸爸　｜　🎨 勇者原畫：仙人掌國王（7歲）<br>© 2026 仙人掌爸爸（Cactus Dad） 版權所有・僅供個人與教學使用，請勿轉載、修改或商業使用（CC BY-NC-ND 4.0）</div>',GAME_VERSION="24.24",GAME_BUILD="12/21a",SAVE_KEY="cactusRPG_save_v1",HERO_KEY="cactusRPG_hero_v1",TEST_KEY="cactusRPG_test_v1",WORD_BANK_TEXT={castle:`
 sword|n.|劍|The king has a big ____.
 shield|n.|盾牌|I hold a ____ to stop the arrows.
 magic|n.|魔法|The wizard uses ____.
