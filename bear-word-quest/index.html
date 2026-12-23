@@ -120,6 +120,7 @@ html,body{margin:0;height:100%;background:#2a1d14;overflow:hidden;font-family:"T
       <p class="logo">BEAR'S<br>WORD QUEST</p>
       <div style="display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:18px">
         <button class="btn" id="tContinue" style="min-width:380px">▶ Continue</button>
+        <button class="btn" id="tChap" style="min-width:380px;background:#ffb347">📜 Chapters</button>
         <button class="btn green" id="tNew" style="min-width:380px">★ New Game</button>
         <button class="btn blue" id="tMini" style="min-width:380px">🎮 Mini Games</button>
         <button class="btn gray" id="tFull" style="min-width:380px;font-size:28px">⛶ Full Screen</button>
@@ -3029,7 +3030,7 @@ let TITLE_BG=null;
 function showTitle(){
   if(!TITLE_BG){ TITLE_BG=makeTitleBG(); $('title').style.backgroundImage=`url(${TITLE_BG})`; }
   stopSpeak(); busy=true; $('dlg').style.display='none'; $('pz').style.display='none'; const t=$('title'); t.style.display='flex';
-  const has=loadSave(); $('tContinue').style.display = has ? '' : 'none';
+  const has=loadSave(); $('tContinue').style.display = has ? '' : 'none'; $('tChap').style.display = has ? '' : 'none';
   $('tNew').textContent = has ? '★ New Game' : '▶ Start';
 }
 async function startGame(fresh){
@@ -3039,7 +3040,41 @@ async function startGame(fresh){
   await checkAllWords();   // 上次拼完最後一個字就離開了 → 補上開門／讓路
   if(!S.flags.introDone){ await wait(400); await talk([['bear','Hello! I am Bear. Let\'s go on a word quest!']]); await interact(objs.find(o=>o.id==='owl')); }
 }
+
+/* ---------- 選關：只開放玩過的章節 ---------- */
+const CH_ICON={1:'crow',2:'ccrab',3:'yeti',4:'tbird',5:'pbee',6:'tjelly',7:'mape',8:'raccoon',9:'obot'};
+function curChapter(sv){ return (sv && SCREENS[sv.screen] && SCREENS[sv.screen].ch) || 1; }
+function chapterUnlocked(sv,n){ if(n===1) return true; if(!sv) return false; return !!sv.flags['ch'+(n-1)+'clear'] || curChapter(sv)>=n; }
+function resetChapter(n){   // 重玩已破關的章節：把這一章的字、門和魔王都還原
+  const flags=new Set();
+  const grab=o=>{ if(!o||typeof o!=='object') return; for(const k in o){ const v=o[k]; if(typeof v==='function') continue; if(['flag','showIf','gateFlag'].includes(k) && typeof v==='string') flags.add(v); else if(v&&typeof v==='object') grab(v); } };
+  for(const id in SCREENS){ if(SCREENS[id].ch!==n) continue; grab(SCREENS[id]); delete S.flags['seen_'+id];
+    (OBJS[id]||[]).forEach(o=>{ grab(o); delete S.done[o.id]; if(o.boss) o.boss.words.forEach((w,i)=>delete S.done[o.boss.key+'_'+i]); }); }
+  flags.forEach(f=>delete S.flags[f]); }
+function showChapterMenu(){
+  SFX.tap(); const sv=loadSave(); const ov=document.createElement('div'); ov.className='overlay'; ov.style.zIndex=85;
+  ov.innerHTML=`<div class="dark" style="padding:26px 40px;position:relative"><div class="close" style="background:#fffdf5">✕</div>
+    <div style="font-size:46px;font-weight:900;color:#ffd23a;text-align:center;margin-bottom:18px">CHAPTERS</div><div class="cm" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"></div></div>`;
+  const cm=ov.querySelector('.cm');
+  for(let n=1;n<=9;n++){ const open=chapterUnlocked(sv,n), done=sv&&sv.flags['ch'+n+'clear'];
+    const b=document.createElement('button'); b.className='btn'+(open?'':' gray'); b.dataset.chap=n;
+    b.style.cssText='display:flex;align-items:center;gap:10px;width:330px;min-height:110px;text-align:left;padding:6px 12px;font-size:20px;line-height:1.15'+(open?'':';opacity:.55');
+    const ic=open?px(SPR[CH_ICON[n]],80):document.createElement('div'); if(!open){ ic.textContent='🔒'; ic.style.cssText='font-size:52px;width:80px;text-align:center'; } ic.style.flex='none'; b.appendChild(ic);
+    const tx=document.createElement('div'); tx.innerHTML=`<div style="font-size:24px;font-weight:900">Chapter ${n}${done?' <span style="color:#e0a800">★</span>':''}</div><div style="font-size:18px">${open?CHAPTERS[n].title:'???'}</div>`; b.appendChild(tx);
+    b.onclick=()=>{ if(!open){ SFX.bad(); mgShake(b); return; } SFX.tap(); ov.remove(); playChapter(n); };
+    cm.appendChild(b); }
+  ov.querySelector('.close').onclick=()=>{ SFX.tap(); ov.remove(); };
+  stage.appendChild(ov);
+}
+async function playChapter(n){
+  $('title').style.display='none'; document.querySelectorAll('.overlay').forEach(o=>{ if(!['pz','book'].includes(o.id)) o.remove(); });
+  S=loadSave()||NEW_SAVE(); delete S.pendingClear;
+  if(curChapter(S)===n && !S.flags['ch'+n+'clear']){ save(); return startGame(false); }   // 正在玩的這一章 → 從上次的地方繼續
+  if(S.flags['ch'+n+'clear']) resetChapter(n);
+  S.flags.introDone=true; save(); await startChapter(n);
+}
 $('tMini').onclick=showMiniMenu;
+$('tChap').onclick=showChapterMenu;
 $('tContinue').onclick=()=>{ SFX.tap(); startGame(false); };
 $('tNew').onclick=()=>{ SFX.tap(); if(loadSave() && !confirmNew()) return; startGame(true); };
 function confirmNew(){ return true; }    // 試玩版：直接重來（之後可以加家長確認）
