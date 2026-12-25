@@ -1,0 +1,2 @@
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+Object.assign(CLAY_MAP.pic,{bigknight:[50,104,106,130,"#lz/clay_chess/0"],flowerbed:[60,44,121,65,"#lz/clay_chess/1"],kingstatue:[41,117,93,137,"#lz/clay_chess/2"],pawnb:[41,76,88,98,"#lz/clay_chess/3"],pawnw:[28,76,75,92,"#lz/clay_chess/4"]}),CLAY_MAP.chess={ground:"#lz/clay_chess/5",obj:{bigknight:"bigknight",flowerbed:"flowerbed",kingstatue:"kingstatue",pawnb:"pawnb",pawnw:"pawnw"}};

@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="仙人掌勇者">
 <meta name="theme-color" content="#1a1440">
-<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) addEventListener('lazydone', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="booting">
@@ -104,6 +104,10 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <input type="file" id="fileIn" accept="image/*" style="display:none">
 <input type="file" id="saveIn" accept=".json,application/json" style="display:none">
 
+<script>(()=>{const O=["faces", "mon0", "boss", "mask", "map", "sail", "monsters", "battle", "hero", "tower", "worry", "twin", "turtle", "slow", "daily"],V={"faces":"53c7c49c","mon0":"25ed1f72","boss":"27ff5f75","mask":"888e7b96","map":"21ac60a3","sail":"d75ab83e","monsters":"87d3397e","battle":"d96e02c6","hero":"00a3fd2e","tower":"ee2360d4","worry":"cddacd14","twin":"04f0480b","turtle":"e68a5274","slow":"4d6a1fa3","daily":"02eb51b7","clay_amazon":"1186c894","clay_candy":"f844bede","clay_castle":"90ab9b75","clay_castlex":"fb958f6f","clay_chess":"ea4f1b11","clay_common":"0d3db963","clay_coral":"deeccb00","clay_egypt":"836b43c8","clay_farm":"ec0608ea","clay_ghost":"32996744","clay_harbor":"28f857b0","clay_ice":"42b30f01","clay_mangrove":"166dac3e","clay_sakura":"141afcdc","clay_toy":"6b96ea8b","clay_turtle":"0edb02cd","clay_wreck":"c5941617","clay_wreckhold":"a3466592","clay_minibeach":"a22ecfbb","clay_miniturtle":"923a26bd"},D={},W={},P={},d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+const load=n=>P[n]||(P[n]=(async()=>{for(let k=0;k<4;k++){try{const r=await fetch('pack/'+n+'.json?v='+V[n]);if(r.ok){D[n]=await r.json();for(const [im,i] of W[n]||[])if(im._lz==='#lz/'+n+'/'+i)d.set.call(im,D[n][i]);W[n]=null;return}}catch(e){}await new Promise(r=>setTimeout(r,1500*(k+1)))}P[n]=null})());
+Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:true,get(){return d.get.call(this)},set(v){v=String(v);if(v.slice(0,4)!=='#lz/'){this._lz=null;return d.set.call(this,v)}const [,n,i]=v.split('/');this._lz=v;if(D[n])return d.set.call(this,D[n][i]);(W[n]=W[n]||[]).push([this,i]);if(started)load(n)}});
+let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;for(const n of Object.keys(W))if(!O.includes(n))load(n);for(const n of O)await load(n);dispatchEvent(new Event('lazydone'));await new Promise(r=>setTimeout(r,8000));const c2=/^clay_(harbor|coral|wreck|wreckhold|mangrove|turtle|minibeach|miniturtle)$/;for(const n in V)if(n.startsWith('clay_')&&n!=='clay_castlex'&&(!c2.test(n)||typeof G!=='undefined'&&G&&G.ch2))await load(n)},60));window.LAZY={D,load}})();</script>
 <script src="core/hooks.js"></script>
 <script src="core/words.js"></script>
 <script src="core/wordpos.js"></script>
@@ -136,6 +140,8 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <script src="ch1/persia_data.js"></script>
 <script src="ch1/tower_persia.js"></script>
 <script src="ch1/guide.js"></script>
+<script src="core/daily_chest_data.js"></script>
+<script src="core/daily_chest.js"></script>
 <script src="core/cards.js"></script>
 <script src="ch1/decor.js"></script>
 <script src="ch1/ground2.js"></script>
@@ -143,7 +149,9 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <script src="ch2/art.js"></script>
 <script src="ch2/demo.js"></script>
 <script src="ch2/compass.js"></script>
+<script src="ch2/worry_data.js"></script>
 <script src="ch2/sea.js"></script>
+<script src="ch2/clay_sea_data.js"></script>
 <script src="ch2/seachart.js"></script>
 <script src="ch2/battlebg2.js"></script>
 <script src="ch1/battlebg1.js"></script>
@@ -173,6 +181,7 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <script src="ch2/sail.js"></script>
 <script src="ch2/memoryshell.js"></script>
 <script src="ch1/difficulty1.js"></script>
+<script src="ch2/shells.js"></script>
 <script src="ch1/booksearch1.js"></script>
 <script src="ch1/stars1.js"></script>
 <script src="ch1/worldmap_art.js"></script>
@@ -181,13 +190,56 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <script src="ch2/animals2.js"></script>
 <script src="ch1/monsters_hi.js"></script>
 <script src="ch1/monsters_clay_data.js"></script>
+<script src="ch2/mist_clay_data.js"></script>
 <script src="ch1/monsters_img.js"></script>
 <script src="ch2/npcs2.js"></script>
 <script src="core/comp_clay_data.js"></script>
 <script src="core/comp_clay.js"></script>
 <script src="ch2/rheawalk.js"></script>
+<script src="ch2/turtlescenes_data.js"></script>
+<script src="ch2/turtle.js"></script>
+<script src="ch2/turtlebook.js"></script>
+<script src="ch2/training.js"></script>
+<script src="ch2/pals.js"></script>
+<script src="core/review.js"></script>
+<script src="ch1/clay_common.js"></script>
+<script src="ch1/clay_castle.js"></script>
+<script src="ch1/clay_castlex.js"></script>
+<script src="ch1/clay_farm.js"></script>
+<script src="ch1/clay_amazon.js"></script>
+<script src="ch1/clay_ghost.js"></script>
+<script src="ch1/clay_egypt.js"></script>
+<script src="ch1/clay_ice.js"></script>
+<script src="ch1/clay_candy.js"></script>
+<script src="ch1/clay_toy.js"></script>
+<script src="ch1/clay_sakura.js"></script>
+<script src="ch1/clay_chess.js"></script>
+<script src="ch1/clay_harbor.js"></script>
+<script src="ch1/clay_coral.js"></script>
+<script src="ch1/clay_wreck.js"></script>
+<script src="ch1/clay_wreckhold.js"></script>
+<script src="ch1/clay_mangrove.js"></script>
+<script src="ch1/clay_turtle.js"></script>
+<script src="ch1/clay_map.js"></script>
+<script src="ch2/wordrain.js"></script>
+<script src="ch2/pairs.js"></script>
+<script src="ch2/treechat.js"></script>
+<script src="ch2/turtlestories_data.js"></script>
+<script src="ch2/slowstory.js"></script>
+<script src="ch2/afterumi.js"></script>
+<script src="ch2/recap.js"></script>
 <script src="ch1/holiday.js"></script>
 <script src="ch2/voice.js"></script>
+<script src="ch2/decktime_data.js"></script>
+<script src="ch2/decktime.js"></script>
+<script src="ch2/mist_shield.js"></script>
+<script src="ch2/mist.js"></script>
+<script src="ch2/release_stop.js"></script>
+<script src="ch2/clay2.js"></script>
+<script src="ch2/mini_beach_data.js"></script>
+<script src="ch2/mini_turtle_data.js"></script>
+<script src="ch2/mini_canal.js"></script>
+<script src="ch2/mini_straw.js"></script>
 <script src="core/iosaudio.js"></script>
 <script src="core/menu.js"></script>
 <script src="core/title_art.js"></script>
