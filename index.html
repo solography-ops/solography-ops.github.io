@@ -104,10 +104,10 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <input type="file" id="fileIn" accept="image/*" style="display:none">
 <input type="file" id="saveIn" accept=".json,application/json" style="display:none">
 
-<script>(()=>{const O=["faces", "mon0", "boss", "mask", "map", "sail", "monsters", "battle", "hero", "tower", "worry", "twin", "turtle", "slow", "daily"],V={"faces":"53c7c49c","mon0":"25ed1f72","boss":"27ff5f75","mask":"888e7b96","map":"21ac60a3","sail":"d75ab83e","monsters":"87d3397e","battle":"d96e02c6","hero":"00a3fd2e","tower":"ee2360d4","worry":"cddacd14","twin":"04f0480b","turtle":"e68a5274","slow":"4d6a1fa3","daily":"02eb51b7","clay_amazon":"1186c894","clay_candy":"f844bede","clay_castle":"90ab9b75","clay_castlex":"fb958f6f","clay_chess":"ea4f1b11","clay_common":"0d3db963","clay_coral":"deeccb00","clay_egypt":"836b43c8","clay_farm":"ec0608ea","clay_ghost":"32996744","clay_harbor":"28f857b0","clay_ice":"42b30f01","clay_mangrove":"166dac3e","clay_sakura":"141afcdc","clay_toy":"6b96ea8b","clay_turtle":"0edb02cd","clay_wreck":"c5941617","clay_wreckhold":"a3466592","clay_minibeach":"a22ecfbb","clay_miniturtle":"923a26bd"},D={},W={},P={},d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+<script>(()=>{const O=["faces", "mon0", "boss", "mask", "map", "sail", "monsters", "battle", "hero", "tower", "worry", "twin", "turtle", "slow", "daily"],V={"faces":"53c7c49c","mon0":"25ed1f72","boss":"27ff5f75","mask":"888e7b96","map":"21ac60a3","sail":"d75ab83e","monsters":"87d3397e","battle":"d96e02c6","hero":"00a3fd2e","tower":"ee2360d4","worry":"cddacd14","twin":"04f0480b","turtle":"e68a5274","slow":"4d6a1fa3","daily":"02eb51b7","clay_amazon":"1186c894","clay_candy":"f844bede","clay_castle":"90ab9b75","clay_castlex":"fb958f6f","clay_chess":"ea4f1b11","clay_common":"0d3db963","clay_coral":"deeccb00","clay_egypt":"836b43c8","clay_farm":"ec0608ea","clay_ghost":"32996744","clay_harbor":"28f857b0","clay_ice":"42b30f01","clay_mangrove":"166dac3e","clay_sakura":"141afcdc","clay_toy":"6b96ea8b","clay_turtle":"0edb02cd","clay_wreck":"c5941617","clay_wreckhold":"a3466592","clay_minibeach":"a22ecfbb","clay_miniturtle":"923a26bd","clay_sea":"ce69f004"},D={},W={},P={},d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
 const load=n=>P[n]||(P[n]=(async()=>{for(let k=0;k<4;k++){try{const r=await fetch('pack/'+n+'.json?v='+V[n]);if(r.ok){D[n]=await r.json();for(const [im,i] of W[n]||[])if(im._lz==='#lz/'+n+'/'+i)d.set.call(im,D[n][i]);W[n]=null;return}}catch(e){}await new Promise(r=>setTimeout(r,1500*(k+1)))}P[n]=null})());
 Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:true,get(){return d.get.call(this)},set(v){v=String(v);if(v.slice(0,4)!=='#lz/'){this._lz=null;return d.set.call(this,v)}const [,n,i]=v.split('/');this._lz=v;if(D[n])return d.set.call(this,D[n][i]);(W[n]=W[n]||[]).push([this,i]);if(started)load(n)}});
-let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;for(const n of Object.keys(W))if(!O.includes(n))load(n);for(const n of O)await load(n);dispatchEvent(new Event('lazydone'));await new Promise(r=>setTimeout(r,8000));const c2=/^clay_(harbor|coral|wreck|wreckhold|mangrove|turtle|minibeach|miniturtle)$/;for(const n in V)if(n.startsWith('clay_')&&n!=='clay_castlex'&&(!c2.test(n)||typeof G!=='undefined'&&G&&G.ch2))await load(n)},60));window.LAZY={D,load}})();</script>
+let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;for(const n of Object.keys(W))if(!O.includes(n))load(n);for(const n of O)await load(n);dispatchEvent(new Event('lazydone'));await new Promise(r=>setTimeout(r,8000));const c2=/^clay_(harbor|coral|wreck|wreckhold|mangrove|turtle|minibeach|miniturtle|sea)$/;for(const n in V)if(n.startsWith('clay_')&&n!=='clay_castlex'&&(!c2.test(n)||typeof G!=='undefined'&&G&&G.ch2))await load(n)},60));window.LAZY={D,load}})();</script>
 <script src="core/hooks.js"></script>
 <script src="core/words.js"></script>
 <script src="core/wordpos.js"></script>
@@ -234,6 +234,11 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch2/decktime.js"></script>
 <script src="ch2/mist_shield.js"></script>
 <script src="ch2/mist.js"></script>
+<script src="ch2/mist_song_data.js"></script>
+<script src="ch2/mist_songs.js"></script>
+<script src="ch2/mist_gate1.js"></script>
+<script src="ch2/mist_lamp_data.js"></script>
+<script src="ch2/mist_area2.js"></script>
 <script src="ch2/release_stop.js"></script>
 <script src="ch2/clay2.js"></script>
 <script src="ch2/mini_beach_data.js"></script>
