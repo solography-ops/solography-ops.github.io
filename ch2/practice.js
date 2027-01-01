@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const PR_ISLANDS=["coral","mangrove","turtle"],PR_NAME={coral:"珊瑚島",mangrove:"雙生樹之島",turtle:"龜爺爺的島"};let prGift=(t,n)=>"",prReadyMsg=(t,n)=>"";function prStars(t){return regionStars(t)}function prNeed(t){const n=regionTotal(t),o=prStars(t);return o>=3?0:Math.ceil(STAR_AT[o]*n)-regionGot(t)}let PR_BUSY=!1;function prCheck(){if(!(PR_BUSY||!G||!G.ch2||!G.book)){PR_BUSY=!0;try{const t=G.ch2.istars||={};let n=0;for(const o of PR_ISLANDS){const r=prStars(o),e=t[o]||0;if(r<=e)continue;t[o]=r,G.wild=(G.wild||0)+(r-e);const i=prNeed(o),a=o!=="turtle"?Array.from({length:r-e},(l,c)=>prGift(o,e+1+c)).filter(Boolean).join(`
 `)+`
 `:r===1?`⛵ 得到新的船帆圖樣：海龜！（背包裡可以換）

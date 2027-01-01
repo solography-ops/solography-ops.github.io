@@ -1,2 +1,2 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const PORTRAIT_BOSS_SRC={"boss:人類軍團長":"#lz/boss/0","boss:稻草人大王":"#lz/boss/1","boss:叢林巨蟒王":"#lz/boss/2","boss:吸血鬼伯爵":"#lz/boss/3","boss:法老王木乃伊":"#lz/boss/4","boss:雪怪大王":"#lz/boss/5","boss:棉花糖女巫":"#lz/boss/6","boss:大機器人鐵鐵":"#lz/boss/7","boss:九尾狐":"#lz/boss/8","boss:黑暗皇后":"#lz/boss/9","boss:黑暗皇后@friend":"#lz/boss/10","boss:巴比船長":"#lz/boss/11"};

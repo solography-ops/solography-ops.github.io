@@ -1,2 +1,2 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const REX_MASK_CLAY_SRC={por:"#lz/mask/0",big_mask:"#lz/mask/1",big_face:"#lz/mask/2",map:"#lz/mask/3"};typeof PORTRAIT_CLAY_SRC<"u"&&(PORTRAIT_CLAY_SRC.rex_mask=REX_MASK_CLAY_SRC.por);const REX_MASK_CLAY={};for(const A of["big_mask","big_face","map"]){const v=new Image;v.src=REX_MASK_CLAY_SRC[A],REX_MASK_CLAY[A]=v}function rexMaskClay(A){const v=REX_MASK_CLAY[A];return v&&v.complete&&v.naturalWidth?v:null}

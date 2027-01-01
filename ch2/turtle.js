@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const gt=()=>!G||!G.ch2?{lk:{}}:(G.ch2.gt||={},G.ch2.gt.lk||={},G.ch2.gt),gtName=()=>typeof G<"u"&&G&&G.ch2&&G.ch2.gt&&G.ch2.gt.done?"龜爺爺的島":"？？？",gtFace=t=>({boss:!0,name:t,gt:1}),qq=t=>({n:"？？？",t,por:gtFace("憤怒的黑影")}),gtl=(t,a="生氣")=>({n:"老巨龜",t,por:gtFace("老巨龜"+a)}),lhk=t=>({n:"燈塔看守者",t});{const t={},a=drawPortrait;drawPortrait=function(e){const r=e&&e.gt&&MON_CLAY_SRC[e.name]&&MON_CLAY_SRC[e.name].b;if(!r)return a(e);const s=t[e.name]||=Object.assign(new Image,{src:r}),o=()=>{const i=$("dpor");i.width=i.height=192,i.classList.add("clay");const g=i.getContext("2d");g.fillStyle="#e9dfc8",g.fillRect(0,0,192,192),g.imageSmoothingEnabled=!0,g.imageSmoothingQuality="high",g.drawImage(s,0,0,192,192)};s.complete&&s.naturalWidth?o():s.onload=()=>{DLG&&(DLG.lastPor=null,drawDialog())}}}WORD_BANK.turtle=`
 paradise|n.|天堂|This island was a paradise.
 trash|n.|垃圾|Put the trash in the bin.

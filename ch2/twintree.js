@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const tw=()=>G.ch2?(G.ch2.twin||={},G.ch2.twin.mk||={},G.ch2.twin.fx||={},G.ch2.twin):{mk:{},fx:{}},mgSay=(t,e)=>({n:t,t:e,por:{boss:!0,name:t}}),skp=t=>mgSay("彈塗魚",t),lcr=t=>mgSay("小招潮蟹",t),bil=t=>mgSay("黑面琵鷺",t),grd=t=>({n:"招潮蟹守護者",t,por:{boss:!0,name:tw().wait?"招潮蟹守護者笑":"招潮蟹守護者"}});WORD_BANK.mangrove=`
 mist|n.|薄霧|White mist floats over the water.
 morning|n.|早晨|Good morning, little crabs!

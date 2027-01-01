@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const HOLIDAY=(()=>{const e={xmas:{name:"耶誕節",icon:"🎄",on:(c,m)=>c===12||c===1&&m<=6}};let o=null;try{const c=new URLSearchParams(location.search).get("holiday");if(c)o=c==="none"?null:c;else{const m=new Date,w=m.getMonth()+1,g=m.getDate();for(const d in e)if(e[d].on(w,g)){o=d;break}}}catch{}return{LIST:e,cur:()=>o,is:c=>o===c}})();WORD_BANK.xmas=`
 star|n.|星星|⭐|I see a star.
 bell|n.|鈴鐺|🔔|The bell goes ding-dong.

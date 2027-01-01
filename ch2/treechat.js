@@ -1,4 +1,4 @@
-/*! 仙人掌勇者 Cactus Quest ABC ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
+/*! 仙人掌勇者 Cactus Quest ABC ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有 ｜ CC BY-NC-ND 4.0 */
 const L_=e=>e.trim().split(`
 `).map(t=>{const[n,r,i,p]=t.split("|");return{en:n,zh:r,re:i,rz:p}}),TC_MOOD={q:"Hi! You came! How do you feel today?",qz:"嗨！你來了！你今天覺得怎麼樣？",f:[["I","feel"],["I","am"]],adv:"very",no:["great","okay"],and:1,o:L_(`
 happy|開心|Yay! Me, too!|耶！我也是！

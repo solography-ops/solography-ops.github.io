@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<!-- 仙人掌勇者大冒險 The Great Adventure of the Cactus King ｜ 遊戲設計與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有。授權：CC BY-NC-ND 4.0（請標示作者、不可商業使用、不可修改）。 -->
+<!-- 仙人掌勇者大冒險 The Great Adventure of the Cactus King ｜ 企劃與製作：仙人掌爸爸 ｜ 勇者原畫：仙人掌國王（7歲） ｜ 程式・美術・音樂・配音：AI 協助製作 ｜ © 2026 仙人掌爸爸（Cactus Dad） 版權所有。授權：CC BY-NC-ND 4.0（請標示作者、不可商業使用、不可修改）。 -->
 <meta name="author" content="仙人掌爸爸">
 <meta name="copyright" content="© 2026 仙人掌爸爸（Cactus Dad） 版權所有 · CC BY-NC-ND 4.0">
 <meta name="darkreader-lock">
@@ -87,7 +87,7 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
       <button class="pbtn small" id="btnImport">📂 讀取存檔（檔案／引繼碼）</button>
       <button class="pbtn small musBtn" id="btnMusic" style="grid-column:1/3;justify-self:center;width:50%">🎵 音樂(M)</button>
     </div>
-    <div class="tip">方向鍵 / WASD 移動　空白鍵 / Enter 對話・調查　B 背包　K 寶典　J 任務　T 傳送<br>戰鬥時用鍵盤打字或點字母拼出英文單字攻擊！母音 A E I O U 無限使用，子音用完要靠打怪、寶箱補充</div>
+    <div class="tip">方向鍵 / WASD 移動　空白鍵 / Enter 對話・調查　B 背包　C 卡片　K 寶典　J 任務　T 傳送<br>戰鬥時用鍵盤打字或點字母拼出英文單字攻擊！母音 A E I O U 無限使用，子音用完要靠打怪、寶箱補充</div>
   </div>
 
   <div id="banner"></div>
@@ -104,10 +104,10 @@ body:not(.booting) #boot{opacity:0;pointer-events:none}
 <input type="file" id="fileIn" accept="image/*" style="display:none">
 <input type="file" id="saveIn" accept=".json,application/json" style="display:none">
 
-<script>(()=>{const O=["faces", "mon0", "boss", "mask", "map", "sail", "monsters", "battle", "hero", "tower", "worry", "twin", "turtle", "slow", "canopy", "mistsc", "daily"],V={"faces":"53c7c49c","mon0":"25ed1f72","boss":"27ff5f75","mask":"888e7b96","map":"21ac60a3","sail":"d75ab83e","monsters":"87d3397e","battle":"d96e02c6","hero":"879ea529","tower":"ee2360d4","worry":"cddacd14","twin":"04f0480b","turtle":"e68a5274","slow":"4d6a1fa3","canopy":"12ca6728","mistsc":"4ee3f6f9","daily":"02eb51b7","clay_amazon":"1186c894","clay_candy":"f844bede","clay_castle":"90ab9b75","clay_castlex":"fb958f6f","clay_chess":"ea4f1b11","clay_common":"0d3db963","clay_coral":"deeccb00","clay_egypt":"836b43c8","clay_farm":"ec0608ea","clay_ghost":"32996744","clay_harbor":"28f857b0","clay_ice":"42b30f01","clay_mangrove":"166dac3e","clay_sakura":"141afcdc","clay_toy":"6b96ea8b","clay_turtle":"0edb02cd","clay_wreck":"c5941617","clay_wreckhold":"a3466592","clay_minibeach":"a22ecfbb","clay_miniturtle":"923a26bd","clay_sea":"ce69f004"},D={},W={},P={},d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+<script>(()=>{const O=["faces", "mon0", "boss", "mask", "map", "sail", "monsters", "battle", "hero", "tower", "worry", "twin", "turtle", "slow", "canopy", "mistsc", "forestsc", "daily"],V={"faces":"53c7c49c","mon0":"25ed1f72","boss":"27ff5f75","mask":"888e7b96","map":"21ac60a3","sail":"d75ab83e","monsters":"fea40ce8","battle":"d96e02c6","hero":"879ea529","tower":"58e9bf8b","worry":"cddacd14","twin":"04f0480b","turtle":"e68a5274","slow":"4d6a1fa3","canopy":"12ca6728","mistsc":"4ee3f6f9","forestsc":"3f0027e7","daily":"02eb51b7","clay_amazon":"1186c894","clay_candy":"f844bede","clay_castle":"90ab9b75","clay_castlex":"fb958f6f","clay_chess":"ea4f1b11","clay_common":"0d3db963","clay_coral":"deeccb00","clay_egypt":"836b43c8","clay_farm":"ec0608ea","clay_forest":"1ca8cb76","clay_ghost":"32996744","clay_harbor":"28f857b0","clay_ice":"42b30f01","clay_mangrove":"166dac3e","clay_sakura":"141afcdc","clay_toy":"6b96ea8b","clay_turtle":"0edb02cd","clay_wreck":"c5941617","clay_wreckhold":"a3466592","clay_minibeach":"a22ecfbb","clay_miniturtle":"923a26bd","clay_sea":"ce69f004"},D={},W={},P={},d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
 const load=n=>P[n]||(P[n]=(async()=>{for(let k=0;k<4;k++){try{const r=await fetch('pack/'+n+'.json?v='+V[n]);if(r.ok){D[n]=await r.json();for(const [im,i] of W[n]||[])if(im._lz==='#lz/'+n+'/'+i)d.set.call(im,D[n][i]);W[n]=null;return}}catch(e){}await new Promise(r=>setTimeout(r,1500*(k+1)))}P[n]=null})());
 Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:true,get(){return d.get.call(this)},set(v){v=String(v);if(v.slice(0,4)!=='#lz/'){this._lz=null;return d.set.call(this,v)}const [,n,i]=v.split('/');this._lz=v;if(D[n])return d.set.call(this,D[n][i]);(W[n]=W[n]||[]).push([this,i]);if(started)load(n)}});
-let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;for(const n of Object.keys(W))if(!O.includes(n))load(n);for(const n of O)await load(n);dispatchEvent(new Event('lazydone'));await new Promise(r=>setTimeout(r,8000));const c2=/^clay_(harbor|coral|wreck|wreckhold|mangrove|turtle|minibeach|miniturtle|sea)$/;for(const n in V)if(n.startsWith('clay_')&&n!=='clay_castlex'&&(!c2.test(n)||typeof G!=='undefined'&&G&&G.ch2))await load(n)},60));window.LAZY={D,load}})();</script>
+let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;for(const n of Object.keys(W))if(!O.includes(n))load(n);for(const n of O)await load(n);dispatchEvent(new Event('lazydone'));await new Promise(r=>setTimeout(r,8000));const c2=/^clay_(harbor|coral|wreck|wreckhold|mangrove|turtle|forest|minibeach|miniturtle|sea)$/;for(const n in V)if(n.startsWith('clay_')&&n!=='clay_castlex'&&(!c2.test(n)||typeof G!=='undefined'&&G&&G.ch2))await load(n)},60));window.LAZY={D,load}})();</script>
 <script src="core/hooks.js"></script>
 <script src="core/words.js"></script>
 <script src="core/wordpos.js"></script>
@@ -139,10 +139,18 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch1/tower_bg_data.js"></script>
 <script src="ch1/persia_data.js"></script>
 <script src="ch1/tower_persia.js"></script>
+<script src="ch1/tower_items.js"></script>
+<script src="ch1/slavic_data.js"></script>
+<script src="ch1/slavic_props_data.js"></script>
+<script src="ch1/tower_slavic.js"></script>
 <script src="ch1/guide.js"></script>
 <script src="core/daily_chest_data.js"></script>
 <script src="core/daily_chest.js"></script>
+<script src="core/cards_moves.js"></script>
 <script src="core/cards.js"></script>
+<script src="core/card_stories_data.js"></script>
+<script src="core/card_stories.js"></script>
+<script src="core/packs.js"></script>
 <script src="ch1/decor.js"></script>
 <script src="ch1/ground2.js"></script>
 <script src="core/main.js"></script>
@@ -168,7 +176,10 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch2/storyink.js"></script>
 <script src="ch2/shield.js"></script>
 <script src="ch2/harbor.js"></script>
+<script src="ch2/marco_data.js"></script>
+<script src="ch2/marco.js"></script>
 <script src="ch2/combo.js"></script>
+<script src="ch2/emo_clay_data.js"></script>
 <script src="ch2/book.js"></script>
 <script src="ch2/wreck.js"></script>
 <script src="ch2/objects2.js"></script>
@@ -194,6 +205,7 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch2/mist_clay_data.js"></script>
 <script src="ch2/mist_kraken_mon.js"></script>
 <script src="ch1/santa_clay_data.js"></script>
+<script src="ch2/forest_mon_data.js"></script>
 <script src="ch1/monsters_img.js"></script>
 <script src="ch2/npcs2.js"></script>
 <script src="core/comp_clay_data.js"></script>
@@ -234,6 +246,7 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch1/clay_wreckhold.js"></script>
 <script src="ch1/clay_mangrove.js"></script>
 <script src="ch1/clay_turtle.js"></script>
+<script src="ch1/clay_forest.js"></script>
 <script src="ch1/clay_map.js"></script>
 <script src="ch2/wordrain.js"></script>
 <script src="ch2/pairs.js"></script>
@@ -250,6 +263,8 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch2/voyage.js"></script>
 <script src="ch2/mist_shield.js"></script>
 <script src="ch2/mist.js"></script>
+<script src="ch2/mist_sea_data.js"></script>
+<script src="ch2/mist_chart.js"></script>
 <script src="ch2/mist_song_data.js"></script>
 <script src="ch2/mist_songs.js"></script>
 <script src="ch2/mist_gate1.js"></script>
@@ -265,6 +280,11 @@ let started=false;addEventListener('load',()=>setTimeout(async()=>{started=true;
 <script src="ch2/mist_whirl.js"></script>
 <script src="ch2/mistbook.js"></script>
 <script src="ch2/rheacombo.js"></script>
+<script src="ch2/summon.js"></script>
+<script src="ch2/forest_map.js"></script>
+<script src="ch2/forest_data.js"></script>
+<script src="ch2/forest.js"></script>
+<script src="ch2/forest2.js"></script>
 <script src="ch2/release_stop.js"></script>
 <script src="ch2/practice_gate.js"></script>
 <script src="ch2/mist_chest.js"></script>
