@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06141f">
+<title>海戰棋 Battleship：拼對單字，發射砲彈</title>
+<style>
+/* ========== 1. 色彩與基本設定 ========== */
+:root{
+  color-scheme:dark;
+  --bg:#06141f; --bg2:#0b2233; --raise:#12303f;
+  --line:rgba(150,205,225,.2); --line2:rgba(150,205,225,.42);
+  --ink:#e6f1f4; --dim:#9db8c4;
+  --amber:#ffb238; --amber-ink:#2a1700;
+  --radar:#55dcae; --hit:#ff4b38; --miss:#d6f0fa;
+  --font:"Avenir Next","Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{
+  background:radial-gradient(120% 80% at 50% -10%,#12384d 0,var(--bg) 62%) fixed,var(--bg);
+  color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{
+  min-height:48px;padding:10px 20px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--raise);font-weight:600;transition:background .15s,transform .1s;
+}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.42}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.btn.big{min-height:58px;font-size:1.15rem;padding:12px 30px}
+@media(hover:hover){
+  .btn:hover:not(:disabled){background:#1a4257}
+  .btn.main:hover:not(:disabled){background:#ffc363}
+}
+
+/* ========== 2. 頂端列 ========== */
+#app{min-height:100%;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:8px;padding:6px 14px;min-height:54px}
+header .name{font-weight:700;letter-spacing:.02em}
+header .round{color:var(--dim);font-variant-numeric:tabular-nums;margin-left:10px;flex:1}
+.icon{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;
+  display:grid;place-items:center;padding:0}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;width:100%;margin:0 auto;padding:4px 14px 18px}
+
+/* ========== 3. 開始畫面 ========== */
+#start{max-width:1080px;display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
+.scope{position:relative;width:100%;max-width:440px;aspect-ratio:1;border-radius:50%;margin:auto;overflow:hidden;
+  border:1px solid rgba(85,220,174,.45)}
+.scope .fleetart{position:absolute;inset:0}
+.scope .fleetart svg{position:absolute}
+#start h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.1;letter-spacing:.01em}
+#start .en{color:var(--radar);font-weight:600;font-size:1.05rem;margin-bottom:6px}
+#start .lead{color:var(--dim);margin:10px 0 22px;max-width:34em;text-wrap:balance}
+.field{margin:0 0 16px}
+.field>.lab{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:rgba(6,20,31,.6)}
+.seg button{flex:1;min-height:46px;padding:6px 8px;border:0;background:transparent;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-checked=true]{background:#d9eef3;color:#08202e;font-weight:700}
+.seg button:focus-visible{outline-offset:-3px}
+.note{color:var(--dim);font-size:.9rem;margin-top:5px}
+.pcard{border-top:1px solid var(--line);padding-top:14px}
+.pcard h3{font-size:1rem;margin-bottom:8px;color:var(--amber)}
+#start .go{width:100%;margin-top:4px}
+
+/* ========== 4. 棋盤 ========== */
+.board{display:grid;grid-template-columns:22px var(--s);grid-template-rows:20px var(--s);width:max-content}
+.cols,.rows{display:grid;color:var(--dim);font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums}
+.cols{grid-column:2;grid-template-columns:repeat(10,1fr);text-align:center}
+.rows{grid-row:2;grid-template-rows:repeat(10,1fr);align-items:center;justify-items:center}
+.sea{position:relative;grid-column:2;grid-row:2;width:var(--s);height:var(--s);overflow:hidden;border:1px solid var(--line2);border-radius:4px;isolation:isolate}
+/* 我方陣地：緩慢流動的海面 */
+.sea.own{background:linear-gradient(160deg,#14506e,#0b3450 60%,#0a2c46)}
+.sea.own::before{content:"";position:absolute;inset:-40px;z-index:-1;opacity:.28;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 12q10-7 20 0t20 0 20 0 20 0M-20 32q10-7 20 0t20 0 20 0 20 0 20 0' fill='none' stroke='%239fdcf2' stroke-width='1.2'/%3E%3C/svg%3E");
+  animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translate(40px,0)}}
+/* 敵方海域：雷達掃描 */
+.sea.radar,.scope{background:
+  repeating-radial-gradient(circle at 50% 50%,transparent 0 calc(12.5% - 1px),rgba(85,220,174,.2) calc(12.5% - 1px) 12.5%),
+  radial-gradient(circle,#0d3b3b,#062029 72%)}
+.sea.radar::before,.scope::before{content:"";position:absolute;inset:-25%;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 0deg,rgba(85,220,174,.34),transparent 1deg 290deg,rgba(85,220,174,.02) 290deg,rgba(85,220,174,.34));
+  animation:sweep 6s linear infinite}
+.scope::before{z-index:0}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.cells{position:absolute;inset:0;display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);z-index:2}
+.cell{border:0;padding:0;margin:0;background:transparent;min-width:0;min-height:0;position:relative;
+  box-shadow:inset -1px -1px 0 var(--line)}
+.cell:focus-visible{outline-offset:-3px;z-index:3}
+.cell svg{position:absolute;inset:6%;width:88%;height:88%;pointer-events:none}
+.cell.last{box-shadow:inset 0 0 0 2px var(--amber)}
+.cell.aim{background:rgba(255,178,56,.35);box-shadow:inset 0 0 0 2px var(--amber)}
+.cell.pop svg{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.1);opacity:0}}
+.sea.live .cell:not(.shot){cursor:crosshair}
+@media(hover:hover){.sea.live .cell:not(.shot):hover{background:rgba(255,178,56,.28)}}
+.sea.ok .cell.pre{background:rgba(85,220,174,.45)}
+.sea.bad .cell.pre{background:rgba(255,75,56,.5)}
+#setupSea{touch-action:none;cursor:pointer}
+.ships{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ships svg{position:absolute;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.ships svg.sunk{filter:grayscale(.75) brightness(.55)}
+.ring{position:absolute;z-index:4;pointer-events:none;width:10%;height:10%;border-radius:50%;border:3px solid;
+  animation:ring .8s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(3.4);opacity:0}}
+.shell{position:absolute;z-index:5;pointer-events:none;width:10%;height:10%;display:grid;place-items:center;animation:fall .55s ease-in forwards}
+.shell::after{content:"";width:46%;height:46%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffb238 45%,#7a3b00)}
+@keyframes fall{from{transform:translateY(-320%) scale(2.6);opacity:0}30%{opacity:1}to{transform:none}}
+
+/* ========== 5. 佈陣畫面 ========== */
+#setup{--s:min(100dvh - 210px,52vw,620px);display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;align-content:flex-start}
+#setup .top{flex:1 0 100%;text-align:center}
+#setup h2{font-size:1.4rem}
+#setupMsg{min-height:1.6em;color:var(--dim)}
+#setupMsg.bad{color:#ff9d90;font-weight:600}
+.dockwrap{width:min(340px,100%);display:flex;flex-direction:column;gap:14px;padding-top:20px}
+.dock{display:flex;flex-direction:column;gap:6px}
+.dock button{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;text-align:left}
+.dock button svg{height:22px;flex:none}
+.dock button .t{flex:1;white-space:nowrap}
+.dock button .st{font-size:.88rem;color:var(--dim);white-space:nowrap}
+.dock button[aria-pressed=true]{border-color:var(--amber);background:rgba(255,178,56,.13)}
+.dock button[aria-pressed=true] .st{color:var(--amber);font-weight:600}
+.dock button.done .st{color:var(--radar)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tools .wide{grid-column:1/-1}
+.tools .btn{padding:8px 4px}
+
+/* ========== 6. 對戰畫面 ========== */
+#battle{--s:max(250px,min(100dvh - 230px,50vw - 70px,600px));display:flex;flex-direction:column;align-items:center;gap:6px}
+#status{min-height:44px;display:flex;align-items:center;gap:12px;justify-content:center;font-size:1.12rem;font-weight:600;text-align:center}
+.boards{display:flex;gap:34px;justify-content:center;align-items:flex-start}
+.panel h2{font-size:1rem;margin:0 0 2px 22px;display:flex;gap:10px;align-items:baseline}
+.panel h2 small{font-weight:400;color:var(--dim)}
+.panel.enemy h2{color:var(--radar)}
+.fleet{display:flex;gap:5px;margin:8px 0 0 22px;width:var(--s);padding:0;list-style:none}
+.fleet li{flex:1;min-width:0;font-size:.78rem;text-align:center;color:var(--dim);border-top:3px solid var(--c);padding-top:3px;white-space:nowrap}
+.fleet .pips{display:flex;justify-content:center;gap:2px;margin-top:3px}
+.fleet .pips i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.fleet .pips i.x{background:var(--hit)}
+.fleet li.sunk{border-color:#56646c;text-decoration:line-through;text-decoration-color:var(--hit);text-decoration-thickness:2px}
+.fleet li.sunk .pips i{background:#56646c}
+
+/* 直式平板與手機：敵方海域在上、我方陣地縮小放在下面 */
+@media(max-aspect-ratio:1/1){
+  #start{grid-template-columns:1fr;gap:18px;max-width:560px}
+  .scope{max-width:min(210px,26dvh)}
+  #setup{--s:max(270px,min(100vw - 46px,56dvh))}
+  .dockwrap{width:calc(var(--s) + 22px);padding-top:0;gap:10px}
+  .dock{display:grid;grid-template-columns:1fr 1fr}
+  .dock button{min-height:46px;padding:2px 10px;gap:8px}
+  .dock button svg{height:13px}
+  .dock button .st{display:none}
+  .dock button .t{font-size:.93rem}
+  .dock button.done{opacity:.55}
+  .boards{flex-direction:column;align-items:center;gap:8px}
+  .panel.enemy{order:-1;--s:max(270px,min(100vw - 46px,48dvh))}
+  .panel.own{--s:min(40vw,26dvh);display:grid;grid-template-columns:auto 1fr;column-gap:14px;width:calc(max(270px,min(100vw - 46px,48dvh)) + 22px)}
+  .panel.own h2{grid-column:1/-1}
+  .panel.own .fleet{flex-direction:column;width:auto;margin:18px 0 0;gap:3px;justify-content:center}
+  .panel.own .fleet li{flex:none;display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:0;border-left:3px solid var(--c);padding:3px 0 3px 8px}
+  .panel.own .fleet .pips{margin:0}
+  .panel.own .rows,.panel.own .cols{font-size:.66rem}
+  #status{min-height:38px;font-size:1rem}
+}
+
+/* 手機：再省一點高度 */
+@media(max-aspect-ratio:1/1) and (max-width:600px){
+  .screen{padding-bottom:8px}
+  #start{gap:10px;align-content:start}
+  .scope{max-width:120px}
+  #start .en{display:none}
+  #start .lead{margin:6px 0 14px}
+  #start .go{position:sticky;bottom:10px;box-shadow:0 0 0 10px var(--bg)}
+  .dock{grid-template-columns:repeat(3,1fr)}
+  .dock button{justify-content:center;padding:2px 4px}
+  .dock button svg{display:none}
+  .dock button .t{flex:none;font-size:.88rem}
+}
+
+/* ========== 7. 彈出視窗、遮罩、提示 ========== */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:14px;overflow:auto;background:rgba(3,11,18,.78)}
+.box{width:min(560px,100%);background:#0e2a3b;border:1px solid var(--line2);border-radius:16px;padding:20px;outline:0;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1;padding:10px 6px;white-space:nowrap}
+#pass{background:#04101a;text-align:center;z-index:60}
+#pass .in{max-width:520px;display:flex;flex-direction:column;align-items:center;gap:18px}
+#pass h2{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.3;text-wrap:balance}
+#pass .rep{color:var(--dim);font-size:1.08rem}
+#pass svg{width:190px}
+
+/* 單字題目 */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--dim)}
+.qhead b{color:var(--amber)}
+.prompt{text-align:center;margin:10px 0 14px}
+.prompt .emo{font-size:3.4rem;line-height:1.15}
+.prompt .big{font-size:2rem;font-weight:700;line-height:1.25}
+.prompt .ask{color:var(--dim)}
+.say{min-height:44px;border-radius:22px;padding:6px 18px;margin-top:8px;border:1px solid var(--line2);background:transparent}
+.slots,.tiles{display:flex;justify-content:center;gap:6px}
+.slots button{flex:0 1 50px;min-width:0;height:54px;padding:0;border:0;border-bottom:4px solid var(--line2);background:rgba(6,20,31,.55);border-radius:6px 6px 0 0;font-size:1.6rem;font-weight:700}
+.slots .wrong{border-color:var(--hit);color:#ff9d90;animation:shake .35s}
+.slots .lock{border-color:var(--radar);color:var(--radar)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tiles{flex-wrap:wrap;margin-top:16px;gap:8px}
+.tiles button{width:52px;height:52px;border-radius:10px;border:0;background:#e2eff2;color:#0a2433;font-size:1.5rem;font-weight:700;box-shadow:0 3px 0 #8fb0bb}
+.tiles button:active{transform:translateY(2px);box-shadow:0 1px 0 #8fb0bb}
+.tiles button:disabled{opacity:.16;box-shadow:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{min-height:62px;border-radius:12px;border:1px solid var(--line2);background:var(--raise);font-size:1.3rem;font-weight:600;padding:6px}
+.opts button.wrong{opacity:.38;text-decoration:line-through}
+.opts button.right{background:var(--radar);color:#04241a;border-color:var(--radar)}
+#qMsg{min-height:1.6em;text-align:center;margin:14px 0 12px;font-weight:600}
+#qMsg.good{color:var(--radar)}
+
+/* 結算 */
+#end h2{font-size:2rem;text-align:center}
+#end .sub{text-align:center;color:var(--dim);margin-bottom:14px}
+#end table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#end th,#end td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+#end th:first-child,#end td:first-child{text-align:left;color:var(--dim);font-weight:400}
+.review{margin:14px 0 18px}
+.review h3{font-size:1rem;margin-bottom:6px}
+.review ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.review button{min-height:40px;border:0;background:none;padding:0;text-align:left}
+.review b{color:var(--amber)}
+
+#banner{position:fixed;left:0;right:0;top:36%;z-index:40;pointer-events:none;text-align:center;padding:16px;
+  background:linear-gradient(90deg,transparent,rgba(150,24,12,.95) 22% 78%,transparent);
+  font-size:clamp(1.6rem,6vw,2.6rem);font-weight:800;animation:ban .35s ease-out}
+@keyframes ban{from{transform:scaleX(.3);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#e2eff2;color:#0a2433;
+  padding:10px 18px;border-radius:10px;font-weight:600;max-width:90vw;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="name">海戰棋</span><span class="round" id="round"></span>
+    <button class="icon" id="btnSound" aria-label="音效開關"></button>
+    <button class="icon" id="btnHome" aria-label="回主選單" hidden><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  </header>
+  <main>
+    <!-- 開始畫面 -->
+    <section class="screen" id="start">
+      <div class="scope" aria-hidden="true"><div class="fleetart" id="art"></div></div>
+      <div>
+        <p class="en">Battleship</p>
+        <h1>海戰棋</h1>
+        <p class="lead">選好目標，答對英文單字，砲彈才會發射。先找到並擊沉對方 5 艘船就贏了。</p>
+        <div class="field"><span class="lab">遊戲模式</span><div class="seg" id="segMode"></div></div>
+        <div class="field" id="aiField"><span class="lab">電腦難度</span><div class="seg" id="segAI"></div><p class="note" id="aiNote"></p></div>
+        <div id="pcards"></div>
+        <button class="btn main big go" id="btnStart">開始佈陣</button>
+      </div>
+    </section>
+
+    <!-- 佈陣畫面 -->
+    <section class="screen" id="setup" hidden>
+      <div class="top"><h2 id="setupTitle"></h2><p id="setupMsg" aria-live="polite"></p></div>
+      <div class="board"><div class="cols"></div><div class="rows"></div>
+        <div class="sea own" id="setupSea"><div class="ships"></div><div class="cells"></div></div></div>
+      <div class="dockwrap">
+        <div class="dock" id="dock"></div>
+        <div class="tools">
+          <button class="btn" id="btnRotate"></button>
+          <button class="btn" id="btnRandom">隨機佈陣</button>
+          <button class="btn" id="btnClear">全部收回</button>
+          <button class="btn main wide" id="btnReady">完成佈陣</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 對戰畫面 -->
+    <section class="screen" id="battle" hidden>
+      <div id="status" aria-live="polite"></div>
+      <div class="boards">
+        <div class="panel own"><h2>我方陣地 <small id="ownLeft"></small></h2>
+          <div class="board"><div class="cols"></div><div class="rows"></div>
+            <div class="sea own" id="ownSea"><div class="ships"></div><div class="cells"></div></div></div>
+          <ul class="fleet" id="ownFleet"></ul></div>
+        <div class="panel enemy"><h2>敵方海域 <small id="enemyLeft"></small></h2>
+          <div class="board"><div class="cols"></div><div class="rows"></div>
+            <div class="sea radar" id="enemySea"><div class="ships"></div><div class="cells"></div></div></div>
+          <ul class="fleet" id="enemyFleet"></ul></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 單字題目 -->
+<div class="overlay" id="quiz" hidden><div class="box" role="dialog" aria-modal="true" aria-label="單字題目" tabindex="-1">
+  <div class="qhead"><span>目標 <b id="qTarget"></b></span><span id="qInfo"></span></div>
+  <div class="prompt" id="qPrompt"></div>
+  <div id="qBody"></div>
+  <p id="qMsg" aria-live="polite"></p>
+  <div class="row"><button class="btn" id="qCancel">換目標</button><button class="btn" id="qHint">提示</button><button class="btn main" id="qFire">發射！</button></div>
+</div></div>
+
+<!-- 防偷看遮罩（完全不透明） -->
+<div class="overlay" id="pass" hidden><div class="in" role="dialog" aria-modal="true" tabindex="-1">
+  <div id="passArt"></div><p class="rep" id="passRep"></p><h2 id="passText"></h2>
+  <button class="btn main big" id="passGo"></button>
+</div></div>
+
+<!-- 結算 -->
+<div class="overlay" id="end" hidden><div class="box" role="dialog" aria-modal="true" tabindex="-1">
+  <h2 id="endTitle"></h2><p class="sub" id="endSub"></p><div id="endBody"></div>
+  <div class="row"><button class="btn" id="endLook">看戰場</button><button class="btn" id="endHome">主選單</button><button class="btn main" id="endAgain">再玩一局</button></div>
+</div></div>
+
+<!-- 離開確認 -->
+<div class="overlay" id="leave" hidden><div class="box" role="dialog" aria-modal="true" tabindex="-1">
+  <h2 style="font-size:1.3rem;margin-bottom:6px">要回主選單嗎？</h2><p style="color:var(--dim);margin-bottom:16px">這一局的進度不會保留。</p>
+  <div class="row"><button class="btn" id="leaveNo">繼續玩</button><button class="btn main" id="leaveYes">回主選單</button></div>
+</div></div>
+<div id="banner" role="status" hidden></div><div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* =====================================================================
+ * 1. 規則設定與資料（想改規則或加單字，改這一區就好）
+ * ===================================================================== */
+const CONFIG = {
+  SIZE: 10,
+  HIT_AGAIN: false,     // 連擊規則：改成 true，打中就可以繼續射擊；預設 false＝輪流制
+  AI_THINK_MS: 1100,    // 電腦思考時間
+  SHELL_MS: 550,        // 砲彈飛行時間
+  AFTER_MS: 1500,       // 看清楚結果的時間
+  AFTER_SUNK_MS: 2300   // 擊沉時多停一下
+};
+const COLS = 'ABCDEFGHIJ';
+const SHIP_TYPES = [
+  {key:'carrier',    name:'航空母艦', size:5, color:'#a9bdc9'},
+  {key:'battleship', name:'戰艦',     size:4, color:'#8fb577'},
+  {key:'cruiser',    name:'巡洋艦',   size:3, color:'#e0b052'},
+  {key:'submarine',  name:'潛水艇',   size:3, color:'#a79be6'},
+  {key:'destroyer',  name:'驅逐艦',   size:2, color:'#ea9179'}
+];
+/* 單字表：英文|中文|圖示（圖示可省略）。同一級的中文意思不要重複，選擇題才不會有兩個答案。 */
+const WORDS = {
+  1: `sea|大海|🌊;fish|魚|🐟;ship|大船|🚢;boat|小船|🛶;sail|船帆|⛵;net|網子|🥅;map|地圖|🗺️;moon|月亮|🌙;star|星星|⭐;wind|風|🌬️;rain|雨|🌧️;crab|螃蟹|🦀;rock|岩石|🪨;wing|翅膀|🪽;nest|鳥巢|🪹;pool|水池|🏊;hook|鉤子|🪝;rope|繩子|🪢;deck|甲板;crew|船員們;wave|海浪;dock|碼頭;swim|游泳|🏊;safe|安全的;free|自由的;song|歌曲|🎵;ear|耳朵|👂;eye|眼睛|👁️;bag|袋子|👜;oil|油;mud|泥巴;root|樹根;east|東方;west|西方;seal|海豹|🦭;deep|深的;dive|潛水|🤿;sink|下沉;clam|蛤蜊;fin|魚鰭;bear|熊|🐻;bird|鳥|🐦;bell|鈴鐺|🔔;bee|蜜蜂|🐝;book|書|📖;blue|藍色|🔵`,
+  2: `ocean|海洋|🌊;beach|沙灘|🏖️;coral|珊瑚|🪸;shell|貝殼|🐚;whale|鯨魚|🐳;turtle|海龜|🐢;anchor|船錨|⚓;sailor|水手;island|島嶼|🏝️;north|北方;south|南方;pirate|海盜|🏴‍☠️;cannon|大砲;barrel|木桶|🛢️;pearl|珍珠;water|水|💧;cloud|雲|☁️;sunny|晴朗的|☀️;windy|風很大的;foggy|有霧的|🌫️;night|夜晚|🌃;lunch|午餐|🍱;hungry|肚子餓的;straw|吸管|🥤;clean|乾淨的;rescue|救援|🛟;snail|蝸牛|🐌;bubble|泡泡|🫧;splash|水花濺起|💦;shore|岸邊;bucket|水桶|🪣;sunset|夕陽|🌇;ghost|幽靈|👻;secret|祕密|🤫;letter|信|✉️;bottle|瓶子|🍾;heavy|重的;sleepy|想睡的|😴;smoke|煙;trash|垃圾|🗑️;sharp|尖銳的;crawl|爬行;listen|聽;brave|勇敢的`,
+  3: `dolphin|海豚|🐬;octopus|章魚|🐙;seagull|海鷗;compass|指南針|🧭;captain|船長;lantern|燈籠|🏮;seaweed|海草;starfish|海星;seahorse|海馬;jellyfish|水母|🪼;treasure|寶藏|💎;lighthouse|燈塔;telescope|望遠鏡|🔭;hammock|吊床;coconut|椰子|🥥;protect|保護|🛡️;release|釋放;driftwood|漂流木;paradise|天堂、樂園;recycle|回收|♻️;plastic|塑膠;thunder|雷聲|⚡;feather|羽毛|🪶;morning|早晨|🌅;promise|約定;mistake|錯誤;missing|不見的;remember|記得;breathe|呼吸;sunshine|陽光|☀️;homesick|想家的;forgive|原諒;balloon|氣球|🎈;blanket|毯子;airplane|飛機|✈️;adventure|冒險;birthday|生日|🎂;beautiful|美麗的`
+};
+const WORD_BANK = {};
+for (const lv in WORDS) WORD_BANK[lv] = WORDS[lv].split(';').map(s => { const [en, zh, emo] = s.trim().split('|'); return {en, zh, emo}; });
+
+/* =====================================================================
+ * 2. 遊戲狀態 gameState
+ * ===================================================================== */
+const settings = {mode:'ai', ai:'easy', sound:true, players:[{level:1, type:'mix'},{level:1, type:'mix'}]};
+const gameState = {
+  phase:'start',        // start | setup | pass | battle | over
+  players:[],           // 兩位玩家的棋盤、船艦、射擊紀錄
+  current:0,            // 現在輪到誰
+  round:1,
+  locked:true,          // true＝不接受開火點擊（動畫中、電腦思考中）
+  token:0,              // 每開新局加一，讓舊局還在等待的動作自動失效
+  setup:{who:0, sel:0, dir:'h', preview:null},
+  quiz:null,            // 目前的單字題；沒答完換目標時會保留同一題
+  aim:null
+};
+const grid = v => Array.from({length:CONFIG.SIZE}, () => Array(CONFIG.SIZE).fill(v));
+function newPlayer(name, isAI, cfg){
+  return {name, isAI, cfg, ships:SHIP_TYPES.map(() => null), board:grid(-1), shots:grid(null), last:null,
+          fired:0, hits:0, asked:0, firstTry:0, review:[], deck:[]};
+  // board＝自己的船在哪裡；shots＝「別人射在我棋盤上」的紀錄（'hit'／'miss'）
+}
+const rival = i => 1 - i;
+const inside = (r, c) => r >= 0 && c >= 0 && r < CONFIG.SIZE && c < CONFIG.SIZE;
+const coord = (r, c) => COLS[c] + (r + 1);
+const shipsLeft = p => p.ships.filter(s => s && s.hits < s.size).length;
+const sleep = ms => new Promise(ok => setTimeout(ok, ms));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function loadSettings(){
+  try{
+    const s = JSON.parse(localStorage.getItem('battleship-settings') || 'null');
+    if (!s) return;
+    if (['ai','pvp'].includes(s.mode)) settings.mode = s.mode;
+    if (['easy','hard'].includes(s.ai)) settings.ai = s.ai;
+    settings.sound = s.sound !== false;
+    (s.players || []).slice(0, 2).forEach((p, i) => {
+      if (WORD_BANK[p.level]) settings.players[i].level = +p.level;
+      if (['mix','spell','choice'].includes(p.type)) settings.players[i].type = p.type;
+    });
+  }catch(e){ /* 無法使用儲存空間時，用預設值就好 */ }
+}
+function saveSettings(){ try{ localStorage.setItem('battleship-settings', JSON.stringify(settings)); }catch(e){} }
+
+/* =====================================================================
+ * 3. 棋盤規則：放船、射擊、判斷勝負（不碰畫面）
+ * ===================================================================== */
+function shipCells(r, c, size, dir){ return Array.from({length:size}, (_, i) => dir === 'h' ? [r, c + i] : [r + i, c]); }
+/** 檢查能不能放；可以放回傳空字串，不行就回傳原因 */
+function placeError(p, idx, r, c, dir){
+  const cells = shipCells(r, c, SHIP_TYPES[idx].size, dir);
+  if (cells.some(([y, x]) => !inside(y, x))) return '超出棋盤了，往裡面移或換方向。';
+  if (cells.some(([y, x]) => p.board[y][x] !== -1 && p.board[y][x] !== idx)) return '這裡已經有別的船了，換個位置。';
+  return '';
+}
+function removeShip(p, idx){
+  const s = p.ships[idx]; if (!s) return;
+  s.cells.forEach(([y, x]) => p.board[y][x] = -1); p.ships[idx] = null;
+}
+function placeShip(p, idx, r, c, dir){
+  if (placeError(p, idx, r, c, dir)) return false;
+  removeShip(p, idx);
+  const cells = shipCells(r, c, SHIP_TYPES[idx].size, dir);
+  cells.forEach(([y, x]) => p.board[y][x] = idx);
+  p.ships[idx] = {...SHIP_TYPES[idx], r, c, dir, cells, hits:0};
+  return true;
+}
+function randomFleet(p){
+  SHIP_TYPES.forEach((_, i) => removeShip(p, i));
+  SHIP_TYPES.forEach((_, i) => { while (!placeShip(p, i, rnd(10), rnd(10), pick(['h','v']))); });
+}
+/** 結算一次射擊；重複或越界回傳 null */
+function resolveShot(attacker, defender, r, c){
+  if (!inside(r, c) || defender.shots[r][c]) return null;
+  const idx = defender.board[r][c], hit = idx !== -1;
+  defender.shots[r][c] = hit ? 'hit' : 'miss'; defender.last = [r, c];
+  attacker.fired++;
+  let sunk = null;
+  if (hit){ attacker.hits++; const s = defender.ships[idx]; if (++s.hits === s.size) sunk = s; }
+  return {r, c, hit, sunk, win: shipsLeft(defender) === 0};
+}
+
+/* =====================================================================
+ * 4. 電腦 AI（只看得到公開資訊：射過的格子、已擊沉的船）
+ * ===================================================================== */
+const AI = {
+  open(t){ const a = []; for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if (!t.shots[r][c]) a.push([r, c]); return a; },
+  /** 簡單：完全隨機 */
+  easy(t){ return pick(AI.open(t)); },
+  /** 進階：打中之後進入狩獵模式，鎖定十字方向直到擊沉 */
+  hard(t){
+    const isHurt = (r, c) => inside(r, c) && t.shots[r][c] === 'hit' && t.ships[t.board[r][c]].hits < t.ships[t.board[r][c]].size;
+    const free = (r, c) => inside(r, c) && !t.shots[r][c];
+    const inLine = [], around = [];
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++){
+      if (!isHurt(r, c)) continue;
+      for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        if (!free(r + dr, c + dc)) continue;
+        around.push([r + dr, c + dc]);
+        if (isHurt(r - dr, c - dc)) inLine.push([r + dr, c + dc]);  // 已連成一線，往同方向延伸優先
+      }
+    }
+    return inLine.length ? pick(inLine) : around.length ? pick(around) : AI.easy(t);
+  },
+  choose(t){ return AI[settings.ai](t); }
+};
+
+/* =====================================================================
+ * 5. 音效（Web Audio 即時合成）與單字發音
+ * ===================================================================== */
+const Sound = {
+  ctx:null,
+  unlock(){
+    if (!Sound.ctx){ const C = window.AudioContext || window.webkitAudioContext; if (C) try{ Sound.ctx = new C(); }catch(e){} }
+    if (Sound.ctx && Sound.ctx.state !== 'running') Sound.ctx.resume().catch(() => {});
+  },
+  get on(){ return settings.sound && Sound.ctx; },
+  tone(f0, f1, at, dur, type='sine', vol=.2){
+    if (!Sound.on) return;
+    const x = Sound.ctx, t = x.currentTime + at, o = x.createOscillator(), g = x.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(x.destination); o.start(t); o.stop(t + dur + .03);
+  },
+  noise(at, dur, type, f0, f1, vol){
+    if (!Sound.on) return;
+    const x = Sound.ctx, t = x.currentTime + at, b = x.createBuffer(1, x.sampleRate * dur, x.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain();
+    s.buffer = b; f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f).connect(g).connect(x.destination); s.start(t);
+  },
+  place(){ Sound.tone(190, 90, 0, .16, 'triangle', .35); Sound.noise(0, .12, 'lowpass', 900, 200, .15); },
+  pickup(){ Sound.tone(260, 420, 0, .1, 'triangle', .15); },
+  bad(){ Sound.tone(200, 150, 0, .18, 'triangle', .2); },
+  tap(){ Sound.tone(620, 560, 0, .05, 'sine', .1); },
+  correct(){ [523,659,784].forEach((f, i) => Sound.tone(f, f, i * .09, .2, 'triangle', .18)); },
+  launch(){ Sound.noise(0, .16, 'lowpass', 1400, 150, .5); Sound.tone(1100, 320, .05, .5, 'sine', .07); },
+  miss(){ Sound.noise(0, .55, 'bandpass', 1700, 380, .5); Sound.tone(420, 120, .02, .2, 'sine', .12); },
+  hit(){ Sound.noise(0, .8, 'lowpass', 2400, 70, .8); Sound.tone(130, 34, 0, .6, 'sine', .55); },
+  sunk(){ for (let i = 0; i < 3; i++){ Sound.tone(440, 720, .35 + i * .42, .2, 'sawtooth', .09); Sound.tone(720, 440, .56 + i * .42, .2, 'sawtooth', .09); } },
+  win(){ [[392,0,.16],[392,.18,.16],[392,.36,.16],[523,.54,.5],[466,1.06,.16],[523,1.24,.9]].forEach(([f,a,d]) => { Sound.tone(f,f,a,d,'sawtooth',.09); Sound.tone(f*1.5,f*1.5,a,d,'triangle',.1); }); },
+  lose(){ [392,349,311,262].forEach((f, i) => Sound.tone(f, f, i * .28, .4, 'triangle', .16)); },
+  /** 用瀏覽器內建語音唸英文單字（靜音時不唸） */
+  say(word){
+    if (!settings.sound || !window.speechSynthesis) return;
+    try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(word); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); }catch(e){}
+  }
+};
+
+/* =====================================================================
+ * 6. 單字題：選字、出題、作答
+ * ===================================================================== */
+const Quiz = {
+  /** 從牌堆抽字：一輪內不重複，答錯過的字會在幾題後再出現 */
+  draw(p){
+    if (!p.deck.length){ p.deck = shuffle([...WORD_BANK[p.cfg.level]]); }
+    return p.deck.shift();
+  },
+  create(p){
+    const w = Quiz.draw(p), lv = p.cfg.level;
+    const type = p.cfg.type === 'mix' ? pick(['spell','choice']) : p.cfg.type;
+    const q = {w, type, lv, tries:0, hints:0, solved:false, busy:false};
+    if (type === 'spell'){
+      const extra = shuffle([...'abcdefghiklmnoprstuwy'].filter(ch => !w.en.includes(ch))).slice(0, [0, 0, 2, 3][lv]);
+      q.tiles = shuffle([...w.en, ...extra]).map(ch => ({ch, used:false}));
+      q.slots = [...w.en].map(() => null);        // 每格：{t:字母塊編號, lock:是否鎖定}
+    }else{
+      q.dir = pick(['en','zh']);                   // en＝看中文選英文；zh＝看英文選中文
+      q.opts = shuffle([w, ...shuffle(WORD_BANK[lv].filter(x => x !== w)).slice(0, 3)]);
+      q.wrong = new Set();
+    }
+    return q;
+  },
+  me(){ return gameState.players[gameState.current]; },
+  open(r, c){
+    gameState.aim = [r, c];
+    if (!gameState.quiz){ gameState.quiz = Quiz.create(Quiz.me()); }
+    renderQuiz(); renderBattle(); openModal('quiz');
+    const q = gameState.quiz;
+    if (q.type === 'choice' && q.dir === 'zh' && !q.solved) Sound.say(q.w.en);
+  },
+  cancel(){ gameState.aim = null; closeModal('quiz'); renderBattle(); },
+  message(t, good){ $('qMsg').textContent = t; $('qMsg').className = good ? 'good' : ''; },
+  solve(){
+    const q = gameState.quiz, p = Quiz.me(); if (q.solved) return;
+    q.solved = true; p.asked++;
+    if (!q.tries && !q.hints) p.firstTry++;
+    else { if (!p.review.includes(q.w)) p.review.push(q.w); p.deck.splice(Math.min(4, p.deck.length), 0, q.w); }
+    Sound.correct(); setTimeout(() => Sound.say(q.w.en), 380);
+    renderQuiz(); $('qFire').focus({preventScroll:true});
+  },
+  /* ---- 選擇題 ---- */
+  choose(i){
+    const q = gameState.quiz; if (!q || q.solved || q.type !== 'choice' || !q.opts[i] || q.wrong.has(i)) return;
+    if (q.opts[i] === q.w) return Quiz.solve();
+    q.tries++; q.wrong.add(i); Sound.bad(); renderQuiz();
+    const x = q.opts[i]; Quiz.message(`${x.en} 是「${x.zh}」，再找找看。`);
+  },
+  /* ---- 拼字題 ---- */
+  put(i){
+    const q = gameState.quiz; if (!q || q.solved || q.busy || q.type !== 'spell' || !q.tiles[i] || q.tiles[i].used) return;
+    const s = q.slots.indexOf(null); if (s < 0) return;
+    q.tiles[i].used = true; q.slots[s] = {t:i}; Sound.tap(); renderQuiz(); Quiz.check();
+  },
+  take(s){
+    const q = gameState.quiz; if (!q || q.solved || q.busy || !q.slots[s] || q.slots[s].lock) return;
+    q.tiles[q.slots[s].t].used = false; q.slots[s] = null; renderQuiz();
+  },
+  back(){ const q = gameState.quiz; for (let i = q.slots.length - 1; i >= 0; i--) if (q.slots[i] && !q.slots[i].lock) return Quiz.take(i); },
+  typeKey(ch){ const q = gameState.quiz; Quiz.put(q.tiles.findIndex(t => t.ch === ch && !t.used)); },
+  check(){
+    const q = gameState.quiz; if (q.slots.includes(null)) return;
+    const bad = q.slots.map((s, i) => q.tiles[s.t].ch !== q.w.en[i]);
+    if (!bad.includes(true)) return Quiz.solve();
+    // 拼錯：對的字母留著，錯的退回去，不扣分也不換人
+    q.tries++; q.busy = true; q.bad = bad; Sound.bad(); renderQuiz();
+    Quiz.message('很接近了！對的字母會留下來。');
+    setTimeout(() => {
+      q.busy = false; q.bad = null;
+      bad.forEach((b, i) => { if (b){ q.tiles[q.slots[i].t].used = false; q.slots[i] = null; } else q.slots[i].lock = true; });
+      if (q.tries >= 3) Quiz.reveal(q);           // 錯三次以後，每次自動多給一個字母
+      if (gameState.quiz === q){ renderQuiz(); if (!q.slots.includes(null)) Quiz.check(); }
+    }, 850);
+  },
+  /** 填入一個正確字母並鎖定 */
+  reveal(q){
+    const i = q.slots.findIndex((s, k) => !s || q.tiles[s.t].ch !== q.w.en[k]); if (i < 0) return;
+    if (q.slots[i]) q.tiles[q.slots[i].t].used = false;
+    q.slots[i] = null;
+    let t = q.tiles.findIndex(x => x.ch === q.w.en[i] && !x.used);
+    if (t < 0){ // 需要的字母被放在錯的格子，先拿回來
+      const k = q.slots.findIndex((s, n) => s && q.tiles[s.t].ch === q.w.en[i] && q.w.en[n] !== q.w.en[i]);
+      t = q.slots[k].t; q.slots[k] = null;
+    }
+    q.tiles[t].used = true; q.slots[i] = {t, lock:true};
+  },
+  hint(){
+    const q = gameState.quiz; if (!q || q.solved || q.busy) return;
+    q.hints++;
+    if (q.type === 'spell'){ Quiz.reveal(q); Sound.say(q.w.en); renderQuiz(); Quiz.check(); }
+    else { // 選擇題：刪掉一個錯的選項，至少留兩個
+      const left = q.opts.map((o, i) => i).filter(i => q.opts[i] !== q.w && !q.wrong.has(i));
+      if (left.length > 1) q.wrong.add(pick(left));
+      Sound.say(q.w.en); renderQuiz();
+    }
+  },
+  fire(){
+    const q = gameState.quiz, a = gameState.aim;
+    if (!q || !q.solved || !a || gameState.locked) return;
+    gameState.quiz = null; gameState.aim = null; closeModal('quiz');
+    playerFire(a[0], a[1]);
+  }
+};
+
+/* =====================================================================
+ * 7. 畫面渲染
+ * ===================================================================== */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+/** 俯視船艦圖：每種船的船身與裝備都不一樣；直放時整張轉 90 度 */
+function shipSVG(type, dir = 'h'){
+  const W = type.size * 10, dark = '#15222b', c = type.color;
+  const gun = (x, flip) => `<path d="M${x} 5h${flip ? -4.6 : 4.6}" stroke="${dark}" stroke-width=".9"/><circle cx="${x}" cy="5" r="1.7" fill="${dark}"/><circle cx="${x}" cy="5" r=".9" fill="${c}"/>`;
+  const hull = `<path d="M1.6 2.4Q.7 5 1.6 7.6L${W-6} 8.2Q${W-2.2} 7.3 ${W-.7} 5Q${W-2.2} 2.7 ${W-6} 1.8Z" fill="${c}" stroke="${dark}" stroke-width=".55"/><path d="M3 3.5H${W-6.5}M3 6.5H${W-6.5}" stroke="#fff" stroke-opacity=".28" stroke-width=".35"/>`;
+  const plane = x => `<path d="M${x} 6.6l2.2.5-2.2.5zM${x+.6} 5.9v2.4" fill="${dark}" stroke="${dark}" stroke-width=".5"/>`;
+  const art = {
+    carrier: `<path d="M1.2 1.3H${W-9}L${W-1} 3.6V6.6L${W-5} 8.8H1.2Z" fill="${c}" stroke="${dark}" stroke-width=".55"/><path d="M3 5H${W-4}" stroke="#fff" stroke-width=".6" stroke-dasharray="2.4 1.6"/><rect x="22" y="1.9" width="8" height="2" rx=".5" fill="${dark}"/><rect x="24" y="2.3" width="2.6" height="1.1" fill="${c}"/>${plane(7)}${plane(13)}${plane(19)}`,
+    battleship: hull + gun(8, true) + `<rect x="14" y="3" width="9" height="4" rx="1" fill="${dark}"/><rect x="16" y="3.9" width="3.4" height="2.2" rx=".5" fill="${c}"/><circle cx="21.2" cy="5" r=".8" fill="${c}"/>` + gun(26) + gun(31.5),
+    cruiser: hull + gun(6.5, true) + `<rect x="10" y="3.2" width="7" height="3.6" rx=".9" fill="${dark}"/><circle cx="12.4" cy="5" r="1" fill="${c}"/><rect x="14.4" y="4" width="1.7" height="2" fill="${c}"/>` + gun(21),
+    submarine: `<path d="M3 5Q4 2.5 9 2.5H22Q28.6 2.7 29.2 5Q28.6 7.3 22 7.5H9Q4 7.5 3 5Z" fill="${c}" stroke="${dark}" stroke-width=".55"/><path d="M1 2.6L4.4 4.4V5.6L1 7.4Z" fill="${dark}"/><ellipse cx="16" cy="5" rx="3.6" ry="1.5" fill="${dark}"/><circle cx="17.2" cy="5" r=".7" fill="${c}"/><path d="M22 5h4" stroke="${dark}" stroke-width=".5"/>`,
+    destroyer: hull + `<rect x="4.6" y="3.3" width="5.4" height="3.4" rx=".8" fill="${dark}"/><circle cx="6.6" cy="5" r=".9" fill="${c}"/>` + gun(13)
+  }[type.key];
+  return dir === 'h'
+    ? `<svg viewBox="0 0 ${W} 10" aria-hidden="true">${art}</svg>`
+    : `<svg viewBox="0 0 10 ${W}" aria-hidden="true"><g transform="translate(10 0) rotate(90)">${art}</g></svg>`;
+}
+const HIT_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 6.2L20.5 3l-2 6L24 12l-5.5 2.8 2 6.2-6-3L12 24l-2.5-6-6 3 2-6.2L0 12l5.5-3-2-6 6 3.2z" fill="#ff4b38" stroke="#3d0a04" stroke-width=".7"/><path d="M12 6l1.5 3.4L17 9l-1.6 3L17 15l-3.5-.4L12 18l-1.5-3.4L7 15l1.6-3L7 9l3.5.4z" fill="#ffd23e"/></svg>`;
+const MISS_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#d6f0fa" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#6fb9dc" stroke-width="1.4" opacity=".8"/><circle cx="12" cy="12" r="5.4" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="#fff" stroke="none"/></svg>`;
+
+/** 只在一開始建立一次棋盤格，之後只更新 class */
+function buildBoards(){
+  document.querySelectorAll('.cols').forEach(e => e.innerHTML = [...COLS].map(x => `<span>${x}</span>`).join(''));
+  document.querySelectorAll('.rows').forEach(e => e.innerHTML = COLS.split('').map((_, i) => `<span>${i + 1}</span>`).join(''));
+  document.querySelectorAll('.cells').forEach(box => {
+    const own = box.parentElement.id === 'ownSea';
+    for (let i = 0; i < 100; i++){
+      const b = el(own ? 'div' : 'button', 'cell'); b.dataset.i = i;
+      if (own) b.setAttribute('role', 'img'); else { b.type = 'button'; b.tabIndex = i ? -1 : 0; }
+      box.append(b);
+    }
+  });
+}
+function drawShips(sea, ships){
+  const layer = sea.querySelector('.ships'); layer.innerHTML = '';
+  ships.forEach(s => {
+    if (!s) return;
+    const t = el('div', '', shipSVG(s, s.dir)).firstChild;
+    t.style.cssText = `left:${s.c*10}%;top:${s.r*10}%;width:${s.dir==='h'?s.size*10:10}%;height:${s.dir==='h'?10:s.size*10}%`;
+    if (s.hits === s.size) t.classList.add('sunk');
+    layer.append(t);
+  });
+}
+function drawShots(sea, p, label){
+  [...sea.querySelector('.cells').children].forEach((b, i) => {
+    const r = Math.floor(i / 10), c = i % 10, s = p.shots[r][c];
+    if (b.dataset.s !== (s || '')){ b.dataset.s = s || ''; b.innerHTML = s === 'hit' ? HIT_SVG : s === 'miss' ? MISS_SVG : ''; }
+    b.classList.toggle('shot', !!s);
+    b.classList.toggle('last', !!p.last && p.last[0] === r && p.last[1] === c);
+    b.setAttribute('aria-label', `${label} ${coord(r, c)}${s ? (s === 'hit' ? ' 擊中' : ' 未擊中') : ''}`);
+  });
+}
+function drawFleet(ul, p, showDamage){
+  ul.innerHTML = '';
+  p.ships.forEach(s => {
+    const sunk = s.hits === s.size, li = el('li', sunk ? 'sunk' : '');
+    li.style.setProperty('--c', s.color);
+    // 敵方船艦只顯示「擊沉了沒」，不透露哪一艘受傷
+    li.innerHTML = `<span>${s.name}</span><span class="pips">${Array.from({length:s.size}, (_, i) => `<i${showDamage && !sunk && i < s.hits ? ' class="x"' : ''}></i>`).join('')}</span>`;
+    li.setAttribute('aria-label', s.name + (sunk ? ' 已擊沉' : ''));
+    ul.append(li);
+  });
+}
+/** 對戰畫面永遠從「正在看螢幕的人」的角度畫：對電腦時固定是玩家 */
+const viewer = () => settings.mode === 'ai' ? 0 : gameState.current;
+function renderBattle(){
+  const g = gameState, me = g.players[viewer()], foe = g.players[rival(viewer())], over = g.phase === 'over';
+  drawShips($('ownSea'), me.ships); drawShots($('ownSea'), me, '我方');
+  drawShips($('enemySea'), over ? foe.ships : foe.ships.filter(s => s.hits === s.size)); drawShots($('enemySea'), foe, '敵方');
+  drawFleet($('ownFleet'), me, true); drawFleet($('enemyFleet'), foe, over);
+  $('ownLeft').textContent = `剩 ${shipsLeft(me)} 艘`; $('enemyLeft').textContent = `剩 ${shipsLeft(foe)} 艘`;
+  $('enemySea').classList.toggle('live', !g.locked && !over);
+  [...$('enemySea').querySelectorAll('.cell')].forEach((b, i) => b.classList.toggle('aim', !!g.aim && g.aim[0] * 10 + g.aim[1] === i));
+  $('round').textContent = `第 ${g.round} 回合`;
+}
+function setStatus(t){ $('status').textContent = t; }
+
+function renderSetup(){
+  const u = gameState.setup, p = gameState.players[u.who], all = p.ships.every(Boolean);
+  $('setupTitle').textContent = settings.mode === 'pvp' ? `${p.name}：佈置你的艦隊` : '佈置你的艦隊';
+  drawShips($('setupSea'), p.ships);
+  $('dock').innerHTML = '';
+  SHIP_TYPES.forEach((t, i) => {
+    const b = el('button', p.ships[i] ? 'done' : '', `${shipSVG(t)}<span class="t">${t.name}（${t.size}）</span><span class="st">${u.sel === i ? '放置中' : p.ships[i] ? '已就位' : '待放置'}</span>`);
+    b.type = 'button'; b.setAttribute('aria-pressed', u.sel === i); b.onclick = () => { u.sel = i; if (p.ships[i]) u.dir = p.ships[i].dir; setupHint(); renderSetup(); };
+    $('dock').append(b);
+  });
+  $('btnRotate').textContent = u.dir === 'h' ? '方向：水平' : '方向：垂直';
+  $('btnReady').disabled = !all;
+  renderPreview();
+}
+function setupHint(msg, bad){
+  const u = gameState.setup, t = SHIP_TYPES[u.sel];
+  $('setupMsg').textContent = msg || (t ? `點棋盤放下${t.name}（${t.size} 格）` : '都就位了，點船可以拿起來重放。');
+  $('setupMsg').className = bad ? 'bad' : '';
+}
+function renderPreview(){
+  const u = gameState.setup, sea = $('setupSea'), cells = sea.querySelectorAll('.cell');
+  cells.forEach((b, i) => { b.classList.remove('pre'); b.setAttribute('aria-label', coord(Math.floor(i / 10), i % 10)); });
+  sea.classList.remove('ok', 'bad');
+  if (!u.preview || u.sel < 0) return;
+  const [r, c] = u.preview;
+  sea.classList.add(placeError(gameState.players[u.who], u.sel, r, c, u.dir) ? 'bad' : 'ok');
+  shipCells(r, c, SHIP_TYPES[u.sel].size, u.dir).forEach(([y, x]) => { if (inside(y, x)) cells[y * 10 + x].classList.add('pre'); });
+}
+
+function renderQuiz(){
+  const q = gameState.quiz, [r, c] = gameState.aim, w = q.w, body = $('qBody');
+  $('qTarget').textContent = coord(r, c);
+  $('qInfo').textContent = q.type === 'spell' ? `拼字，${w.en.length} 個字母` : '選出正確答案';
+  const showEn = q.type === 'choice' && q.dir === 'zh';
+  const showPic = !showEn || q.solved;            // 看英文選中文時，答對前不給圖，免得洩漏答案
+  $('qPrompt').innerHTML = `${w.emo && showPic ? `<div class="emo">${w.emo}</div>` : ''}<div class="big">${q.solved ? `${w.en}　${w.zh}` : showEn ? w.en : w.zh}</div>`;
+  if (showEn || q.solved){ const b = el('button', 'say', '聽發音'); b.type = 'button'; b.onclick = () => Sound.say(w.en); $('qPrompt').append(b); }
+  body.innerHTML = '';
+  if (q.type === 'spell'){
+    const s = el('div', 'slots'), t = el('div', 'tiles');
+    q.slots.forEach((x, i) => { const b = el('button', q.solved || (x && x.lock) ? 'lock' : q.bad && q.bad[i] ? 'wrong' : '', x ? q.tiles[x.t].ch : ''); b.type = 'button'; b.setAttribute('aria-label', `第 ${i + 1} 格 ${x ? q.tiles[x.t].ch : '空白'}`); b.onclick = () => Quiz.take(i); s.append(b); });
+    q.tiles.forEach((x, i) => { const b = el('button', '', x.ch); b.type = 'button'; b.disabled = x.used; b.onclick = () => Quiz.put(i); t.append(b); });
+    body.append(s); if (!q.solved) body.append(t);
+  }else{
+    const o = el('div', 'opts');
+    q.opts.forEach((x, i) => { const b = el('button', q.wrong.has(i) ? 'wrong' : q.solved && x === w ? 'right' : '', q.dir === 'zh' ? x.zh : x.en); b.type = 'button'; b.disabled = q.solved || q.wrong.has(i); b.onclick = () => Quiz.choose(i); o.append(b); });
+    body.append(o);
+  }
+  Quiz.message(q.solved ? '答對了！砲彈準備好了。' : '', q.solved);
+  $('qHint').hidden = q.solved; $('qFire').disabled = !q.solved;
+}
+
+/** 射擊動畫：砲彈落下 → 波紋 */
+function shellFX(sea, r, c){ const s = el('div', 'shell'); s.style.cssText = `left:${c*10}%;top:${r*10}%`; sea.append(s); setTimeout(() => s.remove(), CONFIG.SHELL_MS); }
+function impactFX(sea, r, c, hit){
+  const s = el('div', 'ring'); s.style.cssText = `left:${c*10}%;top:${r*10}%;color:${hit ? '#ff6a3c' : '#d6f0fa'}`; sea.append(s); setTimeout(() => s.remove(), 850);
+  const b = sea.querySelectorAll('.cell')[r * 10 + c]; b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 600);
+}
+let toastTimer, bannerTimer;
+function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 1800); }
+function banner(t){ $('banner').hidden = true; void $('banner').offsetWidth; $('banner').textContent = t; $('banner').hidden = false; clearTimeout(bannerTimer); bannerTimer = setTimeout(() => $('banner').hidden = true, 2000); }
+
+/* ---- 畫面與視窗切換 ---- */
+function showScreen(id){
+  ['start','setup','battle'].forEach(x => $(x).hidden = x !== id);
+  $('btnHome').hidden = id === 'start'; if (id !== 'battle') $('round').textContent = '';
+  window.scrollTo(0, 0);
+}
+function openModal(id){ $(id).hidden = false; $('app').inert = true; const d = $(id).querySelector('[role=dialog]'); d.focus({preventScroll:true}); }
+function closeModal(id){ $(id).hidden = true; $('app').inert = ['quiz','pass','end','leave'].some(x => !$(x).hidden); }
+
+/* =====================================================================
+ * 8. 遊戲流程
+ * ===================================================================== */
+function goHome(){
+  gameState.token++; gameState.phase = 'start'; gameState.quiz = gameState.aim = null; gameState.locked = true;
+  ['quiz','pass','end','leave'].forEach(closeModal); $('banner').hidden = true;
+  renderStart(); showScreen('start');
+}
+function newGame(){
+  const g = gameState, pvp = settings.mode === 'pvp';
+  g.token++; g.current = 0; g.round = 1; g.locked = true; g.quiz = g.aim = null;
+  g.players = [newPlayer(pvp ? '玩家 1' : '你', false, {...settings.players[0]}), newPlayer(pvp ? '玩家 2' : '電腦', !pvp, {...settings.players[1]})];
+  if (!pvp) randomFleet(g.players[1]);
+  ['quiz','pass','end','leave'].forEach(closeModal);
+  startSetup(0);
+}
+function startSetup(who){
+  gameState.phase = 'setup'; gameState.setup = {who, sel:0, dir:'h', preview:null};
+  setupHint(); renderSetup(); showScreen('setup');
+}
+function finishSetup(){
+  const g = gameState, who = g.setup.who;
+  if (!g.players[who].ships.every(Boolean)) return;
+  if (settings.mode === 'pvp' && who === 0) return passTo(1, '玩家 1 佈陣完成。', '開始佈陣', () => startSetup(1));
+  if (settings.mode === 'pvp') return passTo(0, '兩邊都準備好了，玩家 1 先攻。', '開始回合', () => beginTurn(0));
+  beginTurn(0);
+}
+/** 防偷看遮罩：先把底下的畫面全部藏起來，再交棒 */
+function passTo(who, report, label, next){
+  gameState.phase = 'pass'; gameState.locked = true;
+  ['setup','battle'].forEach(x => $(x).hidden = true);
+  $('passRep').textContent = report; $('passText').textContent = `請將裝置交給${gameState.players[who].name}`;
+  $('passArt').innerHTML = shipSVG(SHIP_TYPES[who ? 2 : 0]); $('passGo').textContent = label;
+  $('passGo').onclick = () => { closeModal('pass'); next(); };
+  openModal('pass');
+}
+function beginTurn(who){
+  const g = gameState; g.phase = 'battle'; g.current = who;
+  const ai = g.players[who].isAI; g.locked = ai;
+  showScreen('battle'); renderBattle();
+  if (ai){ setStatus('電腦正在瞄準……'); aiTurn(); }
+  else setStatus(settings.mode === 'pvp' ? `${g.players[who].name}，選一格敵方海域` : '輪到你了，選一格敵方海域');
+}
+/** 執行一次射擊（玩家和電腦共用） */
+async function shoot(attacker, r, c){
+  const g = gameState, token = g.token, A = g.players[attacker], D = g.players[rival(attacker)];
+  if (!inside(r, c) || D.shots[r][c]) return;      // 最後一道防線：不能重複射擊
+  g.locked = true; renderBattle();
+  const sea = attacker === viewer() ? $('enemySea') : $('ownSea');
+  Sound.launch(); shellFX(sea, r, c); setStatus(`${A.name}瞄準 ${coord(r, c)}，發射！`);
+  await sleep(CONFIG.SHELL_MS); if (token !== g.token) return;
+
+  const res = resolveShot(A, D, r, c);
+  renderBattle(); impactFX(sea, r, c, res.hit);
+  res.hit ? Sound.hit() : Sound.miss();
+  const text = `${coord(r, c)} ${res.sunk ? `擊沉了${res.sunk.name}！` : res.hit ? '擊中！' : '沒有打中'}`;
+  setStatus(`${A.name}：${text}`);
+  if (res.sunk){ banner(`${A.isAI ? '電腦' : ''}擊沉了${res.sunk.name}！`); Sound.sunk(); }
+  await sleep(res.sunk ? CONFIG.AFTER_SUNK_MS : CONFIG.AFTER_MS); if (token !== g.token) return;
+
+  if (res.win) return endGame(attacker);
+  if (CONFIG.HIT_AGAIN && res.hit) return beginTurn(attacker);   // 連擊規則（預設關閉）
+  const next = rival(attacker); if (next === 0) g.round++;
+  if (settings.mode === 'pvp') passTo(next, `${A.name}剛剛射擊 ${text}`, '開始回合', () => beginTurn(next));
+  else beginTurn(next);
+}
+function playerFire(r, c){ if (!gameState.locked && gameState.phase === 'battle') shoot(gameState.current, r, c); }
+async function aiTurn(){
+  const token = gameState.token;
+  await sleep(CONFIG.AI_THINK_MS); if (token !== gameState.token) return;
+  const [r, c] = AI.choose(gameState.players[0]); shoot(1, r, c);
+}
+function endGame(winner){
+  const g = gameState, W = g.players[winner], pvp = settings.mode === 'pvp';
+  g.phase = 'over'; g.locked = true; renderBattle(); setStatus('戰鬥結束');
+  const btn = el('button', 'btn main', '看結果'); btn.onclick = () => openModal('end'); $('status').append(btn);
+  W.isAI ? Sound.lose() : Sound.win();
+  $('endTitle').textContent = pvp ? `${W.name}獲勝！` : W.isAI ? '艦隊被擊沉了' : '你贏了！';
+  $('endSub').textContent = W.isAI ? '差一點點，再挑戰一次吧。' : '敵方 5 艘船全部擊沉。';
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—', P = g.players, humans = P.filter(p => !p.isAI);
+  const line = (t, f) => `<tr><td>${t}</td>${P.map(p => `<td>${f(p)}</td>`).join('')}</tr>`;
+  $('endBody').innerHTML = `<table><thead><tr><th>共 ${g.round} 回合</th>${P.map(p => `<th>${p.name}</th>`).join('')}</tr></thead><tbody>${
+    line('射擊次數', p => p.fired)}${line('命中率', p => pct(p.hits, p.fired))}${line('單字一次答對', p => p.isAI ? '—' : `${p.firstTry}／${p.asked}`)}</tbody></table>`;
+  humans.forEach(p => {
+    if (!p.review.length) return;
+    const d = el('div', 'review', `<h3>${pvp ? p.name + '：' : ''}值得再看一次的字（點一下聽發音）</h3>`), ul = el('ul');
+    p.review.forEach(w => { const li = el('li'), b = el('button', '', `<b>${w.en}</b> ${w.zh}`); b.onclick = () => Sound.say(w.en); li.append(b); ul.append(li); });
+    d.append(ul); $('endBody').append(d);
+  });
+  if (!humans.some(p => p.review.length)) $('endBody').append(el('div', 'review'));
+  openModal('end');
+}
+
+/* =====================================================================
+ * 9. 開始畫面
+ * ===================================================================== */
+function segment(box, opts, value, on, label){
+  box.innerHTML = ''; box.setAttribute('role', 'radiogroup'); if (label) box.setAttribute('aria-label', label);
+  opts.forEach(([v, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === value);
+    b.onclick = () => { on(v); saveSettings(); Sound.tap(); renderStart(); }; box.append(b); });
+}
+function renderStart(){
+  segment($('segMode'), [['ai','對戰電腦'],['pvp','雙人對戰']], settings.mode, v => settings.mode = v, '遊戲模式');
+  segment($('segAI'), [['easy','簡單'],['hard','進階']], settings.ai, v => settings.ai = v, '電腦難度');
+  $('aiNote').textContent = settings.ai === 'easy' ? '電腦隨機亂射，適合第一次玩。' : '電腦打中後會追著上下左右打，直到擊沉。';
+  $('aiField').hidden = settings.mode !== 'ai';
+  $('pcards').innerHTML = '';
+  settings.players.slice(0, settings.mode === 'pvp' ? 2 : 1).forEach((p, i) => {
+    const who = settings.mode === 'pvp' ? `玩家 ${i + 1} 的` : '', card = el('div', settings.mode === 'pvp' ? 'pcard' : '', settings.mode === 'pvp' ? `<h3>玩家 ${i + 1}</h3>` : '');
+    const a = el('div', 'field', '<span class="lab">單字程度</span><div class="seg"></div>'), b = el('div', 'field', '<span class="lab">答題方式</span><div class="seg"></div>');
+    segment(a.lastChild, [[1,'3～4 字母'],[2,'5～6 字母'],[3,'7 字母以上']], p.level, v => p.level = v, who + '單字程度');
+    segment(b.lastChild, [['choice','選擇'],['mix','混合'],['spell','拼字']], p.type, v => p.type = v, who + '答題方式');
+    card.append(a, b); $('pcards').append(card);
+  });
+}
+function renderSoundBtn(){
+  $('btnSound').innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${settings.sound ? '<path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+  $('btnSound').setAttribute('aria-pressed', settings.sound); $('btnSound').setAttribute('aria-label', settings.sound ? '音效開啟，點一下靜音' : '已靜音，點一下開啟音效');
+}
+
+/* =====================================================================
+ * 10. 事件監聽
+ * ===================================================================== */
+function setupTap(r, c){
+  const u = gameState.setup, p = gameState.players[u.who], on = p.board[r][c];
+  // 點到已放好的船：拿起來重放（正在放別艘船時，當成重疊處理）
+  if (on !== -1 && (u.sel < 0 || on === u.sel && p.ships[on])){
+    u.sel = on; u.dir = p.ships[on].dir; removeShip(p, on); Sound.pickup(); setupHint(); return renderSetup();
+  }
+  if (u.sel < 0) return;
+  const err = placeError(p, u.sel, r, c, u.dir);
+  if (err){ Sound.bad(); setupHint(err, true); return; }
+  placeShip(p, u.sel, r, c, u.dir); Sound.place();
+  u.sel = p.ships.findIndex(s => !s); u.preview = null; setupHint(); renderSetup();
+}
+function rotate(){
+  const u = gameState.setup; u.dir = u.dir === 'h' ? 'v' : 'h'; Sound.tap(); renderSetup();
+}
+function bindEvents(){
+  document.addEventListener('pointerdown', Sound.unlock, true); document.addEventListener('keydown', Sound.unlock, true);
+  $('btnSound').onclick = () => { settings.sound = !settings.sound; if (!settings.sound && window.speechSynthesis) speechSynthesis.cancel(); saveSettings(); renderSoundBtn(); Sound.tap(); };
+  $('btnHome').onclick = () => gameState.phase === 'over' ? goHome() : openModal('leave');
+  $('leaveNo').onclick = () => closeModal('leave'); $('leaveYes').onclick = goHome;
+  $('btnStart').onclick = () => { Sound.tap(); newGame(); };
+
+  /* 佈陣：滑鼠移動或手指拖曳時預覽，放開時放下 */
+  const sea = $('setupSea');
+  const at = e => { const b = sea.getBoundingClientRect(), c = Math.floor((e.clientX - b.left) / b.width * 10), r = Math.floor((e.clientY - b.top) / b.height * 10); return inside(r, c) ? [r, c] : null; };
+  let pressed = false;
+  const show = e => { gameState.setup.preview = at(e); renderPreview(); };
+  sea.addEventListener('pointerdown', e => { if (e.button) return; pressed = true; show(e); });
+  sea.addEventListener('pointermove', show);
+  sea.addEventListener('pointerup', e => { if (!pressed) return; pressed = false; const p = at(e); if (p) setupTap(...p); if (e.pointerType !== 'mouse'){ gameState.setup.preview = null; renderPreview(); } });
+  sea.addEventListener('pointercancel', () => { pressed = false; gameState.setup.preview = null; renderPreview(); });
+  sea.addEventListener('pointerleave', () => { gameState.setup.preview = null; renderPreview(); });
+  sea.addEventListener('click', e => { const b = e.target.closest('.cell'); if (b && e.detail === 0) setupTap(Math.floor(b.dataset.i / 10), b.dataset.i % 10); }); // 鍵盤 Enter
+  sea.addEventListener('focusin', e => { const b = e.target.closest('.cell'); if (b && b.matches(':focus-visible')){ gameState.setup.preview = [Math.floor(b.dataset.i / 10), b.dataset.i % 10]; renderPreview(); } });
+  $('btnRotate').onclick = rotate;
+  $('btnRandom').onclick = () => { randomFleet(gameState.players[gameState.setup.who]); gameState.setup.sel = -1; Sound.place(); setupHint(); renderSetup(); };
+  $('btnClear').onclick = () => { const p = gameState.players[gameState.setup.who]; SHIP_TYPES.forEach((_, i) => removeShip(p, i)); gameState.setup.sel = 0; Sound.pickup(); setupHint(); renderSetup(); };
+  $('btnReady').onclick = finishSetup;
+
+  /* 對戰：點敵方海域 → 先答題，不會直接開火 */
+  $('enemySea').addEventListener('click', e => {
+    const b = e.target.closest('.cell'); if (!b || gameState.phase !== 'battle' || gameState.locked) return;
+    const r = Math.floor(b.dataset.i / 10), c = b.dataset.i % 10;
+    if (gameState.players[rival(gameState.current)].shots[r][c]) return toast(`${coord(r, c)} 已經射過了，換一格。`);
+    Quiz.open(r, c);
+  });
+  $('qCancel').onclick = Quiz.cancel; $('qHint').onclick = Quiz.hint; $('qFire').onclick = Quiz.fire;
+  $('endAgain').onclick = newGame; $('endHome').onclick = goHome; $('endLook').onclick = () => closeModal('end');
+
+  /* 棋盤方向鍵移動 */
+  document.querySelectorAll('.cells').forEach(box => box.addEventListener('keydown', e => {
+    const d = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key]; if (!d || !e.target.dataset.i) return;
+    e.preventDefault(); const i = +e.target.dataset.i, r = Math.floor(i / 10) + d[0], c = i % 10 + d[1]; if (!inside(r, c)) return;
+    e.target.tabIndex = -1; const n = box.children[r * 10 + c]; n.tabIndex = 0; n.focus();
+  }));
+  /* 鍵盤：佈陣 R 旋轉；題目可直接打字、數字選答案、Esc 換目標 */
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!$('leave').hidden){ if (e.key === 'Escape') closeModal('leave'); return; }
+    if (gameState.phase === 'setup' && e.key.toLowerCase() === 'r') return rotate();
+    if ($('quiz').hidden) return;
+    const q = gameState.quiz;
+    if (e.key === 'Escape') return Quiz.cancel();
+    if (e.key === 'Enter' && q.solved){ e.preventDefault(); return Quiz.fire(); }
+    if (q.solved) return;
+    if (q.type === 'spell'){ if (/^[a-z]$/i.test(e.key)) Quiz.typeKey(e.key.toLowerCase()); else if (e.key === 'Backspace'){ e.preventDefault(); Quiz.back(); } }
+    else if (/^[1-4]$/.test(e.key)) Quiz.choose(e.key - 1);
+  });
+}
+
+/* =====================================================================
+ * 11. 啟動
+ * ===================================================================== */
+loadSettings(); buildBoards(); bindEvents(); renderSoundBtn(); renderStart();
+$('art').innerHTML = [[0,'h',22,58,46],[1,'v',66,16,8],[3,'h',20,28,26],[4,'h',60,78,17]].map(([i, d, x, y, w]) => shipSVG(SHIP_TYPES[i], d).replace('<svg', `<svg style="left:${x}%;top:${y}%;width:${w}%"`)).join('');
+</script>
+</body>
+</html>
